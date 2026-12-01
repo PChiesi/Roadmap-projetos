@@ -1419,8 +1419,7 @@ body::after{right:-20vmax;bottom:-32vmax;background:radial-gradient(circle,var(-
       <details><summary>Backup e onde ficam os dados</summary><div><ul>
         <li>Tudo fica salvo neste navegador, neste computador. Nada é enviado para a internet, a não ser que você entre na nuvem na versão online.</li>
         <li>Limpar os dados do navegador apaga os projetos. Use <b>Salvar backup (.json)</b> com frequência.</li>
-        <li>Para restaurar ou levar para outro computador, use <b>Abrir backup ou planilha</b> e escolha o .json.</li>
-              <li>O backup leva também os logos dos projetos, os modelos de atividades do Planejar D− e as férias cadastradas em Recursos e conflitos. As pessoas informadas em Recursos e conflitos, o zoom e o nível de resumo da Linha única são preferências deste navegador e não vão no backup.</li>
+        <li>Para restaurar ou levar para outro computador, use <b>Abrir backup ou planilha</b> e escolha o .json. O programa pergunta se é para <b>Restaurar tudo</b>: aí fica exatamente como estava quando o backup foi salvo (projetos, cenários, grupos, orçamento, equipe, férias, modelos do Planejar D−, tema e preferências de tela), e o aviso traz <b>Desfazer</b> caso tenha sido engano. Se preferir só acrescentar os projetos do arquivo aos que já estão aqui, clique em Cancelar nessa pergunta.</li>
       </ul></div></details>
       <details><summary>Tema claro e escuro</summary><div>O botão de lua ou sol, no canto do título, alterna o tema. A escolha fica salva.</div></details>
     </div>
@@ -3578,15 +3577,43 @@ $('#tlist').addEventListener('click', async e => {
   state.templates = state.templates.filter(x => x !== tpl); save(); renderSide();
 });
 $('#btnNovo').addEventListener('click', () => openNovo(''));
+// Backup completo: o estado inteiro (cenários, orçamento, equipe, preferências...) vai em "estado"; projetos, modelos,
+// datas e férias ficam também no formato antigo, para versões anteriores do programa conseguirem importar os projetos.
+const backupJSON = () => { const { projects, templates, marks, vac, ...estado } = state;
+  return JSON.stringify({ app: 'roadmap-hdi', versao: 2, salvoEm: n2d(todayN), projects, templates, marks, ferias: vac, dmModelos: DMS, estado, tema: document.documentElement.dataset.theme }, null, 1); };
 $('#btnBackup').addEventListener('click', () => {
-  download(new Blob([JSON.stringify({ app: 'roadmap-hdi', versao: 1, salvoEm: n2d(todayN), projects: state.projects, templates: state.templates, marks: state.marks, dmModelos: DMS, ferias: state.vac }, null, 1)], { type: 'application/json' }), `roadmaps-backup-${n2d(todayN)}.json`);
+  download(new Blob([backupJSON()], { type: 'application/json' }), `roadmaps-backup-${n2d(todayN)}.json`);
   toast('Backup salvo');
 });
+// Restaurar tudo: grava o backup como se fosse o que está salvo no navegador e recarrega, assim passa pela mesma validação
+// da abertura normal. O que havia antes fica guardado para o "Desfazer".
+const RESTK = 'roadmap-hdi-antes-de-restaurar';
+function restoreAll(d) {
+  const k = stKey(), st = { ...d.estado, projects: d.projects, templates: Array.isArray(d.templates) ? d.templates : [], marks: Array.isArray(d.marks) ? d.marks : [], vac: Array.isArray(d.ferias) ? d.ferias : [] };
+  try {
+    localStorage.setItem(RESTK, JSON.stringify({ k, st: localStorage.getItem(k), dm: localStorage.getItem(DMK), tema: localStorage.getItem('roadmap-hdi-tema') }));
+    localStorage.setItem(k, JSON.stringify(st));
+    localStorage.setItem(DMK, JSON.stringify(normDmStore(d.dmModelos || null)));
+    if (d.tema === 'dark' || d.tema === 'light') localStorage.setItem('roadmap-hdi-tema', d.tema);
+    sessionStorage.setItem(RESTK, '1');
+  } catch (e) { return toast('Não consegui restaurar: o navegador não deixou gravar. Libere espaço ou tente em outro navegador.'); }
+  clearTimeout(drT); drT = 0; // não deixa um texto pendente do painel gravar por cima do que foi restaurado
+  location.reload();
+}
+try {
+  if (sessionStorage.getItem(RESTK)) {
+    sessionStorage.removeItem(RESTK);
+    setTimeout(() => toast('Backup restaurado: tudo ficou como estava quando ele foi salvo.', 'Desfazer', () => {
+      const u = JSON.parse(localStorage.getItem(RESTK)), put = (k, v) => v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v);
+      put(u.k, u.st); put(DMK, u.dm); put('roadmap-hdi-tema', u.tema); location.reload();
+    }), 300);
+  }
+} catch (e) { /* sem armazenamento: não há o que desfazer */ }
 $('#btnOpen').addEventListener('click', () => $('#fileOpen').click());
 $('#btnManual').addEventListener('click', () => $('#dlgManual').showModal());
 // Novidades: as seções do Manual que mudaram nesta versão ganham um selo, e o botão Manual avisa quem ainda não abriu desde então.
 // A cada versão nova, troque a data e a lista abaixo.
-const NOVIDADES = { versao: '2026-11-26', secoes: ['Cenários e orçamento', 'Planejar D− (de trás para frente)', 'Onde fica cada coisa', 'Situação do projeto', 'Recursos e conflitos', 'Ler o cronograma', 'Visão geral dos projetos', 'Relatório executivo e PowerPoint', 'Logo do projeto'] };
+const NOVIDADES = { versao: '2026-12-01', secoes: ['Backup e onde ficam os dados', 'Cenários e orçamento', 'Planejar D− (de trás para frente)', 'Onde fica cada coisa', 'Situação do projeto', 'Recursos e conflitos', 'Ler o cronograma', 'Visão geral dos projetos', 'Relatório executivo e PowerPoint', 'Logo do projeto'] };
 {
   const sums = [...document.querySelectorAll('#dlgManual summary')].filter(x => NOVIDADES.secoes.includes(x.textContent.trim()));
   sums.forEach(x => x.insertAdjacentHTML('beforeend', '<span class="man-new">Novo nesta versão</span>'));
@@ -3619,6 +3646,9 @@ $('#fileOpen').addEventListener('change', async e => {
       return;
     }
     const d = JSON.parse(await f.text());
+    if (d && d.estado && typeof d.estado === 'object' && !Array.isArray(d.estado) && Array.isArray(d.projects) && d.projects.length && await ask({ title: 'Restaurar o backup completo?',
+      text: `Fica tudo exatamente como estava em ${/^\d{4}-\d{2}-\d{2}$/.test(d.salvoEm) && !isNaN(d2n(d.salvoEm)) ? fmtBR(d2n(d.salvoEm)) : 'quando o backup foi salvo'}: projetos, cenários, grupos, orçamento, equipe, férias, modelos do Planejar D− e preferências de tela. O que está neste navegador agora é substituído (dá para desfazer logo depois). Para só acrescentar os projetos do arquivo aos que já estão aqui, clique em Cancelar.`,
+      ok: 'Restaurar tudo' })) return restoreAll(d);
     const ps = (Array.isArray(d.projects) ? d.projects : []).map(normP);
     if (!ps.length) throw Error('o arquivo não tem projetos');
     // em qual cenário entram: o que vier digitado vale para todos os projetos do arquivo; em branco = sem cenário
@@ -5639,6 +5669,7 @@ async function selfTest() {
     ok(lg.people.map(q => q.name).join() === 'Ana,Bia', 'carga conta cada responsável'); }
   { const ck = normP({ id: 'c', name: 'C', groups: [], tasks: [{ id: 't', name: 'T', start: '2027-01-01', end: '2027-01-02', check: [...Array(20)].map((_, i) => ({ t: i ? 'item ' + i : ' ', d: i === 1 })) }] }).tasks[0].check;
     ok(ck.length === 15 && ck[0].t === 'item 1' && ck[0].d === true && ck[1].d === false, 'checklist: até 15 itens, vazios saem'); }
+  { const bj = JSON.parse(backupJSON()); ok(bj.versao === 2 && bj.estado && !bj.estado.projects && bj.estado.currentId === state.currentId && bj.projects.length === state.projects.length && Array.isArray(bj.dmModelos.models), 'backup leva o estado inteiro'); }
   // junção do arquivo da equipe
   const it = (id, v) => ({ id, name: id, v }), B = toMap([it('a', 0), it('b', 0), it('c', 0), it('x', 0)]), conf = [];
   const mg = mergeList([it('a', 1), it('b', 0), it('d', 1), it('x', 1)], [it('a', 0), it('b', 1), it('c', 0), it('e', 1)], B, conf);

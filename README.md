@@ -44,6 +44,7 @@ Tudo fica salvo no navegador de quem está usando (localStorage). Nada é enviad
 
 - cada pessoa vê só os projetos que criou no próprio navegador;
 - limpar os dados do navegador apaga os projetos. Use **Salvar backup (.json)** de vez em quando;
+- o backup leva tudo: projetos, cenários, grupos, orçamento, equipe, férias, modelos do Planejar D−, tema e preferências de tela. Ao abrir o arquivo em outro navegador, escolha **Restaurar tudo** e ele fica exatamente igual;
 - para trabalhar em equipe, use **Conectar arquivo da equipe** (funciona no Edge e no Chrome).
 
 ## Usar sem internet
