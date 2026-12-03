@@ -532,11 +532,13 @@ dialog h2{font:700 22px var(--f-d);margin:0;color:var(--title);letter-spacing:-.
 .dm-def{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 6px;font-size:13px;font-weight:600;color:var(--green-txt)}.dm-def svg{width:16px;height:16px}
 .dm-warn{margin:0;padding:9px 12px;border-radius:10px;font-size:13px;background:color-mix(in srgb,var(--amber) 16%,var(--surface));border:1px solid color-mix(in srgb,var(--amber) 45%,var(--line));color:var(--ink)}
 .dm-wrap{max-height:46vh;overflow:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
-.dm{width:100%;min-width:720px;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.dm{width:100%;min-width:900px;border-collapse:collapse;font-variant-numeric:tabular-nums}
 .dm th{position:sticky;top:0;z-index:1;background:var(--surface);text-align:left;font-size:12px;font-weight:600;color:var(--ink-2);padding:8px 8px;border-bottom:1px solid var(--line)}
 .dm td{padding:4px 6px;border-bottom:1px solid var(--line-2);vertical-align:middle}
 .dm .dm-n{width:34px;text-align:center;color:var(--ink-2);font-weight:700;font-size:12.5px}
-.dm .dm-dh{width:96px}.dm .dm-oh{width:150px}.dm .dm-th{width:190px}
+.dm .dm-dh{width:96px}.dm .dm-hh{width:104px}.dm .dm-ph{width:88px}.dm .dm-oh{width:150px}.dm .dm-th{width:190px}
+.dm.no-q .dm-ph,.dm.no-q .dm-pc{display:none}
+.dm input.dm-p,.dm input.dm-h{text-align:center;font-weight:600}.dm input.dm-p:disabled{background:var(--line-2);cursor:not-allowed}
 .dm input{width:100%;height:36px;border:1px solid var(--line);border-radius:8px;padding:0 10px;background:var(--surface);font-size:14px;color:var(--ink)}
 .dm input:focus{outline:none;border-color:var(--green-l);box-shadow:0 0 0 3px rgba(101,165,24,.18)}
 .dm input.dm-d{text-align:center;font-weight:700;font-size:15px}
@@ -560,10 +562,11 @@ dialog h2{font:700 22px var(--f-d);margin:0;color:var(--title);letter-spacing:-.
   .dm-top{grid-template-columns:1fr}
   .dm,.dm tbody,.dm tfoot{display:block;min-width:0;width:100%}.dm thead{display:none}
   .dm tfoot tr{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.dm tfoot td{border:0}
-  .dm tbody tr{display:grid;grid-template-columns:24px 80px minmax(0,1fr);grid-template-areas:"n a a" "n d t" "n o o" "n x x";gap:6px 8px;padding:10px 8px;border-bottom:1px solid var(--line)}
+  .dm tbody tr{display:grid;grid-template-columns:24px repeat(3,minmax(0,1fr));grid-template-areas:"n a a a" "n p d h" "n t t t" "n o o o" "n x x x";gap:6px 8px;padding:10px 8px;border-bottom:1px solid var(--line)}
+  .dm.no-q tbody tr{grid-template-areas:"n a a a" "n d h h" "n t t t" "n o o o" "n x x x"}
   .dm tbody td{border:0;padding:0}
   .dm td.dm-n{grid-area:n;padding-top:9px}
-  .dm tbody td:nth-child(2){grid-area:a}.dm tbody td:nth-child(3){grid-area:d}.dm tbody td:nth-child(4){grid-area:o}
+  .dm tbody td:nth-child(2){grid-area:a}.dm tbody td:nth-child(3){grid-area:p}.dm tbody td:nth-child(4){grid-area:d}.dm tbody td:nth-child(5){grid-area:h}.dm tbody td:nth-child(6){grid-area:o}
   .dm td.dm-dt{grid-area:t;align-self:center;min-width:0;white-space:normal}
   .dm td.dm-act{grid-area:x;justify-self:end;width:auto;display:flex;gap:4px}
 }
@@ -670,7 +673,8 @@ dialog h2{font:700 22px var(--f-d);margin:0;color:var(--title);letter-spacing:-.
 .pe-m .pe-pn{position:sticky;left:0;z-index:1;background:var(--surface);text-align:left;font-weight:600;color:var(--ink);min-width:180px;max-width:240px;overflow:hidden;text-overflow:ellipsis;border-right:1px solid var(--line)}
 .pe-m thead .pe-pn{z-index:3}
 .pe-m .pe-pn small{display:block;font-weight:600;font-size:11px;color:var(--title)}
-.pe-m td{text-align:center}.pe-m td:nth-child(2n){border-left:1px solid var(--line-2)}
+.pe-m td{text-align:center}.pe-m td.pe-q,.pe-m td.pe-na{border-left:1px solid var(--line)}
+.pe-m td.pe-q input{border-color:var(--green-l)}.pe-m td.pe-q.on input{background:color-mix(in srgb,var(--green-l) 14%,var(--surface))}
 .pe-m td small{display:block;font-size:10.5px;color:var(--ink-3)}
 .pe-m input{width:58px;height:30px;border:1px solid var(--line);border-radius:7px;text-align:center;font-weight:700;background:var(--surface);color:var(--ink)}
 .pe-m input::placeholder{color:var(--ink-3);font-weight:400;opacity:1}
@@ -1098,7 +1102,7 @@ body::after{right:-20vmax;bottom:-32vmax;background:radial-gradient(circle,var(-
             <div class="mp-h">Acompanhar o plano</div>
             <button data-act="baseSet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4h12l-2.5 4L17 12H5"/></svg><span>Salvar linha de base</span></button>
             <button data-act="baseDel" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4h12l-2.5 4L17 12H5"/></svg><span>Remover linha de base</span></button>
-            <button data-act="pes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/></svg><span>Pesos por produto do cenário</span></button>
+            <button data-act="pes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/></svg><span>Pesos e quantidade de produtos</span></button>
             <button data-act="dmRe" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M15 15.5h-6M11.5 13 9 15.5l2.5 2.5"/></svg><span>Replanejar D−</span></button>
             <div class="mp-h">Reaproveitar</div>
             <button data-act="cenMove"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg><span>Mover para cenário</span></button>
@@ -1281,14 +1285,16 @@ body::after{right:-20vmax;bottom:-32vmax;background:radial-gradient(circle,var(-
         <li>Os projetos importados abrem juntos na Linha única.</li>
               <li><b>Quantidade de produtos:</b> na importação, escolha <b>Os números das atividades são › Quantidade de produtos</b>. O jeito mais simples é uma planilha com 4 colunas: <b>Projeto</b>, <b>Quantidade de produtos</b>, a data do <b>marco</b> e <b>Responsável</b> (opcional). A quantidade vale para todas as atividades, que aparecem na tabela de pesos (as do cenário de destino ou, na primeira vez, as do modelo padrão do Planejar D−); dá para renomear, mudar a ordem, tirar (×) ou incluir atividades ali mesmo, e a lista fica guardada para o cenário. Também dá para usar uma coluna por atividade, cada uma com a sua quantidade. Cada célula passa a ser quantos produtos aquela atividade tem no projeto, e aparece a tabela <b>Pesos por produto</b>: os dias úteis do <b>1º produto</b> e de <b>cada um dos demais</b>. O prazo da atividade é 1º produto + (quantidade − 1) × demais produtos. Exemplo: Especificar com 10 produtos, pesos 10 e 5 = 10 + 9 × 5 = 55 dias úteis. Com 0 produtos, a atividade fica de fora daquele projeto.</li>
         <li>Escolha também o <b>Cenário de destino</b>: os projetos entram nele, e os pesos ficam guardados como os desse cenário (na próxima importação para o mesmo cenário, eles já vêm preenchidos). A quantidade e os pesos ficam gravados em cada atividade, e o <b>Replanejar D−</b> mostra a conta ao lado das datas. Mudar os dias de uma atividade à mão faz ela deixar de seguir os pesos.</li>
+        <li><b>Mudar a quantidade de produtos:</b> no <b>Replanejar D−</b> do projeto, a coluna <b>Produtos</b> mostra a quantidade de cada atividade; digite outra e os dias úteis e as horas se refazem pelos pesos (para tirar a atividade, use 0). A coluna aparece quando a atividade tem pesos (gravados no projeto ou no cenário). Para vários projetos de uma vez, use <b>Projeto › Pesos e quantidade de produtos</b>: em <b>Quantidade e pesos por projeto</b>, o campo <b>qtd.</b> de cada atividade muda a quantidade, com os dias e as horas que vão resultar logo abaixo; a tabela <b>O que muda</b> mostra o novo início antes de salvar.</li>
+        <li><b>Horas:</b> tudo que está em dias úteis também aparece em horas, contando <b>8 horas de trabalho por dia útil</b>. No Planejar D−, a coluna <b>Horas (8 h/dia)</b> é um conversor nos dois sentidos: digite os dias e as horas se ajustam; digite as horas e os dias se ajustam, arredondando para cima (12 h viram 2 dias úteis).</li>
       </ul></div></details>
       <details><summary>Cenários e orçamento</summary><div><ul>
         <li>Um <b>cenário</b> é um grupo de projetos guardado à parte, por exemplo "Orçamento 2027 – A" e "Orçamento 2027 – B". Cada projeto fica em um cenário ou em nenhum, e pode haver quantos cenários você quiser.</li>
         <li>Para criar: use <b>Abrir backup ou planilha</b> com o .json do cenário. O programa pergunta <b>em qual cenário</b> os projetos entram: dê um nome novo. Também dá para mover um projeto em <b>Projeto › Mover para cenário</b>. Importar o mesmo projeto em outro cenário cria uma cópia, sem mexer no original.</li>
         <li>Com cenários, aparece o seletor <b>Cenário</b> na barra lateral, acima da lista de projetos. A lista e todos os painéis (Visão geral, Linha única, Recursos e conflitos, Carga da equipe, Relatório e PowerPoint) passam a olhar só o cenário escolhido. <b>Todos os projetos</b> volta a mostrar tudo. Projeto novo entra no cenário aberto.</li>
         <li>A engrenagem ao lado do seletor abre <b>Cenários</b>: renomear, <b>Pesos</b>, <b>Copiar</b> um cenário inteiro (para montar uma alternativa e mudar as datas ou os pesos) e <b>Excluir</b> um cenário com os projetos dele (Desfazer volta atrás).</li>
-        <li><b>Pesos</b> (ou <b>Projeto › Pesos por produto do cenário</b>) mostra os dias úteis do 1º produto e dos demais de cada atividade. Mudar um peso <b>replaneja de uma vez todos os projetos do cenário</b> importados com quantidade de produtos, de trás para frente a partir do marco de cada um, mantendo o % concluído. Antes de aplicar, a tabela <b>O que muda</b> mostra o início atual e o novo de cada projeto e avisa quem não cabe. Depois, o aviso traz <b>Desfazer</b>. Para comparar alternativas, copie o cenário e mude só os pesos da cópia.</li>
-        <li>Na mesma janela, <b>Pesos por projeto</b> mostra uma linha por projeto e, para cada atividade, os campos 1º e demais. Vazio (com o peso do grupo em cinza) usa o do grupo; preenchido vale só para aquele projeto e não muda quando você mexer no peso do grupo. Apague o campo para voltar ao do grupo. Projetos com peso próprio ficam marcados.</li>
+        <li><b>Pesos</b> (ou <b>Projeto › Pesos e quantidade de produtos</b>) mostra os dias úteis do 1º produto e dos demais de cada atividade. Mudar um peso <b>replaneja de uma vez todos os projetos do cenário</b> importados com quantidade de produtos, de trás para frente a partir do marco de cada um, mantendo o % concluído. Antes de aplicar, a tabela <b>O que muda</b> mostra o início atual e o novo de cada projeto e avisa quem não cabe. Depois, o aviso traz <b>Desfazer</b>. Para comparar alternativas, copie o cenário e mude só os pesos da cópia.</li>
+        <li>Na mesma janela, <b>Quantidade e pesos por projeto</b> mostra uma linha por projeto e, para cada atividade, os campos qtd. (quantidade de produtos, que dá para mudar ali), 1º e demais. Vazio (com o peso do grupo em cinza) usa o do grupo; preenchido vale só para aquele projeto e não muda quando você mexer no peso do grupo. Apague o campo para voltar ao do grupo. Projetos com peso próprio ficam marcados.</li>
         <li><b>Comparar cenários</b>, na barra lateral em Todos os projetos (ou em Exportar), monta a apresentação de orçamento. Marque os cenários e o mês de início (por exemplo nov/26). Para cada cenário saem dois slides: a <b>visão geral</b> (um projeto por linha, sem % e sem situação, com a cor das fases e os marcos) e os <b>recursos necessários</b> (por função, o pico de atividades ao mesmo tempo em cada mês, a equipe atual e quantas pessoas contratar). Com dois cenários ou mais, o último slide compara os cenários de forma visual: um cartão por cenário com o número de <b>projetos</b> e de <b>pessoas a contratar</b> em destaque (o cenário com mais ganha o selo "+N projetos" e "+N pessoas a mais"), um gráfico de <b>Contratar por equipe</b> com uma barra por cenário em cada área (e quanto cada um precisa e tem) e, embaixo, os projetos que só existem em cada cenário e os em comum. A janela mostra a mesma tabela de contratação por equipe, e as diferenças e igualdades em texto.</li>
         <li><b>Baixar leitura executiva (Word)</b>, na mesma janela, gera um documento à parte para o gestor levar à reunião: resumo em poucas linhas, quadro-resumo dos cenários, contratação por equipe, principais diferenças e o que é igual, <b>como ler cada slide</b> (com o número de cada slide do PowerPoint e os destaques daquele cenário), premissas de cálculo e decisões a tomar. Gere o PowerPoint e a leitura com as mesmas opções para os números de slide baterem. O Word é editável.</li>
         <li>Cada cartão do slide de comparação mostra também os <b>dias úteis de feriado</b> e os <b>dias úteis de férias</b> (soma das pessoas cadastradas em Recursos e conflitos) dentro do período do cenário, separados, para justificar o pedido de recursos.</li>
@@ -1556,7 +1562,7 @@ body::after{right:-20vmax;bottom:-32vmax;background:radial-gradient(circle,var(-
 
 <dialog id="dlgPes" aria-labelledby="peT">
   <form method="dialog" class="dlg-in">
-    <div class="dm-head"><span class="dm-ic" aria-hidden="true">D−</span><div><h2 id="peT">Pesos por produto</h2><p class="muted">Dias úteis que cada atividade leva no <b>1º produto</b> e em <b>cada um dos demais</b>. Os <b>pesos do grupo</b> valem para todos os projetos do cenário; em <b>pesos por projeto</b>, preencha só o que for diferente para um projeto. Ao salvar, os projetos são replanejados de trás para frente a partir do marco de cada um (o % concluído e as observações ficam).</p></div></div>
+    <div class="dm-head"><span class="dm-ic" aria-hidden="true">D−</span><div><h2 id="peT">Pesos e quantidade de produtos</h2><p class="muted">Dias úteis que cada atividade leva no <b>1º produto</b> e em <b>cada um dos demais</b>. Os <b>pesos do grupo</b> valem para todos os projetos do cenário; em <b>quantidade e pesos por projeto</b>, mude a quantidade de produtos de cada atividade e preencha só os pesos que forem diferentes para um projeto. 1 dia útil = 8 horas. Ao salvar, os projetos são replanejados de trás para frente a partir do marco de cada um (o % concluído e as observações ficam).</p></div></div>
     <div id="peBody"></div>
     <div id="pePrev" class="pe-prev"></div>
     <div class="dlg-foot"><button class="btn" value="cancel" formnovalidate>Cancelar</button><button class="btn primary" value="ok" id="peOk" disabled>Replanejar</button></div>
@@ -1579,7 +1585,7 @@ body::after{right:-20vmax;bottom:-32vmax;background:radial-gradient(circle,var(-
     <div class="two"><label class="fld">Dias de atraso tolerados<input type="number" name="late" min="0" max="365" step="1" inputmode="numeric"></label><label class="fld">Dias de desvio do plano tolerados<input type="number" name="slip" min="0" max="365" step="1" inputmode="numeric"></label></div>
     <fieldset class="rag-rt"><legend>Ritmo das tarefas <small>(vale para todos os projetos)</small></legend>
       <p class="muted">Dias úteis atrás do previsto: os dias que já passaram desde o início menos o que o % concluído cobre. Tarefa que começou há 10 dias úteis e está em 0% está 10 dias atrás.</p>
-      <div class="two"><label class="fld">Atenção a partir de (dias úteis)<input type="number" name="rw" min="1" max="60" step="1" inputmode="numeric"></label><label class="fld">Atrasado a partir de (dias úteis)<input type="number" name="rl" min="2" max="120" step="1" inputmode="numeric"></label></div>
+      <div class="two"><label class="fld">Atenção a partir de (dias úteis)<input type="number" name="rw" min="1" max="60" step="1" inputmode="numeric"><small class="muted" data-hof="rw"></small></label><label class="fld">Atrasado a partir de (dias úteis)<input type="number" name="rl" min="2" max="120" step="1" inputmode="numeric"><small class="muted" data-hof="rl"></small></label></div>
     </fieldset>
     <ul class="rag-rule" id="ragRule"></ul>
     <div class="dlg-foot"><button class="btn" value="cancel" formnovalidate>Cancelar</button><button class="btn primary" value="ok">Salvar critério</button></div>
@@ -1601,8 +1607,8 @@ body::after{right:-20vmax;bottom:-32vmax;background:radial-gradient(circle,var(-
     <div class="dm-top"><label class="fld">Nome do projeto<input name="nome" maxlength="120" autocomplete="off" placeholder="Ex.: Especificação Auto 2027"></label><label class="fld">Nome do marco<input name="msName" maxlength="120" autocomplete="off" placeholder="Ex.: Início do desenvolvimento (TI)"></label><label class="fld">Data do marco<input type="date" name="anchor"></label></div>
     <div class="dm-mod" id="dmModBar"><label class="fld dm-mod-sel">Modelo de atividades<select id="dmMod"></select></label><div class="dm-mod-act"><button class="btn small" type="button" id="btnDmSave" title="Guarda as atividades, os dias úteis, os responsáveis e o nome do marco da tabela abaixo">Salvar como modelo</button><span class="dm-def" id="dmIsDef" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Abre sempre</span><button class="btn small" type="button" id="btnDmDef" title="Este modelo passa a abrir sempre que você clicar em Planejar D−">Usar como padrão</button><button class="btn small" type="button" id="btnDmDel">Excluir modelo</button></div></div>
     <p class="dm-warn" id="dmWarn" hidden></p>
-    <div class="dm-wrap"><table class="dm"><thead><tr><th class="dm-n">#</th><th>Atividade</th><th class="dm-dh">Dias úteis</th><th class="dm-oh">Responsável</th><th class="dm-th">Datas calculadas</th><th><span class="vh">Ações</span></th></tr></thead><tbody id="dmBody"></tbody>
-      <tfoot><tr class="dm-ms"><td class="dm-n"><i></i></td><td colspan="3"><b id="dmMsN"></b></td><td id="dmMsD" colspan="2"></td></tr></tfoot></table></div>
+    <div class="dm-wrap"><table class="dm"><thead><tr><th class="dm-n">#</th><th>Atividade</th><th class="dm-ph" title="Quantidade de produtos: o prazo sai dos pesos do 1º produto e dos demais">Produtos</th><th class="dm-dh">Dias úteis</th><th class="dm-hh" title="1 dia útil = 8 horas de trabalho">Horas (8 h/dia)</th><th class="dm-oh">Responsável</th><th class="dm-th">Datas calculadas</th><th><span class="vh">Ações</span></th></tr></thead><tbody id="dmBody"></tbody>
+      <tfoot><tr class="dm-ms"><td class="dm-n"><i></i></td><td colspan="5"><b id="dmMsN"></b></td><td id="dmMsD" colspan="2"></td></tr></tfoot></table></div>
     <div class="dm-bar"><div class="dm-bar-l"><button class="btn" type="button" id="btnDmAdd">Adicionar atividade</button><button class="btn" type="button" id="btnDmImp" title="Uma linha por projeto: nome, dias úteis de cada atividade e a data do marco">Importar vários projetos</button></div><div class="dm-sum" id="dmSum" aria-live="polite"></div></div>
     <div class="dlg-foot"><button class="btn" value="cancel" formnovalidate>Cancelar</button><button class="btn primary" value="ok" id="dmOk">Criar cronograma</button></div>
   </form>
@@ -1911,6 +1917,8 @@ function dminus(anchor, days) {
 // Prazo = 1º + (quantidade − 1) × demais, arredondado para cima; 0 produtos = a atividade fica de fora.
 const qN = (v, mx) => { if (v === '' || v == null) return null; const n = +String(v).replace(',', '.'); return Number.isFinite(n) && n >= 0 ? Math.min(mx, n) : null; };
 const qtyOf = r => { const q = qN(r && r.qty, 999), a = qN(r && r.p1, 365), b = qN(r && r.pn, 365); if (q == null || a == null || b == null) return {}; const o = { qty: Math.floor(q), p1: Math.round(a * 10) / 10, pn: Math.round(b * 10) / 10 }, x = qN(r.o1, 365), y = qN(r.on, 365); if (x != null) o.o1 = Math.round(x * 10) / 10; if (y != null) o.on = Math.round(y * 10) / 10; return o; };
+// Horas: 1 dia útil = 8 h de trabalho. hrs(5) = "40 h"; hDays(12) = 2 dias (arredonda para cima).
+const HPD = 8, hrs = d => `${String(Math.round((+d || 0) * HPD * 10) / 10).replace('.', ',')} h`, hDays = h => Math.min(999, Math.ceil(Math.max(0, +h || 0) / HPD - 1e-9));
 const qtyDays = (q, p1, pn) => !q ? 0 : Math.min(999, Math.ceil(p1 + (q - 1) * pn - 1e-9));
 const DM_ROWS = ['Discovery', 'Escrita da especificação', 'Validação da especificação com negócio', 'Refinamento com TI + Negócio', 'Ajustes da especificação do refinamento anterior', 'Validação final com TI'];
 // Modelos do D−: listas de atividades (com dias úteis e responsáveis) que a pessoa guarda para reaproveitar.
@@ -2611,7 +2619,7 @@ function markSel() { document.querySelectorAll('.g-row.t').forEach(r => r.classL
 /* ---------- dica sobre a barra ---------- */
 function showTip(t, e) {
   const s = d2n(t.start), en = d2n(t.end), st = status(t), tip = $('#tip');
-  tip.innerHTML = `<b>${esc(t.name)}</b><span>${t.milestone ? fmtLong(s) : `${fmtLong(s)} a ${fmtLong(en)}, ${en - s + 1} dias`}</span><span>${STL[st]}${t.milestone ? '' : ', ' + t.progress + '% concluído'}${t.owner ? ', ' + esc(t.owner) : ''}</span>${lagOf(t) > 0 && d2n(t.end) >= todayN ? `<span class="tip-beh">${lagOf(t)} ${lagOf(t) === 1 ? 'dia útil' : 'dias úteis'} atrás do previsto: deveria estar em ${expPct(t)}%</span>` : ''}${t.bs ? `<span>Plano: ${fmtCurto(d2n(t.bs))}${t.milestone ? '' : ' a ' + fmtCurto(d2n(t.be))} (${varTxt(en - d2n(t.be))})</span>` : ''}${t.note ? `<span class="tip-n">${esc(t.note.length > 160 ? t.note.slice(0, 160) + '…' : t.note)}</span>` : ''}`;
+  tip.innerHTML = `<b>${esc(t.name)}</b><span>${t.milestone ? fmtLong(s) : `${fmtLong(s)} a ${fmtLong(en)}, ${en - s + 1} dias`}</span><span>${STL[st]}${t.milestone ? '' : ', ' + t.progress + '% concluído'}${t.owner ? ', ' + esc(t.owner) : ''}</span>${lagOf(t) > 0 && d2n(t.end) >= todayN ? `<span class="tip-beh">${lagOf(t)} ${lagOf(t) === 1 ? 'dia útil' : 'dias úteis'} (${hrs(lagOf(t))}) atrás do previsto: deveria estar em ${expPct(t)}%</span>` : ''}${t.bs ? `<span>Plano: ${fmtCurto(d2n(t.bs))}${t.milestone ? '' : ' a ' + fmtCurto(d2n(t.be))} (${varTxt(en - d2n(t.be))})</span>` : ''}${t.note ? `<span class="tip-n">${esc(t.note.length > 160 ? t.note.slice(0, 160) + '…' : t.note)}</span>` : ''}`;
   tip.classList.add('on');
   tip.style.left = Math.min(e.clientX + 14, innerWidth - tip.offsetWidth - 8) + 'px';
   tip.style.top = Math.min(e.clientY + 18, innerHeight - tip.offsetHeight - 8) + 'px';
@@ -3371,7 +3379,7 @@ const ACT = {
   print: () => print(),
   rag: () => {
     const p = cur(), F = $('#fRag').elements, T = tolOf(p);
-    F.late.value = T.late; F.slip.value = T.slip; const RC = ragCfg(); F.rw.value = RC.w; F.rl.value = RC.l; $('#ragRule').innerHTML = ragList(p, T, RC);
+    F.late.value = T.late; F.slip.value = T.slip; const RC = ragCfg(); F.rw.value = RC.w; F.rl.value = RC.l; ragHrs(); $('#ragRule').innerHTML = ragList(p, T, RC);
     const d = $('#dlgRag'); d.returnValue = ''; d.showModal();
   },
   // destacar feriados liga também a exibição deles (se estiver desligada em Datas da empresa)
@@ -3613,7 +3621,7 @@ $('#btnOpen').addEventListener('click', () => $('#fileOpen').click());
 $('#btnManual').addEventListener('click', () => $('#dlgManual').showModal());
 // Novidades: as seções do Manual que mudaram nesta versão ganham um selo, e o botão Manual avisa quem ainda não abriu desde então.
 // A cada versão nova, troque a data e a lista abaixo.
-const NOVIDADES = { versao: '2026-12-01', secoes: ['Backup e onde ficam os dados', 'Cenários e orçamento', 'Planejar D− (de trás para frente)', 'Onde fica cada coisa', 'Situação do projeto', 'Recursos e conflitos', 'Ler o cronograma', 'Visão geral dos projetos', 'Relatório executivo e PowerPoint', 'Logo do projeto'] };
+const NOVIDADES = { versao: '2026-12-03', secoes: ['Planejar D− (de trás para frente)', 'Cenários e orçamento'] };
 {
   const sums = [...document.querySelectorAll('#dlgManual summary')].filter(x => NOVIDADES.secoes.includes(x.textContent.trim()));
   sums.forEach(x => x.insertAdjacentHTML('beforeend', '<span class="man-new">Novo nesta versão</span>'));
@@ -3679,7 +3687,7 @@ const fmtDia = n => `${DSEM[dow(n)]} ${fmtBR(n).slice(0, 5)}`;
 function dmRow(r) {
   const Q = qtyOf(r), qa = Q.qty != null ? ` data-q="${Q.qty}" data-p1="${Q.p1}" data-pn="${Q.pn}"${Q.o1 != null ? ` data-o1="${Q.o1}"` : ''}${Q.on != null ? ` data-on="${Q.on}"` : ''}` : '';
   const b = (k, l) => `<button type="button" data-dm="${k}" aria-label="${l}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="${DMI[k]}"/></svg></button>`;
-  return `<tr data-tid="${esc(r.tid || '')}"${qa}><td class="dm-n"></td><td><input class="dm-a" value="${esc(r.name)}" maxlength="200" aria-label="Atividade"></td><td><input class="dm-d" type="number" min="0" max="999" step="1" inputmode="numeric" value="${r.days || ''}" placeholder="0" aria-label="Dias úteis de ${esc(r.name)}"></td><td><input class="dm-o" value="${esc(r.owner || '')}" list="owners" maxlength="120" aria-label="Responsável" placeholder="Opcional"></td><td class="dm-dt"></td><td class="dm-act">${b('up', 'Subir')}${b('down', 'Descer')}${b('del', 'Tirar a atividade')}</td></tr>`;
+  return `<tr data-tid="${esc(r.tid || '')}"${qa}><td class="dm-n"></td><td><input class="dm-a" value="${esc(r.name)}" maxlength="200" aria-label="Atividade"></td><td class="dm-pc"><input class="dm-p" type="number" min="0" max="999" step="1" inputmode="numeric" value="${Q.qty ?? ''}" placeholder="—" aria-label="Quantidade de produtos de ${esc(r.name)}"></td><td><input class="dm-d" type="number" min="0" max="999" step="1" inputmode="numeric" value="${r.days || ''}" placeholder="0" aria-label="Dias úteis de ${esc(r.name)}"></td><td><input class="dm-h" type="number" min="0" max="7992" step="1" inputmode="numeric" value="${r.days ? r.days * HPD : ''}" placeholder="0" aria-label="Horas de ${esc(r.name)} (8 h por dia útil)"></td><td><input class="dm-o" value="${esc(r.owner || '')}" list="owners" maxlength="120" aria-label="Responsável" placeholder="Opcional"></td><td class="dm-dt"></td><td class="dm-act">${b('up', 'Subir')}${b('down', 'Descer')}${b('del', 'Tirar a atividade')}</td></tr>`;
 }
 const dmRows = () => [...$('#dmBody').children].map(tr => { const r = { name: tr.querySelector('.dm-a').value, days: tr.querySelector('.dm-d').value, owner: tr.querySelector('.dm-o').value, tid: tr.dataset.tid }, d = tr.dataset;
   if (d.q != null && Math.floor(+r.days || 0) === qtyDays(+d.q, +d.p1, +d.pn)) Object.assign(r, { qty: +d.q, p1: +d.p1, pn: +d.pn, ...(d.o1 != null ? { o1: +d.o1 } : {}), ...(d.on != null ? { on: +d.on } : {}) });
@@ -3688,11 +3696,13 @@ const dmRows = () => [...$('#dmBody').children].map(tr => { const r = { name: tr
 function dmCalc() {
   const F = $('#fDm').elements, a = F.anchor.value ? d2n(F.anchor.value) : NaN, rows = dmRows(), trs = [...$('#dmBody').children];
   $('#dmMsN').textContent = F.msName.value.trim() || 'Marco (dê um nome acima)';
+  trs.forEach(tr => { const P = tr.querySelector('.dm-p'), w = dmW(tr); P.disabled = !w && P.value === ''; P.title = w ? `Pesos: 1º produto ${w.p1} e demais ${w.pn} dias úteis` : P.disabled ? 'Esta atividade não tem pesos por produto no cenário. Defina em Projeto › Pesos e quantidade de produtos.' : ''; });
+  $('#dmBody').closest('table').classList.toggle('no-q', !trs.some(tr => !tr.querySelector('.dm-p').disabled));
   trs.forEach((tr, i) => { tr.querySelector('.dm-n').textContent = i + 1; tr.querySelector('[data-dm=up]').disabled = i === 0; tr.querySelector('[data-dm=down]').disabled = i === trs.length - 1; });
   const w = $('#dmWarn'), sum = $('#dmSum'); sum.classList.remove('bad');
   if (isNaN(a)) { trs.forEach(tr => { const c = tr.querySelector('.dm-dt'); c.className = 'dm-dt off'; c.textContent = 'informe a data do marco'; }); $('#dmMsD').textContent = ''; w.hidden = true; sum.textContent = 'Comece pelo nome e pela data do marco.'; return; }
   const sp = dminus(a, rows.map(r => r.days)), total = rows.reduce((t, r) => t + Math.max(0, Math.min(999, Math.floor(+r.days || 0))), 0);
-  sp.forEach((x, i) => { const c = trs[i].querySelector('.dm-dt'), q = rows[i].qty; c.className = 'dm-dt' + (x ? '' : ' off'); c.innerHTML = (x ? `<b>${fmtDia(x.s)}</b> a <b>${fmtDia(x.e)}</b>` : 'sem dias, fica de fora') + (q != null ? `<i class="dm-q">${q} ${q === 1 ? 'produto' : 'produtos'}: ${rows[i].p1} + ${Math.max(0, q - 1)} × ${rows[i].pn}</i>` : ''); });
+  sp.forEach((x, i) => { const c = trs[i].querySelector('.dm-dt'), q = rows[i].qty; c.className = 'dm-dt' + (x ? '' : ' off'); c.innerHTML = (x ? `<b>${fmtDia(x.s)}</b> a <b>${fmtDia(x.e)}</b>` : 'sem dias, fica de fora') + (q != null ? `<i class="dm-q">${q} ${q === 1 ? 'produto' : 'produtos'}: ${rows[i].p1} + ${Math.max(0, q - 1)} × ${rows[i].pn} = ${qtyDays(q, rows[i].p1, rows[i].pn)} d (${hrs(qtyDays(q, rows[i].p1, rows[i].pn))})</i>` : ''); });
   $('#dmMsD').innerHTML = `<b>${DSEM[dow(a)]} ${fmtBR(a)}</b>`;
   const hol = holidays(new Date(a * DAY).getUTCFullYear()).find(h => a >= h.s && a <= h.e);
   w.hidden = isWork(a);
@@ -3702,7 +3712,7 @@ function dmCalc() {
   const late = first.s < todayN;
   sum.classList.toggle('bad', late);
   sum.innerHTML = late ? `Não cabe: precisaria ter começado em <b>${fmtDia(first.s)}/${new Date(first.s * DAY).getUTCFullYear()}</b>. Reduza os dias ou reveja a data do marco.`
-    : `Comece em <b>${DSEM[dow(first.s)]} ${fmtBR(first.s)}</b>: ${total} ${total === 1 ? 'dia útil' : 'dias úteis'} de preparação até o marco.`;
+    : `Comece em <b>${DSEM[dow(first.s)]} ${fmtBR(first.s)}</b>: ${total} ${total === 1 ? 'dia útil' : 'dias úteis'} (${hrs(total)}) de preparação até o marco.`;
 }
 // lista de modelos no topo da janela; o padrão aparece marcado
 function dmModList(sel) {
@@ -3731,7 +3741,26 @@ function openDm(p) {
   $('#dmT').textContent = p ? 'Replanejar D−' : 'Planejar D−'; $('#dmOk').textContent = p ? 'Replanejar' : 'Criar cronograma';
   dmCalc(); const d = $('#dlgDm'); d.returnValue = ''; d.showModal(); (p ? F.anchor : F.nome).focus();
 }
-$('#fDm').addEventListener('input', dmCalc);
+// peso por produto da atividade: o gravado na linha; sem ele, o do cenário do projeto (Pesos)
+const dmCen = () => dmFor ? cenOf(dmFor) : CEN() === '*' ? '' : CEN();
+function dmW(tr) {
+  const d = tr.dataset; if (d.p1 != null && d.pn != null) return { p1: +d.p1, pn: +d.pn };
+  const w = cenWOf(dmCen())[wKey(tr.querySelector('.dm-a').value)]; return w && w.p1 != null && w.pn != null ? { p1: w.p1, pn: w.pn } : null;
+}
+// Produtos, dias úteis e horas andam juntos: produtos dão os dias (pelos pesos), dias dão as horas (8 h/dia) e horas dão os dias (para cima)
+$('#fDm').addEventListener('input', e => {
+  const t = e.target, tr = t.closest('#dmBody tr');
+  if (tr) {
+    const D = tr.querySelector('.dm-d'), H = tr.querySelector('.dm-h'), P = tr.querySelector('.dm-p'), d = tr.dataset;
+    const fromD = () => { H.value = D.value === '' ? '' : Math.floor(+D.value || 0) * HPD; if (d.q != null && Math.floor(+D.value || 0) !== qtyDays(+d.q, +d.p1, +d.pn)) { delete d.q; P.value = ''; } };
+    if (t === H) { D.value = H.value === '' ? '' : hDays(H.value) || ''; if (d.q != null && Math.floor(+D.value || 0) !== qtyDays(+d.q, +d.p1, +d.pn)) { delete d.q; P.value = ''; } }
+    else if (t === D) fromD();
+    else if (t === P) { const w = dmW(tr);
+      if (P.value === '') delete d.q;
+      else if (w) { const q = Math.max(0, Math.min(999, Math.floor(+P.value || 0))); Object.assign(d, { q, p1: w.p1, pn: w.pn }); D.value = qtyDays(q, w.p1, w.pn) || ''; H.value = D.value === '' ? '' : D.value * HPD; } }
+  }
+  dmCalc();
+});
 $('#dmBody').addEventListener('click', e => {
   const b = e.target.closest('[data-dm]'); if (!b) return; const tr = b.closest('tr');
   if (b.dataset.dm === 'up' && tr.previousElementSibling) tr.previousElementSibling.before(tr);
@@ -3778,7 +3807,7 @@ function diShow(parsed, err) {
     if (it.err) return `<tr class="err"><td>${esc(it.name)}</td><td>—</td><td>—</td><td>—</td>${parsed.ownCol ? '<td>—</td>' : ''}<td><span class="di-st err">Fica de fora: ${esc(it.err)}</span> <small>linha ${it.line}</small></td></tr>`;
     const sp = dminus(it.anchor, it.days), first = sp.find(Boolean), tot = it.days.reduce((a, b) => a + b, 0), isUpd = upd && ex.has(norm(it.name)), late = first.s < todayN;
     isUpd ? nUpd++ : nNew++; if (late) nLate++;
-    return `<tr><td>${esc(it.name)}</td><td>${DSEM[dow(it.anchor)]} ${fmtBR(it.anchor)}</td><td>${DSEM[dow(first.s)]} ${fmtBR(first.s)}</td><td>${tot}</td>${parsed.ownCol ? `<td>${it.owner ? esc(it.owner) : '<span class="muted">—</span>'}</td>` : ''}<td><span class="di-st ${isUpd ? 'upd' : 'new'}">${isUpd ? 'Replaneja o existente' : 'Novo'}</span>${late ? ' <span class="di-st late">Não cabe: começaria antes de hoje</span>' : ''}</td></tr>`;
+    return `<tr><td>${esc(it.name)}</td><td>${DSEM[dow(it.anchor)]} ${fmtBR(it.anchor)}</td><td>${DSEM[dow(first.s)]} ${fmtBR(first.s)}</td><td>${tot} <small class="muted">(${hrs(tot)})</small></td>${parsed.ownCol ? `<td>${it.owner ? esc(it.owner) : '<span class="muted">—</span>'}</td>` : ''}<td><span class="di-st ${isUpd ? 'upd' : 'new'}">${isUpd ? 'Replaneja o existente' : 'Novo'}</span>${late ? ' <span class="di-st late">Não cabe: começaria antes de hoje</span>' : ''}</td></tr>`;
   }).join('');
   const bad = parsed.items.filter(it => it.err).length;
   box.innerHTML = `<p class="di-head">Marco: <b>${esc(parsed.msName)}</b>${parsed.ownCol ? ' · com coluna de <b>Responsável</b>' : ''} · ${parsed.acts.length} ${parsed.acts.length === 1 ? 'atividade' : 'atividades'}: ${parsed.acts.map(a => `<b>${esc(a)}</b>`).join(', ')}</p>`
@@ -3848,13 +3877,13 @@ function diWRender() {
   DI_W = RX.acts.map((n, j) => { const o = DI_W[j] && DI_W[j].p1 != null && wKey(DI_W[j].name) === wKey(n) ? DI_W[j] : base[wKey(n)] || {}; return { name: n, p1: o.p1 ?? null, pn: o.pn ?? null }; });
   const cn = diCenV() ? `cenário ${diCenV()}` : 'sem cenário';
   box.hidden = false;
-  box.innerHTML = `<p class="di-wh"><b>${DI_ONE ? 'Atividades e pesos por produto' : 'Pesos por produto'}</b> (dias úteis) do ${esc(cn)}. Prazo da atividade = 1º produto + (quantidade − 1) × demais produtos.${RX.one ? ` A coluna <b>${esc(RX.one)}</b> vale para todas as atividades abaixo. Renomeie, mude a ordem, tire ou inclua atividades.` : ''}</p>
-    <table class="di-wt"><thead><tr><th>Atividade</th><th>1º produto</th><th>Demais produtos</th><th>Exemplo: 10 produtos</th>${DI_ONE ? '<th><span class="vh">Ordem</span></th>' : ''}</tr></thead><tbody>${DI_W.map((w, j) => `<tr><td>${DI_ONE ? `<input class="di-wn" data-wn="${j}" value="${esc(w.name)}" maxlength="200" aria-label="Nome da atividade ${j + 1}">` : esc(w.name)}</td><td><input type="number" min="0" max="365" step="0.5" data-w="${j}" data-k="p1" value="${w.p1 ?? ''}" aria-label="Dias úteis do primeiro produto em ${esc(w.name)}"></td><td><input type="number" min="0" max="365" step="0.5" data-w="${j}" data-k="pn" value="${w.pn ?? ''}" aria-label="Dias úteis de cada um dos demais produtos em ${esc(w.name)}"></td><td class="di-wx">${w.p1 != null && w.pn != null ? `${qtyDays(10, w.p1, w.pn)} dias úteis` : '—'}</td>${DI_ONE ? `<td class="dm-act"><button type="button" data-wm="up:${j}" aria-label="Subir ${esc(w.name)}"${j ? '' : ' disabled'}><svg viewBox="0 0 16 16" aria-hidden="true"><path d="${DMI.up}"/></svg></button><button type="button" data-wm="down:${j}" aria-label="Descer ${esc(w.name)}"${j < DI_W.length - 1 ? '' : ' disabled'}><svg viewBox="0 0 16 16" aria-hidden="true"><path d="${DMI.down}"/></svg></button><button type="button" data-wm="del:${j}" aria-label="Tirar ${esc(w.name)}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="${DMI.del}"/></svg></button></td>` : ''}</tr>`).join('')}</tbody></table>${DI_ONE ? `<div class="di-wb"><button type="button" class="btn slim" id="btnDiWAdd">+ Adicionar atividade</button><span class="muted">Estas atividades entram em todos os projetos, na ordem da tabela, e ficam guardadas para o ${esc(cn)}.</span></div>` : ''}`;
+  box.innerHTML = `<p class="di-wh"><b>${DI_ONE ? 'Atividades e pesos por produto' : 'Pesos por produto'}</b> (dias úteis; 1 dia útil = 8 h) do ${esc(cn)}. Prazo da atividade = 1º produto + (quantidade − 1) × demais produtos.${RX.one ? ` A coluna <b>${esc(RX.one)}</b> vale para todas as atividades abaixo. Renomeie, mude a ordem, tire ou inclua atividades.` : ''}</p>
+    <table class="di-wt"><thead><tr><th>Atividade</th><th>1º produto</th><th>Demais produtos</th><th>Exemplo: 10 produtos</th>${DI_ONE ? '<th><span class="vh">Ordem</span></th>' : ''}</tr></thead><tbody>${DI_W.map((w, j) => `<tr><td>${DI_ONE ? `<input class="di-wn" data-wn="${j}" value="${esc(w.name)}" maxlength="200" aria-label="Nome da atividade ${j + 1}">` : esc(w.name)}</td><td><input type="number" min="0" max="365" step="0.5" data-w="${j}" data-k="p1" value="${w.p1 ?? ''}" aria-label="Dias úteis do primeiro produto em ${esc(w.name)}"></td><td><input type="number" min="0" max="365" step="0.5" data-w="${j}" data-k="pn" value="${w.pn ?? ''}" aria-label="Dias úteis de cada um dos demais produtos em ${esc(w.name)}"></td><td class="di-wx">${w.p1 != null && w.pn != null ? `${qtyDays(10, w.p1, w.pn)} dias úteis (${hrs(qtyDays(10, w.p1, w.pn))})` : '—'}</td>${DI_ONE ? `<td class="dm-act"><button type="button" data-wm="up:${j}" aria-label="Subir ${esc(w.name)}"${j ? '' : ' disabled'}><svg viewBox="0 0 16 16" aria-hidden="true"><path d="${DMI.up}"/></svg></button><button type="button" data-wm="down:${j}" aria-label="Descer ${esc(w.name)}"${j < DI_W.length - 1 ? '' : ' disabled'}><svg viewBox="0 0 16 16" aria-hidden="true"><path d="${DMI.down}"/></svg></button><button type="button" data-wm="del:${j}" aria-label="Tirar ${esc(w.name)}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="${DMI.del}"/></svg></button></td>` : ''}</tr>`).join('')}</tbody></table>${DI_ONE ? `<div class="di-wb"><button type="button" class="btn slim" id="btnDiWAdd">+ Adicionar atividade</button><span class="muted">Estas atividades entram em todos os projetos, na ordem da tabela, e ficam guardadas para o ${esc(cn)}.</span></div>` : ''}`;
 }
 function diSet(raw, err) { DI_RAW = err ? null : raw; diWRender(); diShow(err ? null : diCompute(raw), err); }
 $('#diW').addEventListener('input', e => {
   const i = e.target.closest('[data-w]'); if (!i) return; const w = DI_W[+i.dataset.w]; w[i.dataset.k] = qN(i.value, 365);
-  const x = i.closest('tr').querySelector('.di-wx'); x.textContent = w.p1 != null && w.pn != null ? `${qtyDays(10, w.p1, w.pn)} dias úteis` : '—';
+  const x = i.closest('tr').querySelector('.di-wx'); x.textContent = w.p1 != null && w.pn != null ? `${qtyDays(10, w.p1, w.pn)} dias úteis (${hrs(qtyDays(10, w.p1, w.pn))})` : '—';
   diShow(diCompute(DI_RAW));
 });
 $('#diW').addEventListener('change', e => { const i = e.target.closest('[data-wn]'); if (!i) return; DI_W[+i.dataset.wn].name = i.value.trim().replace(/\s+/g, ' ') || 'Atividade'; diShow(diCompute(DI_RAW)); });
@@ -3884,20 +3913,22 @@ function pesActs(cen) {
   const qps = ps.filter(p => p.dplan.rows.some(r => r.qty != null));
   // pesos próprios de cada projeto (vazio = usa o do grupo)
   const ov = {}; qps.forEach(p => { ov[p.id] = {}; p.dplan.rows.forEach(r => { if (r.qty != null) ov[p.id][wKey(r.name)] = { o1: r.o1 ?? null, on: r.on ?? null }; }); });
-  return { ps: qps, acts: [...acts.values()], ov };
+  // quantidade de produtos de cada atividade em cada projeto (editável aqui)
+  const qt = {}; qps.forEach(p => { qt[p.id] = {}; p.dplan.rows.forEach(r => { if (r.qty != null) qt[p.id][wKey(r.name)] = r.qty; }); });
+  return { ps: qps, acts: [...acts.values()], ov, qt };
 }
 // peso que vale para a atividade de um projeto: o próprio, se preenchido; senão, o do grupo
 const pesEff = (w, o) => ({ p1: o && o.o1 != null ? o.o1 : w.p1, pn: o && o.on != null ? o.on : w.pn });
 function pesPreview() {
   const W = new Map(PES.acts.map(a => [wKey(a.name), a])), rows = PES.ps.map(p => {
-    const ovp = PES.ov[p.id] || {};
+    const ovp = PES.ov[p.id] || {}, qtp = (PES.qt || {})[p.id] || {};
     const nr = p.dplan.rows.map(r => { const k = wKey(r.name), w = r.qty != null && W.get(k); if (!w) return r;
-      const o = ovp[k] || {}, e = pesEff(w, o), out = { ...r }; delete out.o1; delete out.on;
+      const o = ovp[k] || {}, e = pesEff(w, o), out = { ...r, qty: qtp[k] ?? r.qty }; delete out.o1; delete out.on;
       if (o.o1 != null) out.o1 = o.o1; if (o.on != null) out.on = o.on;
       if (e.p1 == null || e.pn == null) return { ...out, p1: r.p1, pn: r.pn };
-      return { ...out, p1: e.p1, pn: e.pn, days: qtyDays(r.qty, e.p1, e.pn) }; });
+      return { ...out, p1: e.p1, pn: e.pn, days: qtyDays(out.qty, e.p1, e.pn) }; });
     const a = d2n(p.dplan.anchor), sp0 = dminus(a, p.dplan.rows.map(r => r.days)).find(Boolean), sp1 = dminus(a, nr.map(r => r.days)).find(Boolean);
-    const ch = nr.some((r, i) => { const o = p.dplan.rows[i]; return r.days !== o.days || (r.o1 ?? null) !== (o.o1 ?? null) || (r.on ?? null) !== (o.on ?? null) || r.p1 !== o.p1 || r.pn !== o.pn; });
+    const ch = nr.some((r, i) => { const o = p.dplan.rows[i]; return r.days !== o.days || r.qty !== o.qty || (r.o1 ?? null) !== (o.o1 ?? null) || (r.on ?? null) !== (o.on ?? null) || r.p1 !== o.p1 || r.pn !== o.pn; });
     return { p, nr, s0: sp0 && sp0.s, s1: sp1 && sp1.s, ch, moved: nr.some((r, i) => r.days !== p.dplan.rows[i].days) };
   });
   return rows;
@@ -3905,16 +3936,16 @@ function pesPreview() {
 const pIn = (attrs, v, ph, label) => `<input type="number" min="0" max="365" step="0.5" ${attrs} value="${v ?? ''}"${ph != null ? ` placeholder="${ph}"` : ''} aria-label="${esc(label)}">`;
 function renderPes() {
   const { cen } = PES, R = pesPreview(), nch = R.filter(x => x.ch).length;
-  $('#peT').textContent = `Pesos por produto: ${cen || 'sem cenário'}`;
-  $('#peBody').innerHTML = PES.acts.length ? `<h4 class="pe-h">Pesos do grupo</h4><p class="muted pe-s">Valem para todos os projetos do cenário que não têm peso próprio.</p><table class="di-wt"><thead><tr><th>Atividade</th><th>1º produto</th><th>Demais produtos</th><th>Projetos</th></tr></thead><tbody>${PES.acts.map((a, j) => `<tr><td>${esc(a.name)}</td><td>${pIn(`data-pe="${j}" data-k="p1"`, a.p1, null, `Dias úteis do primeiro produto em ${a.name}`)}</td><td>${pIn(`data-pe="${j}" data-k="pn"`, a.pn, null, `Dias úteis de cada um dos demais produtos em ${a.name}`)}</td><td>${a.n}</td></tr>`).join('')}</tbody></table>`
-    + `<h4 class="pe-h">Pesos por projeto</h4><p class="muted pe-s">Preencha só onde um projeto foge da regra: o peso preenchido vale para aquele projeto e ignora o do grupo. Vazio (em cinza, o peso do grupo) usa o do grupo; apague para voltar a ele.</p>
-      <div class="pe-wrap"><table class="pe-m"><thead><tr><th rowspan="2" class="pe-pn">Projeto</th>${PES.acts.map(a => `<th colspan="2" class="pe-ah">${esc(a.name)}</th>`).join('')}</tr><tr>${PES.acts.map(() => '<th>1º</th><th>demais</th>').join('')}</tr></thead><tbody>${PES.ps.map(p => {
-        const q = new Map(p.dplan.rows.filter(r => r.qty != null).map(r => [wKey(r.name), r.qty])), ovp = PES.ov[p.id] || {}, own = PES.acts.some(a => { const o = ovp[wKey(a.name)]; return o && (o.o1 != null || o.on != null); });
-        return `<tr${own ? ' class="own"' : ''}><th class="pe-pn" scope="row">${esc(p.name)}${own ? ' <small>peso próprio</small>' : ''}</th>${PES.acts.map(a => { const k = wKey(a.name); if (!q.has(k)) return '<td colspan="2" class="pe-na">—</td>'; const o = ovp[k] || {};
-          return `<td class="${o.o1 != null ? 'on' : ''}">${pIn(`data-po="${p.id}" data-a="${esc(k)}" data-k="o1"`, o.o1, a.p1 ?? '', `${p.name}, ${a.name}: dias úteis do primeiro produto (vazio usa o do grupo)`)}<small>${q.get(k)} prod.</small></td><td class="${o.on != null ? 'on' : ''}">${pIn(`data-po="${p.id}" data-a="${esc(k)}" data-k="on"`, o.on, a.pn ?? '', `${p.name}, ${a.name}: dias úteis de cada um dos demais produtos (vazio usa o do grupo)`)}<small aria-hidden="true">&nbsp;</small></td>`; }).join('')}</tr>`; }).join('')}</tbody></table></div>`
+  $('#peT').textContent = `Pesos e quantidade de produtos: ${cen || 'sem cenário'}`;
+  $('#peBody').innerHTML = PES.acts.length ? `<h4 class="pe-h">Pesos do grupo</h4><p class="muted pe-s">Valem para todos os projetos do cenário que não têm peso próprio.</p><table class="di-wt"><thead><tr><th>Atividade</th><th>1º produto</th><th>Demais produtos</th><th>Em horas (8 h/dia)</th><th>Projetos</th></tr></thead><tbody>${PES.acts.map((a, j) => `<tr><td>${esc(a.name)}</td><td>${pIn(`data-pe="${j}" data-k="p1"`, a.p1, null, `Dias úteis do primeiro produto em ${a.name}`)}</td><td>${pIn(`data-pe="${j}" data-k="pn"`, a.pn, null, `Dias úteis de cada um dos demais produtos em ${a.name}`)}</td><td class="di-wx">${a.p1 != null && a.pn != null ? `1º ${hrs(a.p1)} · demais ${hrs(a.pn)}` : '—'}</td><td>${a.n}</td></tr>`).join('')}</tbody></table>`
+    + `<h4 class="pe-h">Quantidade e pesos por projeto</h4><p class="muted pe-s">Em <b>qtd.</b>, mude a quantidade de produtos de cada atividade no projeto. Nos pesos, preencha só onde um projeto foge da regra: o peso preenchido vale para aquele projeto e ignora o do grupo. Vazio (em cinza, o peso do grupo) usa o do grupo; apague para voltar a ele.</p>
+      <div class="pe-wrap"><table class="pe-m"><thead><tr><th rowspan="2" class="pe-pn">Projeto</th>${PES.acts.map(a => `<th colspan="3" class="pe-ah">${esc(a.name)}</th>`).join('')}</tr><tr>${PES.acts.map(() => '<th class="pe-qh">qtd.</th><th>1º</th><th>demais</th>').join('')}</tr></thead><tbody>${PES.ps.map(p => {
+        const q = new Map(p.dplan.rows.filter(r => r.qty != null).map(r => [wKey(r.name), (PES.qt[p.id] || {})[wKey(r.name)] ?? r.qty])), nrp = (R.find(x => x.p === p) || {}).nr || [], ovp = PES.ov[p.id] || {}, own = PES.acts.some(a => { const o = ovp[wKey(a.name)]; return o && (o.o1 != null || o.on != null); });
+        return `<tr${own ? ' class="own"' : ''}><th class="pe-pn" scope="row">${esc(p.name)}${own ? ' <small>peso próprio</small>' : ''}</th>${PES.acts.map(a => { const k = wKey(a.name); if (!q.has(k)) return '<td colspan="3" class="pe-na">—</td>'; const o = ovp[k] || {}, nd = (nrp.find(r => wKey(r.name) === k) || {}).days, q0 = (p.dplan.rows.find(r => wKey(r.name) === k) || {}).qty;
+          return `<td class="pe-q${q.get(k) !== q0 ? ' on' : ''}"><input type="number" min="0" max="999" step="1" inputmode="numeric" data-pq="${p.id}" data-a="${esc(k)}" value="${q.get(k)}" aria-label="${esc(`${p.name}, ${a.name}: quantidade de produtos`)}"><small>${nd != null ? `${nd} d · ${hrs(nd)}` : '&nbsp;'}</small></td><td class="${o.o1 != null ? 'on' : ''}">${pIn(`data-po="${p.id}" data-a="${esc(k)}" data-k="o1"`, o.o1, a.p1 ?? '', `${p.name}, ${a.name}: dias úteis do primeiro produto (vazio usa o do grupo)`)}<small aria-hidden="true">&nbsp;</small></td><td class="${o.on != null ? 'on' : ''}">${pIn(`data-po="${p.id}" data-a="${esc(k)}" data-k="on"`, o.on, a.pn ?? '', `${p.name}, ${a.name}: dias úteis de cada um dos demais produtos (vazio usa o do grupo)`)}<small aria-hidden="true">&nbsp;</small></td>`; }).join('')}</tr>`; }).join('')}</tbody></table></div>`
     : '<p class="muted">Nenhum projeto deste cenário foi importado com quantidade de produtos. Use <b>Planejar D− › Importar vários projetos</b> e escolha <b>Quantidade de produtos</b>.</p>';
   $('#pePrev').innerHTML = R.length ? `<h4>O que muda</h4><table class="di-t"><thead><tr><th>Projeto</th><th>Marco</th><th>Começa hoje em</th><th>Passa a começar em</th><th></th></tr></thead><tbody>${R.map(x => { const dd = x.s1 != null && x.s0 != null ? wdIn(Math.min(x.s0, x.s1), Math.max(x.s0, x.s1)) - 1 : 0, late = x.s1 != null && x.s1 < todayN;
-    return `<tr${x.ch ? '' : ' class="err"'}><td>${esc(x.p.name)}</td><td>${fmtBR(d2n(x.p.dplan.anchor))}</td><td>${x.s0 != null ? fmtBR(x.s0) : '—'}</td><td>${x.s1 != null ? `<b>${fmtBR(x.s1)}</b>` : '—'}</td><td>${!x.ch ? 'sem mudança' : !x.moved ? 'mesmas datas' : `<span class="di-st ${x.s1 < x.s0 ? 'late' : 'new'}">${x.s1 < x.s0 ? `${dd} d úteis antes` : `${dd} d úteis depois`}</span>`}${late ? ' <span class="di-st late">não cabe</span>' : ''}</td></tr>`; }).join('')}</tbody></table>` : '';
+    return `<tr${x.ch ? '' : ' class="err"'}><td>${esc(x.p.name)}</td><td>${fmtBR(d2n(x.p.dplan.anchor))}</td><td>${x.s0 != null ? fmtBR(x.s0) : '—'}</td><td>${x.s1 != null ? `<b>${fmtBR(x.s1)}</b>` : '—'}</td><td>${!x.ch ? 'sem mudança' : !x.moved ? 'mesmas datas' : `<span class="di-st ${x.s1 < x.s0 ? 'late' : 'new'}">${x.s1 < x.s0 ? `${dd} d úteis (${hrs(dd)}) antes` : `${dd} d úteis (${hrs(dd)}) depois`}</span>`}${late ? ' <span class="di-st late">não cabe</span>' : ''}</td></tr>`; }).join('')}</tbody></table>` : '';
   $('#peOk').disabled = !nch; $('#peOk').textContent = nch ? `Salvar e replanejar ${nch} ${nch === 1 ? 'projeto' : 'projetos'}` : 'Nada mudou';
 }
 function openPes(cen) {
@@ -3923,7 +3954,9 @@ function openPes(cen) {
 // redesenha mantendo o cursor no campo que estava sendo digitado
 const pesKeep = sel => { renderPes(); const ni = $('#peBody').querySelector(sel); if (ni) { ni.focus(); const v = ni.value; ni.value = ''; ni.value = v; } };
 $('#peBody').addEventListener('input', e => {
-  const g = e.target.closest('[data-pe]'), o = e.target.closest('[data-po]');
+  const g = e.target.closest('[data-pe]'), o = e.target.closest('[data-po]'), pq = e.target.closest('[data-pq]');
+  if (pq) { if (pq.value === '') return; const m = (PES.qt[pq.dataset.pq] = PES.qt[pq.dataset.pq] || {}); m[pq.dataset.a] = Math.max(0, Math.min(999, Math.floor(+pq.value || 0)));
+    return pesKeep(`[data-pq="${pq.dataset.pq}"][data-a="${CSS.escape(pq.dataset.a)}"]`); }
   if (g) { PES.acts[+g.dataset.pe][g.dataset.k] = qN(g.value, 365); return pesKeep(`[data-pe="${g.dataset.pe}"][data-k="${g.dataset.k}"]`); }
   if (o) { const m = (PES.ov[o.dataset.po] = PES.ov[o.dataset.po] || {}), c = (m[o.dataset.a] = m[o.dataset.a] || { o1: null, on: null }); c[o.dataset.k] = qN(o.value, 365);
     return pesKeep(`[data-po="${o.dataset.po}"][data-a="${CSS.escape(o.dataset.a)}"][data-k="${o.dataset.k}"]`); }
@@ -4036,6 +4069,9 @@ $('#mkHol').addEventListener('change', e => { state.showHol = e.target.checked; 
 $('#dlgMarks').addEventListener('close', () => { readMarks(); renderMarks(); });
 
 /* ---------- critério das cores ---------- */
+// equivalência em horas (8 h por dia útil) embaixo dos limites do ritmo
+const ragHrs = () => $('#fRag').querySelectorAll('[data-hof]').forEach(x => { const v = Math.floor(+$('#fRag').elements[x.dataset.hof].value || 0); x.textContent = v ? `= ${hrs(v)}` : ''; });
+$('#fRag').addEventListener('input', e => { if (e.target.name === 'rw' || e.target.name === 'rl') ragHrs(); });
 const rcOf = F => { const w = Math.max(1, Math.min(60, Math.round(+F.rw.value) || RAG_DEF.w)); return { w, l: Math.max(w + 1, Math.min(120, Math.round(+F.rl.value) || RAG_DEF.l)) }; };
 const ragList = (p, tol, rc) => ragRule({ ...p, tol }, rc).map(([k, l, t]) => `<li><span class="hb hb-${k}">${l}</span>${esc(t)}</li>`).join('');
 $('#fRag').addEventListener('input', () => { const F = $('#fRag').elements; $('#ragRule').innerHTML = ragList(cur(), { late: tolN(F.late.value), slip: tolN(F.slip.value) }, rcOf(F)); });
@@ -4063,7 +4099,7 @@ function repHTML(edit) {
   const ps = repProjects(), cnt = k => ps.filter(p => health(p)[0] === k).length;
   const chips = HCNT.filter(([k]) => cnt(k)).map(([k, a, b]) => `<span class="hb hb-${k}">${cnt(k)} ${cnt(k) === 1 ? a : b}</span>`).join('');
   const rows = ps.map(p => {
-    const per = perOf(p), sl = slipDays(p), ms = nextMs(p, 2), lt = lateOf(p), rk = riskOf(p), ar = [...lt.map(t => ['l', d2n(t.end) >= todayN ? `atrasada ${lagOf(t)} d úteis` : 'atrasada', t]), ...rk.map(t => ['r', 'em risco', t]), ...behindOf(p).filter(t => !t.risk).map(t => ['r', `${lagOf(t)} d úteis atrás`, t])];
+    const per = perOf(p), sl = slipDays(p), ms = nextMs(p, 2), lt = lateOf(p), rk = riskOf(p), ar = [...lt.map(t => ['l', d2n(t.end) >= todayN ? `atrasada ${lagOf(t)} d úteis (${hrs(lagOf(t))})` : 'atrasada', t]), ...rk.map(t => ['r', 'em risco', t]), ...behindOf(p).filter(t => !t.risk).map(t => ['r', `${lagOf(t)} d úteis (${hrs(lagOf(t))}) atrás`, t])];
     return `<section class="rp-row rp-p hb-${health(p)[0]}">
       <div>${logoBox(p, 'lg-rp')}<b>${esc(p.name)}</b>${p.area ? `<small>${esc(p.area)}</small>` : ''}</div>
       <div data-l="Situação"><span class="hb-w">${hb(p)}${tb(p)}</span><small>${pctOf(p)}% concluído${per ? `, termina ${fmtCurto(per[1])}` : ''}${p.baseAt && sl ? `, ${sl > 0 ? '+' : '−'}${Math.abs(sl)} d do plano` : ''}</small></div>
@@ -4603,8 +4639,8 @@ function slCenCmp(P, D, pg) {
     s.sp({ x: x + half, y: y0 + 73, w: half - 8, h: 12, paras: [[`${T(c).need} necessárias · ${T(c).have} na equipe`, { sz: 7.5, c: '5B6770' }]], ins: 0 });
     // dias úteis perdidos no período do cenário (justificam o pedido de recursos)
     s.sp({ x: x + 1, y: y0 + 104, w: cw - 2, h: 27, f: 'F5F8F6' });
-    s.sp({ x: x + 8, y: y0 + 105, w: half - 12, h: 25, paras: [[`${c.hol} ${c.hol === 1 ? 'dia útil' : 'dias úteis'} de feriado`, { sz: 9.5, b: 1, c: '0B2A3C' }], ['feriados nacionais em dias de semana', { sz: 7, c: '5B6770' }]], ins: 0 });
-    s.sp({ x: x + half, y: y0 + 105, w: half - 8, h: 25, paras: [[`${c.vac} ${c.vac === 1 ? 'dia útil' : 'dias úteis'} de férias`, { sz: 9.5, b: 1, c: '0B2A3C' }], ['soma das férias cadastradas', { sz: 7, c: '5B6770' }]], ins: 0 });
+    s.sp({ x: x + 8, y: y0 + 105, w: half - 12, h: 25, paras: [[`${c.hol} ${c.hol === 1 ? 'dia útil' : 'dias úteis'} de feriado (${hrs(c.hol)})`, { sz: 9.5, b: 1, c: '0B2A3C' }], ['feriados nacionais em dias de semana', { sz: 7, c: '5B6770' }]], ins: 0 });
+    s.sp({ x: x + half, y: y0 + 105, w: half - 8, h: 25, paras: [[`${c.vac} ${c.vac === 1 ? 'dia útil' : 'dias úteis'} de férias (${hrs(c.vac)})`, { sz: 9.5, b: 1, c: '0B2A3C' }], ['soma das férias cadastradas', { sz: 7, c: '5B6770' }]], ins: 0 });
     if (n > 1 && hP[i] > minH) s.sp({ x: x + half, y: y0 + 86, w: Math.min(half - 8, 110), h: 14, f: 'FCE4E6', paras: [[`+${hP[i] - minH} ${hP[i] - minH === 1 ? 'pessoa' : 'pessoas'} a mais`, { sz: 8, b: 1, c: 'C80015' }]], al: 'ctr', ins: 2 });
   });
   // 2) contratar por equipe: uma barra por cenário em cada área
@@ -4651,7 +4687,7 @@ function renderCmp() {
   $('#cmTeam').innerHTML = roles.size ? `<div class="cm-tg">${[...roles].slice(0, nA).concat(other.sort((a, b) => a[1].localeCompare(b[1], 'pt-BR'))).map(([k, n]) => `<label class="cm-ti"><span title="${esc(n)}">${esc(n)}</span><input type="number" min="0" max="999" value="${teamOf(k)}" data-team="${esc(k)}" aria-label="Equipe atual de ${esc(n)}"></label>`).join('')}</div>` : '<p class="muted">Marque um cenário para ver as funções.</p>';
   if (!P.length) { $('#cmPrev').innerHTML = ''; $('#cmOk').disabled = true; return; }
   const D = cenDiff(P);
-  const card = c => { const T = c.R.total; return `<div class="cm-c"><h4>${esc(c.name)}</h4><dl><div><dt>Projetos</dt><dd>${c.ps.length}</dd></div><div><dt>Período</dt><dd>${c.s ? `${mLbl(mOfN(c.s))} a ${mLbl(mOfN(c.e))}` : '—'}</dd></div><div><dt>Pessoas necessárias</dt><dd>${T ? T.need : 0} <small>soma das áreas</small></dd></div><div><dt>Equipe atual</dt><dd>${T ? T.have : 0}</dd></div><div><dt>A contratar</dt><dd class="${T && T.hire ? 'bad' : 'good'}">+${T ? T.hire : 0}</dd></div><div><dt>Feriados no período</dt><dd>${c.hol} <small>dias úteis</small></dd></div><div><dt>Férias no período</dt><dd>${c.vac} <small>dias úteis</small></dd></div>${T && c.R.conf ? `<div class="cm-cf"><dt>Mais conflitos</dt><dd>${fmtBR(c.R.conf.a)}${c.R.conf.b !== c.R.conf.a ? ` a ${fmtBR(c.R.conf.b)}` : ''} <small>faltam ${c.R.conf.miss}</small></dd></div>` : ''}</dl>
+  const card = c => { const T = c.R.total; return `<div class="cm-c"><h4>${esc(c.name)}</h4><dl><div><dt>Projetos</dt><dd>${c.ps.length}</dd></div><div><dt>Período</dt><dd>${c.s ? `${mLbl(mOfN(c.s))} a ${mLbl(mOfN(c.e))}` : '—'}</dd></div><div><dt>Pessoas necessárias</dt><dd>${T ? T.need : 0} <small>soma das áreas</small></dd></div><div><dt>Equipe atual</dt><dd>${T ? T.have : 0}</dd></div><div><dt>A contratar</dt><dd class="${T && T.hire ? 'bad' : 'good'}">+${T ? T.hire : 0}</dd></div><div><dt>Feriados no período</dt><dd>${c.hol} <small>dias úteis (${hrs(c.hol)})</small></dd></div><div><dt>Férias no período</dt><dd>${c.vac} <small>dias úteis (${hrs(c.vac)})</small></dd></div>${T && c.R.conf ? `<div class="cm-cf"><dt>Mais conflitos</dt><dd>${fmtBR(c.R.conf.a)}${c.R.conf.b !== c.R.conf.a ? ` a ${fmtBR(c.R.conf.b)}` : ''} <small>faltam ${c.R.conf.miss}</small></dd></div>` : ''}</dl>
     ${T ? `<table class="cm-t"><thead><tr><th>Área</th><th>Pico</th><th>Equipe</th><th>Contratar</th></tr></thead><tbody>${c.R.rows.map(r => `<tr><td>${esc(r.name)}</td><td>${r.need} <small>${mLbl(r.peakM)}</small></td><td>${r.have}</td><td class="${r.hire ? 'bad' : ''}">${r.hire ? '+' + r.hire : '0'}</td></tr>`).join('')}</tbody></table>` : ''}</div>`; };
   const nms = [...new Set(P.flatMap(c => c.R.rows.map(r => r.name)))], rw = (c, nm) => c.R.rows.find(r => r.name === nm) || { need: 0, have: 0, hire: 0 };
   const hireT = P.length > 1 ? `<div class="cm-h"><h4>Contratar por equipe</h4><table class="cm-t"><thead><tr><th>Equipe</th>${P.map(c => `<th>${esc(c.name)}</th>`).join('')}</tr></thead><tbody>${nms.filter(nm => P.some(c => rw(c, nm).need || rw(c, nm).have)).map(nm => `<tr><td>${esc(nm)}</td>${P.map(c => { const r = rw(c, nm); return `<td class="${r.hire ? 'bad' : ''}"><b>${r.hire ? '+' + r.hire : '0'}</b> <small>precisa ${r.need}, tem ${r.have}</small></td>`; }).join('')}</tr>`).join('')}<tr class="cm-tt"><td>Total</td>${P.map(c => `<td class="${c.R.total && c.R.total.hire ? 'bad' : ''}"><b>+${c.R.total ? c.R.total.hire : 0}</b> <small>${c.ps.length} projetos</small></td>`).join('')}</tr></tbody></table></div>` : '';
@@ -5690,6 +5726,7 @@ async function selfTest() {
   const c = cloneP(cur());
   ok(c.id !== cur().id && c.tasks.every(t => t.deps.every(d => c.tasks.some(x => x.id === d)) && c.groups.some(g => g.id === t.groupId)), 'duplicar projeto');
   ok(SRC.includes(RO_TAG + 'null<'), 'molde do HTML de envio');
+  ok(hrs(5) === '40 h' && hrs(0.5) === '4 h' && hrs(1.25) === '10 h' && hrs(0) === '0 h' && hDays(12) === 2 && hDays(16) === 2 && hDays(17) === 3 && hDays('') === 0, 'horas: 8 h por dia útil');
   return 'ok';
 }
 
