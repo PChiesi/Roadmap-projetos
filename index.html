@@ -1028,6 +1028,191 @@ body::after{right:-20vmax;bottom:-32vmax;background:radial-gradient(circle,var(-
   .gantt{max-height:none;overflow:visible;border:0}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
+/* página Planejamento de esforço */
+.nav-i[aria-current=page]{background:rgba(255,255,255,.13);color:#fff;border-color:rgba(255,255,255,.12)}
+.ep{--c1:#257de0;--c2:#f47230;--c3:#00b894;--c4:#f2a600;--c5:#ee7fac;--c6:#008a17;--c7:#6a4ce2;--c8:#ec4647;--c0:#9AA5AB;--ok:#2E8540;--warn:#D99100;--bad:#E60018;padding-bottom:96px}
+:root[data-theme=dark] .ep{--c1:#338ced;--c2:#e76624;--c3:#00a888;--c4:#d28e05;--c5:#e24d8b;--c6:#0aac23;--c7:#9887ef;--c8:#eb6263;--c0:#6B7177;--ok:#3FA34D;--warn:#E0A21A;--bad:#FF5A66}
+body.ep-on .app>main.main:not(.ep){display:none}
+.ep-top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.ep-tt{display:flex;flex-direction:column;gap:10px;min-width:0}
+.ep-back{align-self:flex-start}.ep-back svg{width:16px;height:16px}
+.ep-top h1{margin:0;font:700 30px/1.1 var(--f-d);letter-spacing:-.02em;color:var(--title)}
+.ep-top p{margin:4px 0 0;color:var(--ink-2);font-size:13.5px;max-width:720px}
+.ep-ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ep-ctl .btn svg{width:16px;height:16px}
+.ep-cen{display:flex;align-items:center;gap:8px;height:36px;padding:0 4px 0 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-size:12.5px;color:var(--ink-3)}
+.ep-cen select{border:0;background:none;height:32px;font-weight:700;color:var(--ink);font-size:13.5px;max-width:240px;outline:none}
+#epBody{display:flex;flex-direction:column;gap:16px}
+.ep-kpi{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+@media (max-width:1380px){.ep-kpi{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:700px){.ep-kpi{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ep-k{position:relative;overflow:hidden;padding:14px 16px 13px;border:1px solid var(--edge);border-radius:16px;background:var(--glass);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:var(--sh);min-width:0;animation:rise .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--k) * 60ms)}
+.ep-k small{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--ink-3);font-weight:600}
+.ep-k small svg{width:15px;height:15px;color:var(--green-l)}
+.ep-k b{display:block;margin-top:6px;font:700 28px/1.05 var(--f-d);letter-spacing:-.02em;color:var(--title);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ep-k b u{text-decoration:none;font-size:15px;font-weight:600;color:var(--ink-2);margin-left:3px}
+.ep-k span{display:block;margin-top:5px;font-size:12px;color:var(--ink-2);line-height:1.35}
+.ep-k.bad{background:linear-gradient(160deg,color-mix(in srgb,var(--red) 12%,var(--glass)),var(--glass) 65%)}.ep-k.bad b{color:var(--red-txt)}.ep-k.bad small svg{color:var(--red)}
+.ep-k.warn{background:linear-gradient(160deg,color-mix(in srgb,var(--amber) 14%,var(--glass)),var(--glass) 65%)}.ep-k.warn small svg{color:var(--amber)}
+.ep-k.good b{color:var(--green-txt)}
+.ep-row2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px}
+@media (max-width:1100px){.ep-row2{grid-template-columns:1fr}}
+.ep-card{border:1px solid var(--line);border-radius:18px;background:var(--surface);box-shadow:var(--sh);padding:16px 18px;min-width:0}
+.ep-ch{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.ep-ch h2,.ep-w h2{margin:0;font:700 17px/1.2 var(--f-d);color:var(--title)}
+.ep-ch p,.ep-w summary p{margin:3px 0 0;font-size:12.5px;color:var(--ink-2);max-width:760px}
+.ep-from{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--ink-3)}
+.ep-from select,.ep-flt select,.ep-batch select{height:34px;border:1px solid var(--line);border-radius:9px;padding:0 8px;background:var(--surface);font-size:13px;color:var(--ink);max-width:220px}
+/* colunas da demanda */
+.ep-bars{position:relative;display:flex;align-items:stretch;gap:3px;height:240px;padding:12px 0 26px 34px;overflow-x:auto}
+.ep-ax{position:absolute;left:0;top:12px;bottom:26px;width:100%;pointer-events:none}
+.ep-ax i{position:absolute;left:34px;right:0;border-top:1px solid var(--line-2)}
+.ep-ax i span{position:absolute;left:-34px;top:-8px;width:28px;text-align:right;font-size:10.5px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.ep-col{position:relative;flex:1 0 22px;min-width:22px;max-width:88px;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;border:0;background:none;padding:0;border-radius:6px 6px 0 0}
+.ep-col:hover,.ep-col:focus-visible{background:color-mix(in srgb,var(--ink) 5%,transparent)}
+.ep-col.past{opacity:.45}
+.ep-col i{display:block;width:72%;margin:0 auto;min-height:2px;border-radius:2px;background:var(--c)}
+.ep-col i:first-child{border-radius:4px 4px 2px 2px}
+.ep-col em{position:absolute;bottom:-22px;left:50%;transform:translateX(-50%);font-style:normal;font-size:10.5px;color:var(--ink-3);white-space:nowrap}
+.ep-col em.y{font-weight:700;color:var(--ink-2)}
+.ep-col .cap{position:absolute;left:-2px;right:-2px;height:0;border-top:2px dashed var(--title);pointer-events:none}
+.ep-col.over .cap{border-top-color:var(--red)}
+.ep-col.now em{color:var(--red-txt);font-weight:700}
+.ep-leg{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:12px;color:var(--ink-2)}
+.ep-leg span{display:inline-flex;align-items:center;gap:6px}
+.ep-leg i{width:10px;height:10px;border-radius:3px;background:var(--c)}
+.ep-leg i.cap{width:16px;height:0;border-top:2px dashed var(--title);border-radius:0;background:none}
+.ep-tip{position:fixed;z-index:90;pointer-events:none;min-width:200px;max-width:300px;padding:10px 12px;border-radius:12px;background:var(--tip,#0B2A3C);color:#fff;font-size:12px;box-shadow:0 14px 30px -12px rgba(0,0,0,.5)}
+.ep-tip b{display:block;font-size:13px;margin-bottom:4px}
+.ep-tip div{display:flex;align-items:center;gap:6px;justify-content:space-between}
+.ep-tip div span{display:inline-flex;align-items:center;gap:6px}
+.ep-tip i{width:9px;height:9px;border-radius:2px;background:var(--c)}
+.ep-tip hr{border:0;border-top:1px solid rgba(255,255,255,.2);margin:5px 0}
+/* onde está o esforço */
+.ep-mixg{display:flex;flex-direction:column;gap:14px}
+.ep-mixg h3{margin:0 0 6px;font-size:12px;font-weight:700;color:var(--ink-3);text-transform:uppercase;letter-spacing:.04em}
+.ep-hb{display:grid;grid-template-columns:minmax(90px,150px) minmax(0,1fr) auto;align-items:center;gap:4px 10px;font-size:12.5px}
+.ep-hb>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:flex;align-items:center;gap:6px}
+.ep-hb>span i{width:9px;height:9px;border-radius:3px;flex:none;background:var(--c)}
+.ep-hb>div{height:12px;border-radius:0 4px 4px 0;background:var(--line-2);overflow:hidden}
+.ep-hb>div i{display:block;height:100%;border-radius:0 4px 4px 0;background:var(--c);transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.ep-hb>b{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.ep-hb>b small{font-weight:500;color:var(--ink-3);margin-left:4px}
+/* mapa de calor */
+.ep-hl{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--ink-2)}
+.ep-hl span{display:inline-flex;align-items:center;gap:6px}
+.ep-hl i{width:14px;height:10px;border-radius:3px}
+.h-ok{background:color-mix(in srgb,var(--ok) 30%,var(--surface))}.h-warn{background:color-mix(in srgb,var(--warn) 42%,var(--surface))}.h-bad{background:color-mix(in srgb,var(--bad) 40%,var(--surface))}
+.ep-heat-w{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+.ep-heat{border-collapse:separate;border-spacing:0;font-size:12.5px;font-variant-numeric:tabular-nums;min-width:100%}
+.ep-heat th,.ep-heat td{padding:0;border-bottom:1px solid var(--line-2);white-space:nowrap}
+.ep-heat thead th{position:sticky;top:0;background:var(--surface);font-size:11px;font-weight:600;color:var(--ink-3);padding:7px 2px;text-align:center;min-width:46px}
+.ep-heat thead th.now{color:var(--red-txt)}
+.ep-heat .h-a{position:sticky;left:0;z-index:1;background:var(--surface);text-align:left;padding:6px 12px;font-weight:700;color:var(--ink);min-width:170px;border-right:1px solid var(--line)}
+.ep-heat .h-a i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:7px;background:var(--c)}
+.ep-heat .h-tm{padding:4px 8px;text-align:center;border-right:1px solid var(--line)}
+.ep-heat .h-tm input{width:54px;height:30px;border:1px solid var(--line);border-radius:7px;text-align:center;font-weight:700;background:var(--surface);color:var(--ink)}
+.ep-heat .h-tm input:focus{outline:none;border-color:var(--green-l);box-shadow:0 0 0 3px rgba(101,165,24,.18)}
+.ep-heat td.h-c{text-align:center;padding:2px}
+.ep-heat td.h-c span{display:block;margin:0 1px;height:30px;line-height:30px;border-radius:6px;font-weight:600;color:var(--ink)}
+.ep-heat td.h-c.hk-ok span{background:color-mix(in srgb,var(--ok) calc(10% + var(--v) * 22%),var(--surface))}
+.ep-heat td.h-c.hk-warn span{background:color-mix(in srgb,var(--warn) 42%,var(--surface))}
+.ep-heat td.h-c.hk-bad span{background:color-mix(in srgb,var(--bad) 40%,var(--surface));font-weight:800}
+.ep-heat td.h-c.h-past span{opacity:.5}
+.ep-heat td.h-c.h-z span{color:var(--ink-3);font-weight:400}
+.ep-heat .h-pk,.ep-heat .h-hi{padding:4px 10px;text-align:center;font-weight:700;border-left:1px solid var(--line)}
+.ep-heat .h-hi.hk-bad{color:var(--red-txt)}.ep-heat .h-hi.hk-good{color:var(--green-txt)}
+.ep-heat tfoot th,.ep-heat tfoot td{border-bottom:0;background:var(--surface-2)}
+.ep-heat tfoot .h-a{background:var(--surface-2)}
+/* tabela */
+.ep-inp{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink-3);font-weight:600}
+.ep-flt{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.ep-batch{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap;padding:10px 12px;margin-bottom:10px;border-radius:12px;border:1px solid color-mix(in srgb,var(--green-l) 55%,var(--line));background:color-mix(in srgb,var(--green-l) 9%,var(--surface));animation:rise .35s cubic-bezier(.2,.8,.2,1)}
+.ep-batch>b{align-self:center;font-size:13.5px;color:var(--green-txt);margin-right:4px}
+.ep-batch label{display:flex;flex-direction:column;gap:3px;font-size:11.5px;font-weight:600;color:var(--ink-3)}
+.ep-batch input{height:34px;width:130px;border:1px solid var(--line);border-radius:9px;padding:0 10px;background:var(--surface);font-weight:700;color:var(--ink)}
+.ep-grid-w{overflow:auto;max-height:min(70vh,760px);border:1px solid var(--line);border-radius:12px;overscroll-behavior:contain}
+.ep-grid{border-collapse:separate;border-spacing:0;font-size:13px;font-variant-numeric:tabular-nums;min-width:100%}
+.ep-grid th,.ep-grid td{border-bottom:1px solid var(--line-2);padding:6px 8px;vertical-align:middle;white-space:nowrap}
+.ep-grid thead th{position:sticky;top:0;z-index:3;background:var(--surface);font-size:12px;font-weight:600;color:var(--ink-2);text-align:center;border-bottom:1px solid var(--line)}
+.ep-grid thead th.e-ac{min-width:112px;max-width:150px;white-space:normal;line-height:1.25;border-left:1px solid var(--line-2)}
+.ep-grid thead th.e-ac i{display:block;height:4px;border-radius:2px;background:var(--c);margin:0 4px 6px}
+.ep-grid thead th.e-ac small{display:block;font-weight:500;color:var(--ink-3);font-size:11px;margin-top:2px}
+.ep-grid .e-ck{position:sticky;left:0;z-index:2;background:var(--surface);width:34px;text-align:center;padding:6px 4px}
+.ep-grid thead .e-ck,.ep-grid thead .e-pj{z-index:4}
+.ep-grid .e-ck input{width:17px;height:17px;accent-color:var(--green)}
+.ep-grid .e-pj{position:sticky;left:34px;z-index:2;background:var(--surface);text-align:left;min-width:200px;max-width:260px;border-right:1px solid var(--line)}
+.ep-grid td.e-pj button{border:0;background:none;padding:0;text-align:left;font-weight:700;color:var(--ink);max-width:240px;overflow:hidden;text-overflow:ellipsis;display:block}
+.ep-grid td.e-pj button:hover{color:var(--green-txt);text-decoration:underline}
+.ep-grid td.e-pj small{display:block;font-size:11px;color:var(--ink-3);overflow:hidden;text-overflow:ellipsis}
+.ep-grid tbody tr:hover td,.ep-grid tbody tr:hover .e-ck,.ep-grid tbody tr:hover .e-pj{background:var(--surface-2)}
+.ep-grid tbody tr.e-sel td,.ep-grid tbody tr.e-sel .e-ck,.ep-grid tbody tr.e-sel .e-pj{background:color-mix(in srgb,var(--green-l) 9%,var(--surface))}
+.ep-grid input.e-ms{height:32px;border:1px solid var(--line);border-radius:8px;padding:0 6px;background:var(--surface);color:var(--ink);font-size:12.5px;width:132px}
+.ep-grid td.e-cl{text-align:center;border-left:1px solid var(--line-2);padding:4px 6px}
+.ep-grid td.e-cl input{width:76px;height:32px;border:1px solid var(--line);border-radius:8px;text-align:center;font-weight:700;font-size:14px;background:var(--surface);color:var(--ink)}
+.ep-grid td.e-cl input::placeholder{color:var(--ink-3);font-weight:400}
+.ep-grid td.e-cl input:focus,.ep-grid input.e-ms:focus{outline:none;border-color:var(--green-l);box-shadow:0 0 0 3px rgba(101,165,24,.2)}
+.ep-grid td.e-cl small{display:block;margin-top:2px;font-size:10.5px;color:var(--ink-3)}
+.ep-grid td.e-cl.e-ro b{display:inline-block;min-width:60px;font-weight:600;color:var(--ink-2)}
+.ep-grid td.e-cl.e-na{color:var(--ink-3)}
+.ep-grid td.e-cl.e-ch input,.ep-grid input.e-ms.e-ch{border-color:var(--amber);background:color-mix(in srgb,var(--amber) 16%,var(--surface))}
+.ep-grid td.e-cl.e-mn small::after{content:" · manual";color:var(--amber)}
+.ep-grid .e-tt{text-align:right;border-left:1px solid var(--line)}
+.ep-grid .e-tt b{display:block;font-weight:700;color:var(--ink)}
+.ep-grid .e-tt small{font-size:11px;color:var(--ink-3)}
+.ep-grid .e-st{text-align:left}
+.ep-grid .e-st b{display:block;font-weight:700}
+.ep-grid .e-st small{display:block;font-size:11px;color:var(--ink-3)}
+.ep-grid .e-st s{color:var(--ink-3);font-weight:500;text-decoration:line-through;font-size:11px;margin-right:4px}
+.ep-grid .e-st.e-chg b{color:var(--amber)}
+.ep-grid .e-tl{min-width:280px;padding:6px 14px}
+.ep-tl{position:relative;height:16px;border-radius:5px;background:var(--line-2)}
+.ep-tl i{position:absolute;top:2px;bottom:2px;border-radius:2px;background:var(--c)}
+.ep-tl b{position:absolute;top:50%;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;background:var(--title);transform:rotate(45deg);border-radius:2px}
+.ep-tl u{position:absolute;top:-4px;bottom:-4px;width:0;border-left:2px solid var(--red);text-decoration:none}
+.ep-grid tfoot td,.ep-grid tfoot th{position:sticky;bottom:0;z-index:2;background:var(--surface-2);border-top:1px solid var(--line);border-bottom:0;font-weight:700}
+.ep-grid tfoot .e-ck,.ep-grid tfoot .e-pj{z-index:3;background:var(--surface-2)}
+.ep-grid tfoot td.e-cl small{font-weight:500}
+.ep-grid tbody tr.gone td{opacity:.5}
+.ep-st{display:inline-flex;align-items:center;gap:6px;padding:3px 9px 3px 7px;border-radius:99px;font-size:11.5px;font-weight:700;white-space:nowrap;color:color-mix(in srgb,var(--h) 55%,var(--ink));background:color-mix(in srgb,var(--h) 15%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--h) 30%,transparent)}
+.ep-st::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--h)}
+.ep-st.s-late{--h:var(--red)}.ep-st.s-tight{--h:var(--amber)}.ep-st.s-ok{--h:var(--green-l)}.ep-st.s-run{--h:#0083A9}.ep-st.s-none{--h:var(--ink-3)}
+/* pesos */
+.ep-w summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:12px}
+.ep-w summary::-webkit-details-marker{display:none}
+.ep-w summary::after{content:"";flex:none;width:10px;height:10px;margin-top:6px;border-right:2px solid var(--ink-2);border-bottom:2px solid var(--ink-2);transform:rotate(45deg);transition:transform .25s}
+.ep-w[open] summary::after{transform:rotate(225deg)}
+.ep-w[open] summary{margin-bottom:12px}
+.ep-wt{width:100%;border-collapse:collapse;font-size:13px}
+.ep-wt th{text-align:left;font-size:12px;font-weight:600;color:var(--ink-3);padding:6px 8px;border-bottom:1px solid var(--line)}
+.ep-wt td{padding:5px 8px;border-bottom:1px solid var(--line-2)}
+.ep-wt td i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:7px;background:var(--c)}
+.ep-wt input{width:86px;height:32px;border:1px solid var(--line);border-radius:8px;text-align:center;font-weight:700;background:var(--surface);color:var(--ink)}
+.ep-wt input.e-ch{border-color:var(--amber);background:color-mix(in srgb,var(--amber) 16%,var(--surface))}
+.ep-wt .mut{color:var(--ink-3);font-size:12px}
+.ep-wf{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px;font-size:12.5px;color:var(--ink-2)}
+/* barra de salvar */
+.ep-save{position:fixed;z-index:60;left:calc(252px + 50% - 126px);bottom:18px;transform:translateX(-50%);display:flex;align-items:center;gap:16px;padding:10px 12px 10px 18px;border-radius:16px;background:color-mix(in srgb,var(--surface) 86%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border:1px solid color-mix(in srgb,var(--amber) 55%,var(--line));box-shadow:0 22px 50px -18px rgba(11,42,60,.55);max-width:calc(100vw - 300px);animation:rise .4s cubic-bezier(.2,.8,.2,1)}
+.ep-sv-t{font-size:13px;color:var(--ink-2)}.ep-sv-t b{color:var(--ink)}.ep-sv-t .bad{color:var(--red-txt)}
+.ep-sv-b{display:flex;gap:8px;flex:none}
+body.ep-on:has(#epSave:not([hidden])) .toast{bottom:96px}
+@media (max-width:900px){.ep-save{left:50%;max-width:calc(100vw - 24px);flex-wrap:wrap}}
+.ep-empty{padding:56px 24px;text-align:center;border:1px dashed var(--line);border-radius:18px;background:var(--surface)}
+.ep-empty h2{margin:0 0 6px;font:700 20px var(--f-d);color:var(--title)}
+.ep-empty p{margin:0 auto 16px;max-width:560px;color:var(--ink-2)}
+.ep-empty div{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+@media print{
+  body.ep-on .side,body.ep-on .ep-ctl,body.ep-on .ep-back,body.ep-on .ep-flt,body.ep-on .ep-batch,body.ep-on .ep-save,body.ep-on .ep-inp,body.ep-on .ep-from,body.ep-on .ep-grid .e-ck{display:none!important}
+  body.ep-on .ep-grid-w,body.ep-on .ep-heat-w{max-height:none;overflow:visible}
+  body.ep-on .ep-card,body.ep-on .ep-k{box-shadow:none;break-inside:avoid}
+  body.ep-on .ep-grid .e-pj,body.ep-on .ep-grid thead th,body.ep-on .ep-grid tfoot td{position:static}
+  body.ep-on .ep-grid input{border:0!important;background:none!important;width:auto}
+  body.ep-on .ep-w:not([open]){display:none}
+  body.ep-on .ep-grid .e-tl{display:none}
+  body.ep-on .ep-grid{font-size:11.5px}
+  body.ep-on .ep-grid input::-webkit-calendar-picker-indicator,body.ep-on .ep-grid input::-webkit-inner-spin-button{display:none}
+  body.ep-on .ep-row2{grid-template-columns:1.5fr 1fr}
+}
 </style>
 </head>
 <body>
@@ -1043,6 +1228,7 @@ body::after{right:-20vmax;bottom:-32vmax;background:radial-gradient(circle,var(-
     <button class="btn-dm edit-only" data-act="dm" title="Planejar de trás para frente a partir de um marco, em dias úteis"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M15 15.5h-6M11.5 13 9 15.5l2.5 2.5"/></svg><span>Planejar D−<small>a partir de um marco</small></span></button></div>
     <nav class="side-sec" aria-label="Painéis de todos os projetos"><h3>Todos os projetos</h3>
       <button class="nav-i" data-act="all"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>Visão geral</button>
+      <button class="nav-i edit-only" data-act="ep" title="Produtos, dias úteis e horas dos projetos D−, e as pessoas que eles pedem por mês"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18"/><path d="M6 16v-5M11 16V7M16 16v-3M20 16V5"/><path d="M12 3a9 9 0 0 1 0 0"/></svg>Planejamento de esforço</button>
       <button class="nav-i" data-act="lpOpen" title="Ver vários projetos juntos, um embaixo do outro, na mesma régua de meses"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg>Vários na Linha única</button>
       <button class="nav-i" data-act="res" title="Onde as atividades ao mesmo tempo passam das pessoas disponíveis, e quantas faltam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18"/><rect x="5" y="11" width="3" height="9" rx="1"/><rect x="10.5" y="6" width="3" height="14" rx="1"/><rect x="16" y="3" width="3" height="17" rx="1"/><path d="M3 8h18" stroke-dasharray="2 2"/></svg>Recursos e conflitos</button>
       <button class="nav-i" data-act="cmp" title="Apresentação com a visão geral e os recursos de cada cenário e a comparação entre eles"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="7" height="16" rx="1.5"/><rect x="14" y="4" width="7" height="16" rx="1.5"/><path d="M5.5 9h2M5.5 13h2M16.5 9h2M16.5 13h2"/></svg>Comparar cenários</button>
@@ -1157,6 +1343,71 @@ body::after{right:-20vmax;bottom:-32vmax;background:radial-gradient(circle,var(-
     <div class="gantt" id="gantt"></div>
     <footer class="ro-foot ro-only" id="roFoot"></footer>
   </main>
+  <main class="main ep" id="ep" hidden aria-labelledby="epT">
+    <header class="ep-top">
+      <div class="ep-tt">
+        <button class="btn slim ep-back" type="button" id="epBack" title="Voltar ao cronograma do projeto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Cronograma</button>
+        <div><h1 id="epT">Planejamento de esforço</h1><p id="epSub">Produtos, dias úteis e horas dos projetos planejados em D−, e as pessoas que eles pedem mês a mês.</p></div>
+      </div>
+      <div class="ep-ctl">
+        <label class="ep-cen" id="epCenL"><span>Cenário</span><select id="epCen" aria-label="Cenário mostrado na página"></select></label>
+        <div class="seg" id="epUnit" role="group" aria-label="Unidade dos totais"><button type="button" data-u="h" title="Totais em horas (8 h por dia útil)">Horas</button><button type="button" data-u="d" title="Totais em dias úteis de trabalho">Dias úteis</button></div>
+        <button class="theme" type="button" id="epTheme" aria-label="Alternar tema claro e escuro" title="Alternar entre tema claro e escuro"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg></button>
+        <button class="btn" type="button" id="epXlsx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/></svg>Excel</button>
+        <button class="btn" type="button" id="epPrint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V3h10v6"/><path d="M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><rect x="7" y="14" width="10" height="7" rx="1"/></svg>Imprimir</button>
+      </div>
+    </header>
+    <div id="epEmpty" class="ep-empty" hidden></div>
+    <div id="epBody">
+      <section class="ep-kpi" id="epKpi" aria-label="Resumo"></section>
+      <div class="ep-row2">
+        <section class="ep-card ep-dem" aria-labelledby="epDemT">
+          <div class="ep-ch"><div><h2 id="epDemT">Pessoas necessárias por mês</h2><p>Média do mês = horas de trabalho ÷ (8 h × dias úteis do mês). A linha tracejada é a equipe atual.</p></div><label class="ep-from">A partir de<select id="epFrom" aria-label="Primeiro mês mostrado"></select></label></div>
+          <div class="ep-bars" id="epDem"></div>
+          <div class="ep-leg" id="epDemLeg"></div>
+        </section>
+        <section class="ep-card ep-mix" aria-labelledby="epMixT">
+          <div class="ep-ch"><div><h2 id="epMixT">Onde está o esforço</h2><p id="epMixS">Total do período, por área e por atividade.</p></div></div>
+          <div id="epMix"></div>
+        </section>
+      </div>
+      <section class="ep-card" aria-labelledby="epHeatT">
+        <div class="ep-ch"><div><h2 id="epHeatT">Equipe × demanda por área</h2><p>Pessoas necessárias em cada mês comparadas com a equipe de cada área. Mude a equipe aqui: vale também em Recursos e conflitos e em Comparar cenários.</p></div>
+          <div class="ep-hl" aria-hidden="true"><span><i class="h-ok"></i>Cabe na equipe</span><span><i class="h-warn"></i>Até 20% acima</span><span><i class="h-bad"></i>Mais de 20% acima</span></div></div>
+        <div class="ep-heat-w" id="epHeat"></div>
+      </section>
+      <section class="ep-card ep-plan" aria-labelledby="epPlanT">
+        <div class="ep-ch"><div><h2 id="epPlanT">Projetos e atividades</h2><p>Mude a quantidade de produtos, os dias úteis, as horas ou o marco direto na tabela. Enter desce para o projeto de baixo; dá para colar uma coluna copiada do Excel. Nada é gravado até você clicar em <b>Salvar e replanejar</b>.</p></div>
+          <div class="ep-inp"><span>Você digita</span><div class="seg" id="epInp" role="group" aria-label="O que os campos da tabela recebem"><button type="button" data-i="qty" title="Quantidade de produtos: os dias saem dos pesos">Produtos</button><button type="button" data-i="days" title="Prazo em dias úteis">Dias úteis</button><button type="button" data-i="hours" title="Prazo em horas (8 h por dia útil, arredonda para cima)">Horas</button></div></div></div>
+        <div class="ep-flt" role="search">
+          <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4-4"/></svg><input id="epQ" type="search" placeholder="Buscar projeto" aria-label="Buscar projeto" autocomplete="off"></label>
+          <select id="epArea" aria-label="Filtrar por área"></select>
+          <select id="epAct" aria-label="Filtrar por atividade"></select>
+          <select id="epSt" aria-label="Filtrar por situação"></select>
+          <select id="epSort" aria-label="Ordenar"></select>
+          <button class="btn slim" type="button" id="epClr" hidden>Limpar filtros</button>
+          <span class="f-info" id="epInfo" aria-live="polite"></span>
+        </div>
+        <div class="ep-batch" id="epBatch" hidden>
+          <b id="epBN"></b>
+          <label>Atividade<select id="epBA"></select></label>
+          <label>O que fazer<select id="epBO"></select></label>
+          <label id="epBVL">Valor<input id="epBV" type="number" step="1" inputmode="numeric" aria-label="Valor"></label>
+          <button class="btn primary slim" type="button" id="epBGo">Aplicar nos selecionados</button>
+          <button class="btn slim" type="button" id="epBX">Limpar seleção</button>
+        </div>
+        <div class="ep-grid-w" id="epGridW"><table class="ep-grid" id="epGrid"></table></div>
+      </section>
+      <details class="ep-card ep-w" id="epWBox">
+        <summary><div><h2>Pesos por produto do cenário</h2><p>Dias úteis do 1º produto e de cada um dos demais, por atividade. Mudar um peso refaz o prazo de todos os projetos do cenário que usam quantidade de produtos (menos os que têm peso próprio).</p></div></summary>
+        <div id="epW"></div>
+      </details>
+    </div>
+    <div class="ep-save" id="epSave" hidden role="region" aria-label="Alterações não salvas">
+      <div class="ep-sv-t" id="epSvT" aria-live="polite"></div>
+      <div class="ep-sv-b"><button class="btn" type="button" id="epUndo">Descartar</button><button class="btn primary" type="button" id="epOk">Salvar e replanejar</button></div>
+    </div>
+  </main>
 </div>
 
 <aside class="drawer" id="drawer" aria-labelledby="drTitle" inert>
@@ -1269,6 +1520,18 @@ body::after{right:-20vmax;bottom:-32vmax;background:radial-gradient(circle,var(-
         <li>Ao passar o mouse na barra aparece o desvio em dias. O cartão <b>Período</b> mostra quanto o fim do projeto se afastou do plano, e os próximos marcos mostram o desvio de cada um.</li>
         <li>Salvar de novo troca a linha de base pelas datas atuais. <b>Remover linha de base</b> apaga a comparação.</li>
       </ul></div></details>
+      <details><summary>Planejamento de esforço</summary><div><ul>
+        <li>Abra pela barra lateral, em <b>Todos os projetos › Planejamento de esforço</b> (ou <b>Projeto › Pesos e quantidade de produtos</b>). É uma página inteira, não uma janela: mostra os projetos planejados em D− do cenário escolhido no topo e as pessoas que eles pedem mês a mês. <b>Cronograma</b>, no alto, volta para o projeto.</li>
+        <li><b>Resumo:</b> projetos, produtos, esforço (em horas ou dias úteis, pelo botão <b>Horas | Dias úteis</b>), o pico de pessoas, quantas pessoas contratar e quantos projetos não cabem (começariam antes de hoje).</li>
+        <li><b>Pessoas necessárias por mês:</b> colunas empilhadas por área, com a equipe atual em linha tracejada. Pessoas do mês = horas de trabalho ÷ (8 h × dias úteis do mês). Cada atividade conta 1 pessoa de cada área responsável enquanto dura, igual a Recursos e conflitos. Passe o mouse numa coluna para ver o detalhe. <b>A partir de</b> escolhe o primeiro mês.</li>
+        <li><b>Equipe × demanda por área:</b> os mesmos números em tabela, com a cor de cada mês: verde cabe na equipe, amarelo até 20% acima, vermelho mais que isso. Mude a <b>Equipe</b> de cada área ali mesmo (vale também em Recursos e conflitos e em Comparar cenários); <b>Pico</b> e <b>Contratar</b> se refazem na hora.</li>
+        <li><b>Projetos e atividades:</b> uma linha por projeto e uma coluna por atividade. Em <b>Você digita</b>, escolha o que os campos recebem: <b>Produtos</b> (os dias saem dos pesos), <b>Dias úteis</b> ou <b>Horas</b> (8 h por dia útil, arredonda para cima). A data do <b>Marco</b> também pode mudar ali. Enter desce para o projeto de baixo, e dá para colar uma coluna (ou um bloco) copiada do Excel a partir da célula escolhida. O que mudou fica destacado em amarelo, com o valor antigo ao passar o mouse; o novo início e a situação (Não cabe, Apertado, Com folga, Em andamento) aparecem na hora. Uma atividade por quantidade que recebe dias ou horas à mão fica marcada como <b>manual</b> e deixa de seguir os pesos.</li>
+        <li><b>Em lote:</b> marque os projetos (a caixa do título marca todos os que estão na tela) e escolha a atividade e o que fazer: quantidade igual a, somar à quantidade, ajustar a quantidade ou os dias em %, dias úteis ou horas iguais a, mudar o marco para uma data ou movê-lo alguns dias úteis.</li>
+        <li><b>Filtros:</b> busca por projeto, área, atividade, situação (inclusive <b>Alterados, não salvos</b> e <b>Selecionados</b>) e ordem. Os gráficos e o resumo acompanham os filtros: filtrar uma área ou uma atividade mostra só o esforço dela.</li>
+        <li><b>Pesos por produto do cenário</b>, no fim da página: os dias úteis do 1º produto e dos demais de cada atividade, com o equivalente em horas. Mudar um peso refaz o prazo de todos os projetos do cenário que usam quantidade (menos os que têm peso próprio, que ficam em <b>Pesos por projeto</b>).</li>
+        <li>Nada é gravado até <b>Salvar e replanejar</b>, na barra que aparece embaixo, que resume quantos projetos mudam, a diferença de esforço e quem passa a não caber. Os projetos são replanejados de trás para frente a partir do marco, mantendo o % concluído; o aviso traz <b>Desfazer</b>. <b>Descartar</b> volta tudo, e sair da página com mudanças pergunta antes.</li>
+        <li><b>Excel</b> baixa duas abas: os projetos (produtos, dias úteis e horas de cada atividade, início, folga e situação) e as pessoas por mês de cada área, com o pico e quantas contratar. <b>Imprimir</b> gera uma página limpa para levar à reunião.</li>
+      </ul></div></details>
       <details><summary>Planejar D− (de trás para frente)</summary><div><ol>
         <li>Na barra lateral, clique em <b>Planejar D−</b> (logo abaixo de Novo projeto).</li>
         <li>Informe o nome do projeto, o <b>nome do marco</b> (por exemplo, "Início do desenvolvimento (TI)" ou "Go-live") e a <b>data do marco</b>.</li>
@@ -1285,7 +1548,7 @@ body::after{right:-20vmax;bottom:-32vmax;background:radial-gradient(circle,var(-
         <li>Os projetos importados abrem juntos na Linha única.</li>
               <li><b>Quantidade de produtos:</b> na importação, escolha <b>Os números das atividades são › Quantidade de produtos</b>. O jeito mais simples é uma planilha com 4 colunas: <b>Projeto</b>, <b>Quantidade de produtos</b>, a data do <b>marco</b> e <b>Responsável</b> (opcional). A quantidade vale para todas as atividades, que aparecem na tabela de pesos (as do cenário de destino ou, na primeira vez, as do modelo padrão do Planejar D−); dá para renomear, mudar a ordem, tirar (×) ou incluir atividades ali mesmo, e a lista fica guardada para o cenário. Também dá para usar uma coluna por atividade, cada uma com a sua quantidade. Cada célula passa a ser quantos produtos aquela atividade tem no projeto, e aparece a tabela <b>Pesos por produto</b>: os dias úteis do <b>1º produto</b> e de <b>cada um dos demais</b>. O prazo da atividade é 1º produto + (quantidade − 1) × demais produtos. Exemplo: Especificar com 10 produtos, pesos 10 e 5 = 10 + 9 × 5 = 55 dias úteis. Com 0 produtos, a atividade fica de fora daquele projeto.</li>
         <li>Escolha também o <b>Cenário de destino</b>: os projetos entram nele, e os pesos ficam guardados como os desse cenário (na próxima importação para o mesmo cenário, eles já vêm preenchidos). A quantidade e os pesos ficam gravados em cada atividade, e o <b>Replanejar D−</b> mostra a conta ao lado das datas. Mudar os dias de uma atividade à mão faz ela deixar de seguir os pesos.</li>
-        <li><b>Mudar a quantidade de produtos:</b> no <b>Replanejar D−</b> do projeto, a coluna <b>Produtos</b> mostra a quantidade de cada atividade; digite outra e os dias úteis e as horas se refazem pelos pesos (para tirar a atividade, use 0). A coluna aparece quando a atividade tem pesos (gravados no projeto ou no cenário). Para vários projetos de uma vez, use <b>Projeto › Pesos e quantidade de produtos</b>: em <b>Quantidade e pesos por projeto</b>, o campo <b>qtd.</b> de cada atividade muda a quantidade, com os dias e as horas que vão resultar logo abaixo; a tabela <b>O que muda</b> mostra o novo início antes de salvar.</li>
+        <li><b>Mudar a quantidade de produtos:</b> no <b>Replanejar D−</b> do projeto, a coluna <b>Produtos</b> mostra a quantidade de cada atividade; digite outra e os dias úteis e as horas se refazem pelos pesos (para tirar a atividade, use 0). A coluna aparece quando a atividade tem pesos (gravados no projeto ou no cenário). Para vários projetos de uma vez, use a página <b>Planejamento de esforço</b> (veja a seção dela neste Manual): uma tabela com todos os projetos, edição em lote, filtros e a necessidade de pessoas por mês.</li>
         <li><b>Horas:</b> tudo que está em dias úteis também aparece em horas, contando <b>8 horas de trabalho por dia útil</b>. No Planejar D−, a coluna <b>Horas (8 h/dia)</b> é um conversor nos dois sentidos: digite os dias e as horas se ajustam; digite as horas e os dias se ajustam, arredondando para cima (12 h viram 2 dias úteis).</li>
       </ul></div></details>
       <details><summary>Cenários e orçamento</summary><div><ul>
@@ -1293,7 +1556,7 @@ body::after{right:-20vmax;bottom:-32vmax;background:radial-gradient(circle,var(-
         <li>Para criar: use <b>Abrir backup ou planilha</b> com o .json do cenário. O programa pergunta <b>em qual cenário</b> os projetos entram: dê um nome novo. Também dá para mover um projeto em <b>Projeto › Mover para cenário</b>. Importar o mesmo projeto em outro cenário cria uma cópia, sem mexer no original.</li>
         <li>Com cenários, aparece o seletor <b>Cenário</b> na barra lateral, acima da lista de projetos. A lista e todos os painéis (Visão geral, Linha única, Recursos e conflitos, Carga da equipe, Relatório e PowerPoint) passam a olhar só o cenário escolhido. <b>Todos os projetos</b> volta a mostrar tudo. Projeto novo entra no cenário aberto.</li>
         <li>A engrenagem ao lado do seletor abre <b>Cenários</b>: renomear, <b>Pesos</b>, <b>Copiar</b> um cenário inteiro (para montar uma alternativa e mudar as datas ou os pesos) e <b>Excluir</b> um cenário com os projetos dele (Desfazer volta atrás).</li>
-        <li><b>Pesos</b> (ou <b>Projeto › Pesos e quantidade de produtos</b>) mostra os dias úteis do 1º produto e dos demais de cada atividade. Mudar um peso <b>replaneja de uma vez todos os projetos do cenário</b> importados com quantidade de produtos, de trás para frente a partir do marco de cada um, mantendo o % concluído. Antes de aplicar, a tabela <b>O que muda</b> mostra o início atual e o novo de cada projeto e avisa quem não cabe. Depois, o aviso traz <b>Desfazer</b>. Para comparar alternativas, copie o cenário e mude só os pesos da cópia.</li>
+        <li><b>Pesos</b> (ou <b>Projeto › Pesos e quantidade de produtos</b>) abre a página <b>Planejamento de esforço</b> naquele cenário, já nos pesos. Lá estão os dias úteis do 1º produto e dos demais de cada atividade. Mudar um peso <b>replaneja de uma vez todos os projetos do cenário</b> importados com quantidade de produtos, de trás para frente a partir do marco de cada um, mantendo o % concluído. Antes de aplicar, a tabela <b>O que muda</b> mostra o início atual e o novo de cada projeto e avisa quem não cabe. Depois, o aviso traz <b>Desfazer</b>. Para comparar alternativas, copie o cenário e mude só os pesos da cópia.</li>
         <li>Na mesma janela, <b>Quantidade e pesos por projeto</b> mostra uma linha por projeto e, para cada atividade, os campos qtd. (quantidade de produtos, que dá para mudar ali), 1º e demais. Vazio (com o peso do grupo em cinza) usa o do grupo; preenchido vale só para aquele projeto e não muda quando você mexer no peso do grupo. Apague o campo para voltar ao do grupo. Projetos com peso próprio ficam marcados.</li>
         <li><b>Comparar cenários</b>, na barra lateral em Todos os projetos (ou em Exportar), monta a apresentação de orçamento. Marque os cenários e o mês de início (por exemplo nov/26). Para cada cenário saem dois slides: a <b>visão geral</b> (um projeto por linha, sem % e sem situação, com a cor das fases e os marcos) e os <b>recursos necessários</b> (por função, o pico de atividades ao mesmo tempo em cada mês, a equipe atual e quantas pessoas contratar). Com dois cenários ou mais, o último slide compara os cenários de forma visual: um cartão por cenário com o número de <b>projetos</b> e de <b>pessoas a contratar</b> em destaque (o cenário com mais ganha o selo "+N projetos" e "+N pessoas a mais"), um gráfico de <b>Contratar por equipe</b> com uma barra por cenário em cada área (e quanto cada um precisa e tem) e, embaixo, os projetos que só existem em cada cenário e os em comum. A janela mostra a mesma tabela de contratação por equipe, e as diferenças e igualdades em texto.</li>
         <li><b>Baixar leitura executiva (Word)</b>, na mesma janela, gera um documento à parte para o gestor levar à reunião: resumo em poucas linhas, quadro-resumo dos cenários, contratação por equipe, principais diferenças e o que é igual, <b>como ler cada slide</b> (com o número de cada slide do PowerPoint e os destaques daquele cenário), premissas de cálculo e decisões a tomar. Gere o PowerPoint e a leitura com as mesmas opções para os números de slide baterem. O Word é editável.</li>
@@ -2191,7 +2454,7 @@ function renderHist() {
 }
 
 /* ---------- desenho da tela ---------- */
-function render(fx) { renderSide(); renderTop(); renderSummary(fx); renderLegend(); renderTools(); renderGantt(fx); }
+function render(fx) { renderSide(); renderTop(); renderSummary(fx); renderLegend(); renderTools(); renderGantt(fx); if (EP.open) renderEp(); }
 
 const hb = p => { const [k, l] = health(p); return `<span class="hb hb-${k}">${l}</span>`; };
 
@@ -3395,7 +3658,8 @@ const ACT = {
   },
   dmRe: () => openDm(cur()),
   res: () => openRes(),
-  pes: () => openPes(cenOf(cur())),
+  pes: () => { EP.cen = cur().dplan ? cenOf(cur()) : EP.cen; openEp(true); },
+  ep: () => openEp(),
   cmp: () => openCmp(),
   cenMng: () => { renderCen(); const d = $('#dlgCen'); d.returnValue = ''; d.showModal(); },
   cenMove: async () => {
@@ -3621,7 +3885,7 @@ $('#btnOpen').addEventListener('click', () => $('#fileOpen').click());
 $('#btnManual').addEventListener('click', () => $('#dlgManual').showModal());
 // Novidades: as seções do Manual que mudaram nesta versão ganham um selo, e o botão Manual avisa quem ainda não abriu desde então.
 // A cada versão nova, troque a data e a lista abaixo.
-const NOVIDADES = { versao: '2026-12-03', secoes: ['Planejar D− (de trás para frente)', 'Cenários e orçamento'] };
+const NOVIDADES = { versao: '2026-12-07', secoes: ['Planejamento de esforço', 'Planejar D− (de trás para frente)'] };
 {
   const sums = [...document.querySelectorAll('#dlgManual summary')].filter(x => NOVIDADES.secoes.includes(x.textContent.trim()));
   sums.forEach(x => x.insertAdjacentHTML('beforeend', '<span class="man-new">Novo nesta versão</span>'));
@@ -4030,6 +4294,410 @@ $('#dlgDm').addEventListener('close', () => {
   toast(`${dmFor ? 'Cronograma replanejado' : 'Cronograma criado'}: começa ${DSEM[dow(s0)]} ${fmtBR(s0)} e termina antes do marco "${msName}", em ${fmtBR(a)}.`);
 });
 
+/* ---------- página Planejamento de esforço ----------
+   Uma página (não uma janela) para planejar o esforço dos projetos D−: quantidade de produtos, dias úteis, horas
+   (8 h por dia útil) e marco de cada atividade, com edição em lote, filtros e a leitura executiva das pessoas que
+   os projetos pedem mês a mês, por área. As mudanças ficam num rascunho até "Salvar e replanejar". */
+var EP = { open: false, cen: null, d: new Map(), w: {}, sel: new Set(), q: '', area: '', act: '', st: '', from: null, ctx: null };
+const epPref = () => (state.ep = state.ep && typeof state.ep === 'object' ? state.ep : {});
+const epUnit = () => epPref().unit === 'd' ? 'd' : 'h';
+const epInpM = () => ['qty', 'days', 'hours'].includes(epPref().inp) ? epPref().inp : 'qty';
+const epSort = () => ['start', 'anchor', 'slack', 'effort', 'name'].includes(epPref().sort) ? epPref().sort : 'start';
+const nBR = (n, d = 0) => (+n || 0).toLocaleString('pt-BR', { maximumFractionDigits: d, minimumFractionDigits: 0 });
+// quantidade de trabalho em dias úteis, mostrada na unidade escolhida (horas ou dias)
+const epQ = (days, short) => epUnit() === 'h' ? `${nBR(days * HPD)}${short ? ' h' : ' h'}` : `${nBR(days)} ${short ? 'd' : days === 1 ? 'dia útil' : 'dias úteis'}`;
+const epQ2 = days => epUnit() === 'h' ? `${nBR(days)} ${days === 1 ? 'dia útil' : 'dias úteis'}` : `${nBR(days * HPD)} h`;
+const epVar = i => i >= 0 && i < 8 ? `var(--c${i + 1})` : 'var(--c0)';
+const mIdx = n => { const d = new Date(n * DAY); return d.getUTCFullYear() * 12 + d.getUTCMonth(); };
+const mStart = m => Math.round(Date.UTC(Math.floor(m / 12), m % 12, 1) / DAY);
+const mLab = m => `${MES[m % 12]}/${String(Math.floor(m / 12)).slice(2)}`;
+const mWd = m => wdIn(mStart(m), mStart(m + 1) - 1);
+const addWd = (n, k) => { let x = n; const s = Math.sign(k); for (let i = 0; i < Math.abs(k); i++) do x += s; while (!isWork(x)); return x; };
+const epAreaKey = s => aKey(s || '') || '';
+const epOwners = r => { const o = String(r.owner || '').split(/\s*\/\s*/).map(x => x.trim()).filter(Boolean); return o.length ? o : ['']; };
+
+// projetos da página: os planejados em D− do cenário escolhido
+const epCens = () => [...new Set(state.projects.filter(p => p.dplan).map(cenOf))].sort((a, b) => a.localeCompare(b, 'pt-BR', { numeric: true }));
+const epAll = () => state.projects.filter(p => p.dplan && (EP.cen === '*' || cenOf(p) === EP.cen));
+// peso do grupo de uma atividade: o do rascunho, o do cenário ou o gravado na própria linha
+const epGroupW = (p, r) => { const k = wKey(r.name), w = (EP.cen !== '*' && cenOf(p) === EP.cen && EP.w[k]) || cenWOf(cenOf(p))[k];
+  return w && w.p1 != null && w.pn != null ? w : r.p1 != null && r.pn != null ? { p1: r.p1, pn: r.pn } : null; };
+const epEffW = (p, r) => { const g = epGroupW(p, r); return g ? { p1: r.o1 ?? g.p1, pn: r.on ?? g.pn } : null; };
+const epAnchor = p => (EP.d.get(p.id) || {}).anchor || p.dplan.anchor;
+function epRows(p) {
+  const dr = EP.d.get(p.id), rows = dr ? dr.rows : p.dplan.rows;
+  return rows.map(r => { if (r.qty == null || !EP.w[wKey(r.name)] || EP.cen === '*' || cenOf(p) !== EP.cen) return r;
+    const e = epEffW(p, r); return e ? { ...r, p1: e.p1, pn: e.pn, days: qtyDays(r.qty, e.p1, e.pn) } : r; });
+}
+const epRowCh = (r, o) => r.days !== o.days || (r.qty ?? null) !== (o.qty ?? null) || (r.qty != null && (r.p1 !== o.p1 || r.pn !== o.pn));
+const epChanged = p => epAnchor(p) !== p.dplan.anchor || epRows(p).some((r, i) => epRowCh(r, p.dplan.rows[i]));
+function epInfo(p) {
+  const rows = epRows(p), a = d2n(epAnchor(p)), sp = dminus(a, rows.map(r => r.days)), f = sp.find(Boolean), s = f ? f.s : null;
+  const days = rows.reduce((t, r) => t + Math.max(0, Math.floor(+r.days || 0)), 0), prod = rows.reduce((t, r) => t + (r.qty || 0), 0);
+  const tids = new Set(rows.map(r => r.tid).filter(Boolean)), run = p.tasks.some(t => tids.has(t.id) && t.progress > 0);
+  const slack = s == null ? null : s >= todayN ? wdIn(todayN, s - 1) : -wdIn(s, todayN - 1);
+  const st = s == null ? 'none' : run ? 'run' : slack < 0 ? 'late' : slack <= 10 ? 'tight' : 'ok';
+  const o = p.dplan, f0 = dminus(d2n(o.anchor), o.rows.map(r => r.days)).find(Boolean);
+  return { p, rows, a, sp, s, days, prod, slack, st, s0: f0 ? f0.s : null, ch: epChanged(p) };
+}
+const EP_ST = { late: 'Não cabe', tight: 'Apertado', ok: 'Com folga', run: 'Em andamento', none: 'Sem atividades' };
+// atividades do cenário, numa ordem estável (a dos pesos do cenário, depois a de aparição): a cor segue a atividade
+function epActs(ps) {
+  const m = new Map(), add = n => { const k = wKey(n); if (k && !m.has(k)) m.set(k, { k, name: String(n).trim() }); };
+  if (EP.cen !== '*') Object.values(cenWOf(EP.cen)).forEach(w => add(w.name));
+  ps.forEach(p => p.dplan.rows.forEach(r => add(r.name)));
+  return [...m.values()].map((a, i) => ({ ...a, i }));
+}
+// áreas: as da equipe (na ordem oficial), depois as outras e "Sem responsável"
+function epAreas(ps) {
+  const m = new Map(); areas().forEach(n => m.set(aKey(n), { k: aKey(n), name: n, off: true }));
+  ps.forEach(p => p.dplan.rows.forEach(r => epOwners(r).forEach(o => { const k = epAreaKey(o); if (!m.has(k)) m.set(k, { k, name: o || 'Sem responsável' }); })));
+  return [...m.values()].map((a, i) => ({ ...a, i }));
+}
+const epTeam = k => k && state.team && Number.isFinite(state.team[k]) ? state.team[k] : k ? resCap('owner', k) : 0;
+// demanda: cada atividade = 1 pessoa de cada área responsável enquanto dura (só dias úteis)
+function epDemand(infos, A, actF, areaF) {
+  const dem = new Map(); A.forEach(a => dem.set(a.k, new Map()));
+  const byAct = new Map(); let lo = Infinity, hi = -Infinity;
+  for (const x of infos) x.rows.forEach((r, i) => {
+    const sp = x.sp[i]; if (!sp || (actF && wKey(r.name) !== actF)) return;
+    const os = epOwners(r).filter(o => !areaF || epAreaKey(o) === areaF); if (!os.length) return;
+    for (let d = sp.s; d <= sp.e; d++) { if (!isWork(d)) continue; const m = mIdx(d); lo = Math.min(lo, m); hi = Math.max(hi, m);
+      os.forEach(o => { const mm = dem.get(epAreaKey(o)); if (mm) mm.set(m, (mm.get(m) || 0) + 1); });
+      byAct.set(wKey(r.name), (byAct.get(wKey(r.name)) || 0) + os.length); }
+  });
+  return { dem, byAct, lo, hi };
+}
+
+// cenário da página: o pedido, se tiver projetos D−; senão o aberto na barra lateral; senão todos (ou o único)
+function epPickCen() {
+  const cs = epCens(), c = CEN();
+  if (EP.cen == null || (EP.cen !== '*' && !cs.includes(EP.cen))) EP.cen = c !== '*' && cs.includes(c) ? c : cs.length > 1 ? '*' : cs[0] ?? (c === '*' ? '' : c);
+}
+function openEp(focusW) {
+  if (RO) return;
+  epPickCen();
+  EP.open = true; document.body.classList.add('ep-on'); $('.nav-i[data-act="ep"]').setAttribute('aria-current', 'page'); $('#ep').hidden = false; closeDrawer();
+  if (location.hash !== '#esforco') history.pushState(null, '', '#esforco');
+  renderEp(); window.scrollTo(0, 0);
+  if (focusW) { $('#epWBox').open = true; $('#epWBox').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+}
+async function closeEp(fromHash) {
+  if (!EP.open) return true;
+  if (epDirty() && !await ask({ title: 'Sair sem salvar?', text: 'Há mudanças na página Planejamento de esforço que ainda não foram salvas. Se sair, elas são descartadas.', ok: 'Descartar e sair', danger: true })) { if (fromHash) history.pushState(null, '', '#esforco'); return false; }
+  EP.d.clear(); EP.w = {}; EP.sel.clear(); EP.open = false; $('#epTip')?.remove();
+  document.body.classList.remove('ep-on'); $('#ep').hidden = true; $('.nav-i[data-act="ep"]').removeAttribute('aria-current');
+  if (!fromHash && location.hash === '#esforco') history.pushState(null, '', location.pathname + location.search);
+  render(); return true;
+}
+const epDirty = () => [...EP.d.keys()].some(id => { const p = state.projects.find(x => x.id === id); return p && p.dplan && epChanged(p); }) || Object.keys(EP.w).length > 0;
+// descarta rascunhos que não valem mais (projeto apagado, ou replanejado por fora com outras atividades)
+function epClean() {
+  for (const [id, d] of EP.d) { const p = state.projects.find(x => x.id === id); if (!p || !p.dplan || p.dplan.rows.length !== d.rows.length) EP.d.delete(id); }
+  for (const id of EP.sel) if (!state.projects.some(p => p.id === id && p.dplan)) EP.sel.delete(id);
+}
+function epDraft(p) { let d = EP.d.get(p.id); if (!d) { d = { anchor: p.dplan.anchor, rows: p.dplan.rows.map(r => ({ ...r })) }; EP.d.set(p.id, d); } return d; }
+// grava um valor na linha i do projeto: kind = qty | days | hours. Devolve false se não deu (sem pesos)
+function epSet(p, i, kind, v) {
+  const n = qN(v, kind === 'hours' ? 7992 : 999); if (n == null) return false;
+  const d = epDraft(p), r = d.rows[i];
+  if (kind === 'qty') { const e = epEffW(p, r); if (!e) return false; r.qty = Math.floor(n); r.p1 = e.p1; r.pn = e.pn; r.days = qtyDays(r.qty, e.p1, e.pn); }
+  else { r.days = kind === 'hours' ? hDays(n) : Math.floor(n); delete r.qty; }
+  return true;
+}
+
+function renderEp() {
+  if (!EP.open) return;
+  epClean(); epPickCen();
+  const cs = epCens(), pr = epPref(), U = epUnit(), IM = epInpM();
+  $('#epCen').innerHTML = (cs.length > 1 ? '<option value="*">Todos os cenários</option>' : '') + cs.map(c => `<option value="${esc(c)}">${c ? esc(c) : 'Sem cenário'}</option>`).join('');
+  if (EP.cen === '*' && cs.length < 2) EP.cen = cs[0] ?? '';
+  $('#epCen').value = EP.cen; $('#epCenL').hidden = cs.length < 2 && !cs[0];
+  document.querySelectorAll('#epUnit button').forEach(b => b.setAttribute('aria-pressed', b.dataset.u === U));
+  document.querySelectorAll('#epInp button').forEach(b => b.setAttribute('aria-pressed', b.dataset.i === IM));
+  const all = epAll();
+  $('#epEmpty').hidden = !!all.length; $('#epBody').hidden = !all.length; $('#epXlsx').disabled = $('#epPrint').disabled = !all.length;
+  if (!all.length) {
+    $('#epEmpty').innerHTML = `<h2>Nenhum projeto planejado em D− ${EP.cen && EP.cen !== '*' ? `no cenário ${esc(EP.cen)}` : 'por aqui'}</h2><p>Esta página mostra os projetos montados de trás para frente a partir de um marco. Crie um com <b>Planejar D−</b> ou traga vários de uma planilha com <b>Importar vários projetos</b> (por dias úteis ou por quantidade de produtos).</p><div><button class="btn primary" type="button" data-epgo="dm">Planejar D−</button><button class="btn" type="button" data-epgo="imp">Importar vários projetos</button></div>`;
+    $('#epSave').hidden = true; return;
+  }
+  if (EP.st === 'sel' && !EP.sel.size) EP.st = '';
+  const infos0 = all.map(epInfo), A = epAreas(all), ACTS = epActs(all), actName = new Map(ACTS.map(a => [a.k, a]));
+  if (EP.act && !actName.has(EP.act)) EP.act = ''; if (EP.area && !A.some(a => a.k === EP.area)) EP.area = '';
+  // filtros
+  const q = norm(EP.q), infos = infos0.filter(x => (!q || norm(x.p.name).includes(q))
+    && (!EP.area || x.rows.some(r => epOwners(r).some(o => epAreaKey(o) === EP.area)))
+    && (!EP.act || x.rows.some(r => wKey(r.name) === EP.act))
+    && (!EP.st || (EP.st === 'ch' ? x.ch : EP.st === 'sel' ? EP.sel.has(x.p.id) : x.st === EP.st)));
+  const so = epSort(), cmp = { start: (a, b) => (a.s ?? 1e9) - (b.s ?? 1e9), anchor: (a, b) => a.a - b.a, slack: (a, b) => (a.slack ?? 1e9) - (b.slack ?? 1e9), effort: (a, b) => b.days - a.days, name: (a, b) => a.p.name.localeCompare(b.p.name, 'pt-BR', { numeric: true }) }[so];
+  infos.sort((a, b) => cmp(a, b) || a.p.name.localeCompare(b.p.name, 'pt-BR'));
+  // filtros (selects)
+  const opt = (v, l, cur) => `<option value="${esc(v)}"${v === cur ? ' selected' : ''}>${esc(l)}</option>`;
+  $('#epArea').innerHTML = opt('', 'Todas as áreas', EP.area) + A.map(a => opt(a.k, a.name, EP.area)).join('');
+  $('#epAct').innerHTML = opt('', 'Todas as atividades', EP.act) + ACTS.map(a => opt(a.k, a.name, EP.act)).join('');
+  const nst = k => infos0.filter(x => x.st === k).length;
+  $('#epSt').innerHTML = opt('', 'Todas as situações', EP.st) + ['late', 'tight', 'ok', 'run'].map(k => opt(k, `${EP_ST[k]} (${nst(k)})`, EP.st)).join('') + opt('ch', `Alterados, não salvos (${infos0.filter(x => x.ch).length})`, EP.st) + (EP.sel.size ? opt('sel', `Selecionados (${EP.sel.size})`, EP.st) : '');
+  $('#epSort').innerHTML = [['start', 'Ordenar: início'], ['anchor', 'Ordenar: marco'], ['slack', 'Ordenar: menor folga'], ['effort', 'Ordenar: maior esforço'], ['name', 'Ordenar: nome']].map(([v, l]) => opt(v, l, so)).join('');
+  $('#epQ').value !== EP.q && ($('#epQ').value = EP.q);
+  const fl = !!(EP.q || EP.area || EP.act || EP.st); $('#epClr').hidden = !fl;
+  $('#epInfo').textContent = fl ? `${infos.length} de ${infos0.length} projetos` : `${infos0.length} ${infos0.length === 1 ? 'projeto' : 'projetos'}`;
+  // demanda do recorte
+  const D = epDemand(infos, A, EP.act, EP.area), Aact = A.filter(a => (!EP.area || a.k === EP.area) && ([...D.dem.get(a.k).values()].some(Boolean) || (a.off && !EP.area)));
+  const months = []; if (D.lo <= D.hi) for (let m = D.lo; m <= D.hi; m++) months.push(m);
+  const nowM = mIdx(todayN), fromOpts = months;
+  if (EP.from == null || !months.includes(EP.from)) EP.from = months.includes(nowM) ? nowM : months.length && months[0] > nowM ? months[0] : months[months.length - 1] ?? nowM;
+  $('#epFrom').innerHTML = fromOpts.map(m => `<option value="${m}"${m === EP.from ? ' selected' : ''}>${MESL[m % 12]} de ${Math.floor(m / 12)}</option>`).join('');
+  const MS = months.filter(m => m >= EP.from);
+  const fte = (k, m) => (D.dem.get(k).get(m) || 0) / Math.max(1, mWd(m));
+  const pdIn = (k, ms) => ms.reduce((t, m) => t + (D.dem.get(k).get(m) || 0), 0);
+  const peakOf = k => MS.reduce((b, m) => fte(k, m) > b.v ? { v: fte(k, m), m } : b, { v: 0, m: null });
+  const totF = m => Aact.reduce((t, a) => t + fte(a.k, m), 0), teamT = Aact.reduce((t, a) => t + epTeam(a.k), 0);
+  const hire = Aact.reduce((t, a) => t + (a.k ? Math.max(0, Math.ceil(peakOf(a.k).v - epTeam(a.k) - 1e-9)) : 0), 0);
+  const totPd = Aact.reduce((t, a) => t + pdIn(a.k, MS), 0), allPd = Aact.reduce((t, a) => t + pdIn(a.k, months), 0);
+  const pkT = MS.reduce((b, m) => totF(m) > b.v ? { v: totF(m), m } : b, { v: 0, m: null });
+  // KPIs
+  const prod = infos.reduce((t, x) => t + x.rows.reduce((u, r) => u + (!EP.act || wKey(r.name) === EP.act ? r.qty || 0 : 0), 0), 0);
+  const late = infos.filter(x => x.st === 'late').length, tight = infos.filter(x => x.st === 'tight').length, run = infos.filter(x => x.st === 'run').length;
+  const IC = { pj: 'M3 7h18v13H3zM8 7V4h8v3', pr: 'M21 8 12 3 3 8l9 5 9-5zM3 8v8l9 5 9-5V8', hr: 'M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0', pp: 'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 4.5a3.2 3.2 0 0 1 0 6.4M21 20c0-2.6-1.6-4.8-4-5.6', hi: 'M12 5v14M5 12h14', al: 'M12 9v4M12 17h.01M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z' };
+  const ic = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${IC[k]}"/></svg>`;
+  const big = d => U === 'h' ? `${nBR(d * HPD)}<u>h</u>` : `${nBR(d)}<u>${d === 1 ? 'dia' : 'dias'}</u>`;
+  const k = (i, cls, ico, lab, val, sub) => `<div class="ep-k${cls ? ' ' + cls : ''}" style="--k:${i}"><small>${ic(ico)}${lab}</small><b>${val}</b><span>${sub}</span></div>`;
+  $('#epKpi').innerHTML = k(0, '', 'pj', 'Projetos', nBR(infos.length), `${run ? `${run} em andamento, ` : ''}${infos.length - run} a começar`)
+    + k(1, '', 'pr', 'Produtos', prod ? nBR(prod) : '—', prod ? `soma das quantidades${EP.act ? ` em ${esc(actName.get(EP.act).name)}` : ''}` : 'nenhuma atividade por quantidade')
+    + k(2, '', 'hr', `Esforço a partir de ${mLab(EP.from)}`, big(totPd), `${epQ2(totPd)} de trabalho${allPd > totPd ? ` · ${epQ(allPd)} no plano todo` : ''}`)
+    + k(3, pkT.v > teamT + 1e-9 ? 'warn' : '', 'pp', 'Pico de pessoas', pkT.m == null ? '—' : nBR(pkT.v, 1), pkT.m == null ? 'sem trabalho no período' : `em ${MESL[pkT.m % 12]} de ${Math.floor(pkT.m / 12)} · equipe atual ${nBR(teamT)}`)
+    + k(4, hire ? 'bad' : 'good', 'hi', 'A contratar', hire ? `+${hire}` : '0', hire ? 'para cobrir o pico de cada área' : 'a equipe atual dá conta')
+    + k(5, late ? 'bad' : tight ? 'warn' : 'good', 'al', 'Não cabem', nBR(late), late ? `começariam antes de hoje${tight ? ` · ${tight} apertados` : ''}` : tight ? `${tight} ${tight === 1 ? 'apertado' : 'apertados'} (folga até 10 dias úteis)` : 'todos começam a tempo');
+  // colunas: pessoas por mês, empilhadas por área, com a equipe atual
+  const maxY = Math.max(1, ...MS.map(totF), teamT) * 1.08, step = maxY > 40 ? 10 : maxY > 16 ? 5 : maxY > 6 ? 2 : 1;
+  let ax = ''; for (let y = 0; y <= maxY; y += step) ax += `<i style="bottom:${y / maxY * 100}%"><span>${y}</span></i>`;
+  $('#epDem').innerHTML = MS.length ? `<div class="ep-ax">${ax}</div>` + MS.map(m => { const t = totF(m), over = t > teamT + 1e-9;
+    return `<button type="button" class="ep-col${m < nowM ? ' past' : ''}${m === nowM ? ' now' : ''}${over ? ' over' : ''}" data-epm="${m}" aria-label="${MESL[m % 12]} de ${Math.floor(m / 12)}: ${nBR(t, 1)} pessoas, equipe ${teamT}" style="padding-bottom:0">${Aact.slice().reverse().map(a => { const v = fte(a.k, m); return v ? `<i style="--c:${epVar(a.i)};height:calc(${v / maxY * 100}% - 2px)"></i>` : ''; }).join('')}<span class="cap" style="bottom:${teamT / maxY * 100}%"></span><em class="${m % 12 === 0 || m === MS[0] ? 'y' : ''}">${m % 12 === 0 || m === MS[0] ? mLab(m) : MES[m % 12]}</em></button>`; }).join('') : '<p class="muted">Sem trabalho a partir desse mês.</p>';
+  $('#epDemLeg').innerHTML = Aact.map(a => `<span><i style="--c:${epVar(a.i)}"></i>${esc(a.name)}</span>`).join('') + `<span><i class="cap"></i>Equipe atual (${nBR(teamT)})</span>`;
+  EP.ctx = { MS, Aact, fte, teamT, totF };
+  // onde está o esforço (período escolhido)
+  const byArea = Aact.map(a => ({ a, v: pdIn(a.k, MS) })).filter(x => x.v), sumA = byArea.reduce((t, x) => t + x.v, 0) || 1;
+  const byAct = new Map();
+  infos.forEach(x => x.rows.forEach((r, i) => { const sp = x.sp[i]; if (!sp || (EP.act && wKey(r.name) !== EP.act)) return; const os = epOwners(r).filter(o => !EP.area || epAreaKey(o) === EP.area).length; if (!os) return;
+    let n = 0; for (let d = Math.max(sp.s, mStart(EP.from)); d <= sp.e; d++) if (isWork(d)) n++; byAct.set(wKey(r.name), (byAct.get(wKey(r.name)) || 0) + n * os); }));
+  const actL = ACTS.map(a => ({ a, v: byAct.get(a.k) || 0 })).filter(x => x.v).sort((x, y) => y.v - x.v), sumB = actL.reduce((t, x) => t + x.v, 0) || 1, mxA = Math.max(1, ...byArea.map(x => x.v)), mxB = Math.max(1, ...actL.map(x => x.v));
+  const hbar = (name, ci, v, sum, mx) => `<span title="${esc(name)}"><i style="--c:${epVar(ci)}"></i>${esc(name)}</span><div><i style="--c:${epVar(ci)};width:${v / mx * 100}%"></i></div><b>${epQ(v, true)}<small>${nBR(v / sum * 100)}%</small></b>`;
+  $('#epMixS').textContent = `A partir de ${MESL[EP.from % 12]} de ${Math.floor(EP.from / 12)}, na unidade escolhida (${U === 'h' ? 'horas' : 'dias úteis'}).`;
+  $('#epMix').innerHTML = byArea.length ? `<div class="ep-mixg"><div><h3>Por área</h3><div class="ep-hb">${byArea.sort((x, y) => y.v - x.v).map(x => hbar(x.a.name, x.a.i, x.v, sumA, mxA)).join('')}</div></div><div><h3>Por atividade</h3><div class="ep-hb">${actL.map(x => hbar(x.a.name, x.a.i, x.v, sumB, mxB)).join('')}</div></div></div>` : '<p class="muted">Sem trabalho no período.</p>';
+  // mapa de calor: área × mês
+  const cell = (a, m) => { const v = fte(a.k, m), tm = epTeam(a.k), r = tm ? v / tm : v ? 9 : 0, cls = !v ? 'z' : !a.k ? 'ok' : r <= 1 + 1e-9 ? 'ok' : r <= 1.2 ? 'warn' : 'bad', h = (D.dem.get(a.k).get(m) || 0);
+    return `<td class="h-c hk-${cls}${m < nowM ? ' h-past' : ''}" style="--v:${Math.min(1, r)}" title="${esc(a.name)}, ${MESL[m % 12]} de ${Math.floor(m / 12)}: ${nBR(h * HPD)} h (${nBR(h)} dias de trabalho) em ${mWd(m)} dias úteis = ${nBR(v, 1)} ${v >= 0.95 && v < 1.05 ? 'pessoa' : 'pessoas'}${a.k ? `; equipe ${tm}` : ''}"><span>${v ? nBR(v, 1) : '·'}</span></td>`; };
+  $('#epHeat').innerHTML = MS.length ? `<table class="ep-heat"><thead><tr><th class="h-a">Área</th><th class="h-tm" title="Pessoas que a área tem hoje">Equipe</th>${MS.map(m => `<th${m === nowM ? ' class="now"' : ''}>${mLab(m)}</th>`).join('')}<th class="h-pk">Pico</th><th class="h-hi">Contratar</th></tr></thead><tbody>${Aact.map(a => { const pk = peakOf(a.k), tm = epTeam(a.k), h = a.k ? Math.max(0, Math.ceil(pk.v - tm - 1e-9)) : 0;
+    return `<tr><th class="h-a" scope="row"><i style="--c:${epVar(a.i)}"></i>${esc(a.name)}</th><td class="h-tm">${a.k ? `<input type="number" min="0" max="999" step="1" value="${tm}" data-k="t:${esc(a.k)}" data-team="${esc(a.k)}" aria-label="Pessoas na equipe de ${esc(a.name)}">` : '—'}</td>${MS.map(m => cell(a, m)).join('')}<td class="h-pk">${pk.v ? nBR(pk.v, 1) : '—'}</td><td class="h-hi ${h ? 'hk-bad' : 'hk-good'}">${a.k ? h ? `+${h}` : '0' : '—'}</td></tr>`; }).join('')}</tbody>
+    <tfoot><tr><th class="h-a" scope="row">Total</th><td class="h-tm"><b>${nBR(teamT)}</b></td>${MS.map(m => { const t = totF(m); return `<td class="h-c hk-${!t ? 'z' : t <= teamT + 1e-9 ? 'ok' : t <= teamT * 1.2 ? 'warn' : 'bad'}" style="--v:${Math.min(1, teamT ? t / teamT : 1)}"><span>${t ? nBR(t, 1) : '·'}</span></td>`; }).join('')}<td class="h-pk">${pkT.v ? nBR(pkT.v, 1) : '—'}</td><td class="h-hi ${hire ? 'hk-bad' : 'hk-good'}">${hire ? `+${hire}` : '0'}</td></tr></tfoot></table>` : '<p class="muted" style="padding:12px">Sem trabalho no período.</p>';
+  renderEpGrid(infos, ACTS, IM);
+  renderEpW(all, ACTS);
+  renderEpSave(infos0);
+}
+function renderEpGrid(infos, ACTS, IM) {
+  const cols = EP.act ? ACTS.filter(a => a.k === EP.act) : ACTS.filter(a => infos.some(x => x.rows.some(r => wKey(r.name) === a.k)));
+  const lo = Math.min(todayN, ...infos.map(x => x.s ?? x.a)), hi = Math.max(todayN, ...infos.map(x => x.a)), span = Math.max(1, hi - lo), px = n => ((n - lo) / span * 100).toFixed(2);
+  const allSel = infos.length && infos.every(x => EP.sel.has(x.p.id));
+  const colSum = a => { let q = 0, d = 0, hasQ = false; infos.forEach(x => x.rows.forEach(r => { if (wKey(r.name) !== a.k) return; d += Math.floor(+r.days || 0); if (r.qty != null) { q += r.qty; hasQ = true; } })); return { q, d, hasQ }; };
+  const head = `<thead><tr><th class="e-ck"><input type="checkbox" id="epAll" ${allSel ? 'checked' : ''} aria-label="Selecionar todos os projetos mostrados"></th><th class="e-pj">Projeto</th><th>Marco</th>${cols.map(a => { const s = colSum(a); return `<th class="e-ac" scope="col"><i style="--c:${epVar(a.i)}"></i>${esc(a.name)}<small>${s.hasQ ? `${nBR(s.q)} prod. · ` : ''}${epQ(s.d, true)}</small></th>`; }).join('')}<th class="e-tt">Total</th><th class="e-st">Início</th><th class="e-st">Situação</th><th class="e-tl">Até o marco <small class="muted">(hoje em vermelho)</small></th></tr></thead>`;
+  const cellOf = (x, a) => {
+    const i = x.rows.findIndex(r => wKey(r.name) === a.k); if (i < 0) return '<td class="e-cl e-na" title="Esta atividade não existe neste projeto">—</td>';
+    const r = x.rows[i], o = x.p.dplan.rows[i], ch = epRowCh(r, o), d = Math.floor(+r.days || 0), key = `c:${x.p.id}:${i}`, e = epEffW(x.p, r);
+    const was = ch ? ` title="Antes: ${o.qty != null ? `${o.qty} produtos, ` : ''}${o.days} dias úteis (${hrs(o.days)})"` : '';
+    const inp = (v, ph, lab) => `<input type="number" min="0" step="1" inputmode="numeric" data-k="${key}" data-c="${x.p.id}" data-i="${i}" value="${v}" placeholder="${ph}" aria-label="${esc(`${x.p.name}, ${a.name}: ${lab}`)}">`;
+    const manual = r.qty == null && e && (o.qty != null);
+    if (IM === 'qty') {
+      if (r.qty != null || e) return `<td class="e-cl${ch ? ' e-ch' : ''}${manual ? ' e-mn' : ''}"${was}>${inp(r.qty ?? '', '—', 'quantidade de produtos')}<small>${d} d · ${hrs(d)}</small></td>`;
+      return `<td class="e-cl e-ro${ch ? ' e-ch' : ''}" title="Sem pesos por produto para esta atividade: mude para Dias úteis ou Horas para editar"><b>${d} d</b><small>${hrs(d)}</small></td>`;
+    }
+    if (IM === 'days') return `<td class="e-cl${ch ? ' e-ch' : ''}${manual ? ' e-mn' : ''}"${was}>${inp(d || '', '0', 'dias úteis')}<small>${r.qty != null ? `${r.qty} prod. · ` : ''}${hrs(d)}</small></td>`;
+    return `<td class="e-cl${ch ? ' e-ch' : ''}${manual ? ' e-mn' : ''}"${was}>${inp(d ? d * HPD : '', '0', 'horas')}<small>${r.qty != null ? `${r.qty} prod. · ` : ''}${d} d</small></td>`;
+  };
+  const body = infos.map(x => { const sel = EP.sel.has(x.p.id), achg = epAnchor(x.p) !== x.p.dplan.anchor, sch = x.s !== x.s0;
+    const seg = x.rows.map((r, i) => { const sp = x.sp[i]; if (!sp) return ''; const a = ACTS.find(z => z.k === wKey(r.name)); return `<i style="--c:${epVar(a ? a.i : -1)};left:${px(sp.s)}%;width:calc(${px(sp.e + 1) - px(sp.s)}% - 1px)" title="${esc(r.name)}: ${fmtBR(sp.s)} a ${fmtBR(sp.e)}"></i>`; }).join('');
+    const stTxt = x.st === 'late' ? `${-x.slack} d úteis atrasado` : x.st === 'run' ? '' : x.slack != null ? `folga de ${x.slack} d úteis` : '';
+    return `<tr class="${sel ? 'e-sel' : ''}" data-pid="${x.p.id}"><td class="e-ck"><input type="checkbox" data-sel="${x.p.id}" ${sel ? 'checked' : ''} aria-label="Selecionar ${esc(x.p.name)}"></td>
+      <td class="e-pj"><button type="button" data-goto="${x.p.id}" title="Abrir o cronograma de ${esc(x.p.name)}">${esc(x.p.name)}</button><small>${esc(x.p.dplan.msName || 'Marco')}${EP.cen === '*' ? ` · ${cenOf(x.p) ? esc(cenOf(x.p)) : 'sem cenário'}` : ''}</small></td>
+      <td><input type="date" class="e-ms${achg ? ' e-ch' : ''}" data-k="m:${x.p.id}" data-ms="${x.p.id}" value="${epAnchor(x.p)}" aria-label="Data do marco de ${esc(x.p.name)}"${achg ? ` title="Antes: ${fmtBR(d2n(x.p.dplan.anchor))}"` : ''}></td>
+      ${cols.map(a => cellOf(x, a)).join('')}
+      <td class="e-tt"><b>${epQ(x.days, true)}</b><small>${epQ2(x.days)}</small></td>
+      <td class="e-st${sch ? ' e-chg' : ''}">${x.s != null ? `${sch && x.s0 != null ? `<s>${fmtBR(x.s0)}</s>` : ''}<b>${fmtBR(x.s)}</b><small>${DSEM[dow(x.s)]}</small>` : '—'}</td>
+      <td class="e-st"><span class="ep-st s-${x.st}">${EP_ST[x.st]}</span>${stTxt ? `<small>${stTxt}</small>` : ''}</td>
+      <td class="e-tl"><div class="ep-tl">${seg}<b style="left:${px(x.a)}%" title="${esc(x.p.dplan.msName || 'Marco')}: ${fmtBR(x.a)}"></b><u style="left:${px(todayN)}%"></u></div></td></tr>`; }).join('');
+  const tD = infos.reduce((t, x) => t + x.days, 0);
+  const foot = `<tfoot><tr><td class="e-ck"></td><th class="e-pj" scope="row">Total (${infos.length})</th><td></td>${cols.map(a => { const s = colSum(a); return `<td class="e-cl">${s.hasQ ? `${nBR(s.q)} prod.` : ''}<small>${s.d} d · ${nBR(s.d * HPD)} h</small></td>`; }).join('')}<td class="e-tt"><b>${epQ(tD, true)}</b><small>${epQ2(tD)}</small></td><td colspan="3"></td></tr></tfoot>`;
+  const sc = $('#epGridW'), top = sc.scrollTop, left = sc.scrollLeft;
+  $('#epGrid').innerHTML = infos.length ? head + `<tbody>${body}</tbody>` + foot : `<tbody><tr><td class="ep-0" style="padding:28px;text-align:center;color:var(--ink-3)">Nenhum projeto com esses filtros.</td></tr></tbody>`;
+  sc.scrollTop = top; sc.scrollLeft = left;
+  // lote
+  const n = EP.sel.size; $('#epBatch').hidden = !n;
+  if (n) {
+    $('#epBN').textContent = `${n} ${n === 1 ? 'projeto selecionado' : 'projetos selecionados'}`;
+    const ba = $('#epBA').value, bo = $('#epBO').value;
+    $('#epBA').innerHTML = '<option value="">Todas as atividades</option>' + ACTS.map(a => `<option value="${esc(a.k)}">${esc(a.name)}</option>`).join(''); $('#epBA').value = ACTS.some(a => a.k === ba) ? ba : EP.act || '';
+    $('#epBO').innerHTML = [['qset', 'Quantidade de produtos ='], ['qadd', 'Somar à quantidade (+ ou −)'], ['qpct', 'Ajustar a quantidade em %'], ['dset', 'Dias úteis ='], ['hset', 'Horas ='], ['dpct', 'Ajustar os dias em %'], ['mset', 'Marco: mudar para a data'], ['madd', 'Marco: mover em dias úteis (+ ou −)']].map(([v, l]) => `<option value="${v}">${l}</option>`).join('');
+    $('#epBO').value = bo || 'qset'; epBatchUI();
+  }
+}
+function epBatchUI() {
+  const o = $('#epBO').value, v = $('#epBV'), dt = o === 'mset';
+  if ((v.type === 'date') !== dt) { v.type = dt ? 'date' : 'number'; v.value = ''; }
+  v.min = dt ? '' : ['qadd', 'qpct', 'dpct', 'madd'].includes(o) ? '-999' : '0';
+  $('#epBVL').firstChild.textContent = { qset: 'Produtos', qadd: 'Somar', qpct: '%', dset: 'Dias úteis', hset: 'Horas', dpct: '%', mset: 'Nova data', madd: 'Dias úteis' }[o];
+  $('#epBA').disabled = o === 'mset' || o === 'madd';
+}
+function epBatchGo() {
+  const o = $('#epBO').value, raw = $('#epBV').value, ak = $('#epBA').value;
+  if (raw === '') { $('#epBV').focus(); return toast('Informe o valor.'); }
+  const v = +String(raw).replace(',', '.'); if (o !== 'mset' && !Number.isFinite(v)) return toast('Valor inválido.');
+  let np = 0, na = 0, skip = 0;
+  for (const id of EP.sel) {
+    const p = state.projects.find(x => x.id === id); if (!p || !p.dplan) continue; let did = false;
+    if (o === 'mset' || o === 'madd') { const a = o === 'mset' ? raw : n2d(addWd(d2n(epAnchor(p)), Math.round(v))); if (a && !isNaN(d2n(a))) { epDraft(p).anchor = a; did = true; na++; } }
+    else epRows(p).forEach((r, i) => {
+      if (ak && wKey(r.name) !== ak) return; const d = Math.floor(+r.days || 0);
+      let ok = false;
+      if (o === 'qset') ok = epSet(p, i, 'qty', Math.max(0, v));
+      else if (o === 'qadd' || o === 'qpct') { if (r.qty == null) { skip++; return; } ok = epSet(p, i, 'qty', Math.max(0, o === 'qadd' ? r.qty + v : Math.round(r.qty * (1 + v / 100)))); }
+      else if (o === 'dset') ok = epSet(p, i, 'days', Math.max(0, v));
+      else if (o === 'hset') ok = epSet(p, i, 'hours', Math.max(0, v));
+      else if (o === 'dpct') { if (!d) return; ok = epSet(p, i, 'days', Math.max(0, Math.round(d * (1 + v / 100)))); }
+      if (ok) { did = true; na++; } else skip++;
+    });
+    if (did) np++;
+  }
+  renderEp();
+  toast(np ? `Aplicado em ${na} ${o === 'mset' || o === 'madd' ? (na === 1 ? 'marco' : 'marcos') : (na === 1 ? 'atividade' : 'atividades')} de ${np} ${np === 1 ? 'projeto' : 'projetos'}${skip ? ` (${skip} sem pesos ou sem quantidade ficaram como estavam)` : ''}. Revise e clique em Salvar e replanejar.` : 'Nada mudou: as atividades escolhidas não têm quantidade de produtos ou pesos.');
+}
+function renderEpW(all, ACTS) {
+  const box = $('#epWBox');
+  if (EP.cen === '*') { box.hidden = false; $('#epW').innerHTML = '<p class="muted">Os pesos são de cada cenário. Escolha um cenário no topo da página para ver e mudar os pesos dele.</p>'; return; }
+  const P = pesActs(EP.cen); box.hidden = !P.acts.length; if (!P.acts.length) return;
+  const ak = new Map(ACTS.map(a => [a.k, a]));
+  $('#epW').innerHTML = `<table class="ep-wt"><thead><tr><th>Atividade</th><th>1º produto (dias úteis)</th><th>Cada um dos demais</th><th>Em horas</th><th>Exemplo: 10 produtos</th><th>Projetos</th></tr></thead><tbody>${P.acts.map(a => { const k = wKey(a.name), w = EP.w[k] || a, c = !!EP.w[k], col = ak.get(k);
+    const inp = (f, lab) => `<input type="number" min="0" max="365" step="0.5" data-k="w:${esc(k)}:${f}" data-w="${esc(k)}" data-f="${f}" value="${w[f] ?? ''}" class="${c && EP.w[k][f] !== a[f] ? 'ch' : ''}" aria-label="${esc(`${a.name}: ${lab}`)}">`;
+    return `<tr><td><i style="--c:${epVar(col ? col.i : -1)}"></i>${esc(a.name)}</td><td>${inp('p1', 'dias úteis do 1º produto')}</td><td>${inp('pn', 'dias úteis de cada um dos demais')}</td><td class="mut">${w.p1 != null && w.pn != null ? `1º ${hrs(w.p1)} · demais ${hrs(w.pn)}` : '—'}</td><td class="mut">${w.p1 != null && w.pn != null ? `${qtyDays(10, w.p1, w.pn)} d · ${hrs(qtyDays(10, w.p1, w.pn))}` : '—'}</td><td class="mut">${a.n}</td></tr>`; }).join('')}</tbody></table>
+    <div class="ep-wf"><span>Projetos com peso próprio numa atividade continuam com o dele. Para ver ou mudar os pesos de um projeto só, use <b>Pesos por projeto</b>.</span><button class="btn slim" type="button" id="epWP"${epDirty() ? ' disabled title="Salve ou descarte as mudanças da página antes"' : ''}>Pesos por projeto</button></div>`;
+}
+function renderEpSave(infos0) {
+  const chg = infos0.filter(x => x.ch), wn = Object.keys(EP.w).length, bar = $('#epSave');
+  bar.hidden = !chg.length && !wn; if (bar.hidden) return;
+  const moved = chg.filter(x => x.s !== x.s0), late = chg.filter(x => x.st === 'late');
+  const d0 = chg.reduce((t, x) => t + x.p.dplan.rows.reduce((u, r) => u + (+r.days || 0), 0), 0), d1 = chg.reduce((t, x) => t + x.days, 0), dd = d1 - d0;
+  $('#epSvT').innerHTML = `<b>${chg.length} ${chg.length === 1 ? 'projeto alterado' : 'projetos alterados'}</b>${wn ? ` · ${wn} ${wn === 1 ? 'peso' : 'pesos'}` : ''} · esforço ${dd >= 0 ? '+' : '−'}${epQ(Math.abs(dd), true)}${moved.length ? ` · ${moved.length} ${moved.length === 1 ? 'muda' : 'mudam'} de início` : ''}${late.length ? ` · <span class="bad">${late.length} não ${late.length === 1 ? 'cabe' : 'cabem'}</span>` : ''}`;
+  $('#epOk').textContent = chg.length ? `Salvar e replanejar ${chg.length} ${chg.length === 1 ? 'projeto' : 'projetos'}` : 'Salvar os pesos';
+}
+function epApply() {
+  const ps = epAll().filter(epChanged), wl = Object.values(EP.w);
+  if (!ps.length && !wl.length) return;
+  ps.forEach(p => applyDPlan(p, d2n(epAnchor(p)), epRows(p).map(r => ({ ...r })), p.dplan.msName));
+  if (wl.length && EP.cen !== '*') cenWSave(EP.cen, wl);
+  EP.d.clear(); EP.w = {};
+  save(); render('load');
+  undoToast(ps.length ? `${ps.length} ${ps.length === 1 ? 'projeto replanejado' : 'projetos replanejados'} de trás para frente a partir do marco.` : 'Pesos salvos.');
+}
+// redesenha e devolve o cursor ao campo que estava em uso (pelo data-k)
+function epKeep(k) {
+  renderEp(); const el = k && $('#ep').querySelector(`[data-k="${CSS.escape(k)}"]`); if (el) { el.focus(); if (el.select && el.type !== 'date') el.select(); }
+}
+const epNextKey = (el, dir) => { const tr = el.closest('tr'), td = el.closest('td'), ci = [...tr.children].indexOf(td); let t = tr;
+  do t = dir > 0 ? t.nextElementSibling : t.previousElementSibling; while (t && !(t.children[ci] && t.children[ci].querySelector('input'))); return t ? t.children[ci].querySelector('input').dataset.k : null; };
+function epCommit(el) {
+  if (el.dataset.c) { const p = state.projects.find(x => x.id === el.dataset.c); if (!p) return; const i = +el.dataset.i, IM = epInpM(), v = el.value;
+    if (v === '') { if (IM === 'qty' && epRows(p)[i].qty != null) return; if (IM !== 'qty') epSet(p, i, IM, 0); return; }
+    if (!epSet(p, i, IM, v)) toast('Esta atividade não tem pesos por produto. Mude para Dias úteis ou Horas para editar.'); return; }
+  if (el.dataset.ms) { const p = state.projects.find(x => x.id === el.dataset.ms); if (p && el.value && !isNaN(d2n(el.value))) epDraft(p).anchor = el.value; return; }
+  if (el.dataset.w) { const k = el.dataset.w, a = pesActs(EP.cen).acts.find(x => wKey(x.name) === k); if (!a) return; const cur = EP.w[k] || { name: a.name, p1: a.p1, pn: a.pn }, n = qN(el.value, 365);
+    cur[el.dataset.f] = n == null ? null : Math.round(n * 10) / 10; if (cur.p1 === a.p1 && cur.pn === a.pn) delete EP.w[k]; else if (cur.p1 != null && cur.pn != null) EP.w[k] = cur; return; }
+  if (el.dataset.team) { const n = Math.max(0, Math.min(999, Math.floor(+el.value || 0))); state.team = state.team && typeof state.team === 'object' ? state.team : {}; state.team[el.dataset.team] = n; persist(); }
+}
+// colar do Excel: a partir da célula, desce pelos projetos e anda pelas atividades
+function epPaste(el, text) {
+  const grid = text.replace(/\r/g, '').replace(/\n$/, '').split('\n').map(l => l.split('\t'));
+  if (grid.length < 2 && grid[0].length < 2) return false;
+  const trs = [...$('#epGrid tbody').children], tr0 = el.closest('tr'), td0 = el.closest('td'), r0 = trs.indexOf(tr0), c0 = [...tr0.children].indexOf(td0); let n = 0;
+  const pd = s => { const m = String(s).trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})$/); if (m) { const y = m[3].length === 2 ? 2000 + +m[3] : +m[3]; return `${y}-${String(m[2]).padStart(2, '0')}-${String(m[1]).padStart(2, '0')}`; } return /^\d{4}-\d{2}-\d{2}$/.test(String(s).trim()) ? String(s).trim() : null; };
+  grid.forEach((row, ri) => { const tr = trs[r0 + ri]; if (!tr) return; const p = state.projects.find(x => x.id === tr.dataset.pid); if (!p) return;
+    row.forEach((v, ci) => { const td = tr.children[c0 + ci]; const inp = td && td.querySelector('input'); if (!inp || v.trim() === '') return;
+      if (inp.dataset.ms) { const a = pd(v); if (a && !isNaN(d2n(a))) { epDraft(p).anchor = a; n++; } }
+      else if (inp.dataset.c && epSet(p, +inp.dataset.i, epInpM(), v.trim())) n++; }); });
+  epKeep(el.dataset.k); toast(n ? `${n} ${n === 1 ? 'valor colado' : 'valores colados'}. Revise e clique em Salvar e replanejar.` : 'Nada foi colado: confira se as colunas batem com as da tabela.');
+  return true;
+}
+// dica das colunas de pessoas por mês
+function epTip(btn) {
+  const C = EP.ctx; if (!C) return; const m = +btn.dataset.epm; let t = $('#epTip'); if (!t) { t = document.createElement('div'); t.id = 'epTip'; t.className = 'ep-tip'; t.setAttribute('role', 'tooltip'); document.body.appendChild(t); }
+  const tot = C.totF(m);
+  t.innerHTML = `<b>${MESL[m % 12]} de ${Math.floor(m / 12)}</b><small>${mWd(m)} dias úteis · ${mWd(m) * HPD} h por pessoa</small><hr>${C.Aact.map(a => { const v = C.fte(a.k, m); return v ? `<div><span><i style="--c:${epVar(a.i)}"></i>${esc(a.name)}</span><b style="display:inline;margin:0">${nBR(v, 1)}</b></div>` : ''; }).join('')}<hr><div><span>Total</span><b style="display:inline;margin:0">${nBR(tot, 1)} pessoas</b></div><div><span>Equipe atual</span><span>${nBR(C.teamT)}</span></div>${tot > C.teamT ? `<div><span>Falta</span><b style="display:inline;margin:0;color:#FF8A94">${nBR(tot - C.teamT, 1)}</b></div>` : ''}`;
+  const r = btn.getBoundingClientRect(); t.style.left = Math.min(innerWidth - 310, Math.max(8, r.left + r.width / 2 - 110)) + 'px'; t.style.top = Math.max(8, r.top - t.offsetHeight - 8) + 'px';
+}
+function epXlsx() {
+  const all = epAll(), infos = all.map(epInfo), ACTS = epActs(all), A = epAreas(all), D = epDemand(infos, A, '', ''), months = []; for (let m = D.lo; m <= D.hi; m++) months.push(m);
+  const h = v => ({ v, st: 'h' }), cen = EP.cen === '*' ? 'Todos os cenários' : EP.cen || 'Sem cenário';
+  const rows1 = [[{ v: `Planejamento de esforço: ${cen}`, st: 't' }], [`Gerado em ${fmtBR(todayN)}. 1 dia útil = ${HPD} horas.${epDirty() ? ' Inclui mudanças ainda não salvas.' : ''}`], [],
+    [h('Projeto'), h('Cenário'), h('Marco'), h('Data do marco'), h('Início'), h('Situação'), h('Folga (dias úteis)'), ...ACTS.flatMap(a => [h(`${a.name}: produtos`), h(`${a.name}: dias úteis`), h(`${a.name}: horas`)]), h('Total dias úteis'), h('Total horas'), h('Produtos')]];
+  infos.forEach(x => rows1.push([x.p.name, cenOf(x.p) || 'Sem cenário', x.p.dplan.msName || '', { v: x.a, st: 'd' }, x.s != null ? { v: x.s, st: 'd' } : '', EP_ST[x.st], x.slack ?? '',
+    ...ACTS.flatMap(a => { const r = x.rows.find(z => wKey(z.name) === a.k); return r ? [r.qty ?? '', Math.floor(+r.days || 0), Math.floor(+r.days || 0) * HPD] : ['', '', '']; }), x.days, x.days * HPD, x.prod || '']));
+  const rows2 = [[{ v: 'Pessoas necessárias por mês (média do mês)', st: 't' }], ['Pessoas = horas de trabalho ÷ (8 h × dias úteis do mês). Cada atividade conta 1 pessoa de cada área responsável enquanto dura.'], [],
+    [h('Área'), h('Equipe'), ...months.map(m => h(mLab(m))), h('Pico'), h('A contratar'), h('Horas no plano')]];
+  A.forEach(a => { const mm = D.dem.get(a.k), f = months.map(m => (mm.get(m) || 0) / Math.max(1, mWd(m))); if (!f.some(Boolean)) return; const pk = Math.max(...f), tm = epTeam(a.k);
+    rows2.push([a.name, a.k ? tm : '', ...f.map(v => v ? Math.round(v * 10) / 10 : ''), Math.round(pk * 10) / 10, a.k ? Math.max(0, Math.ceil(pk - tm - 1e-9)) : '', [...mm.values()].reduce((t, v) => t + v, 0) * HPD]); });
+  rows2.push([], [h('Mês'), h('Dias úteis'), h('Horas por pessoa')], ...months.map(m => [mLab(m), mWd(m), mWd(m) * HPD]));
+  download(xlsxBook([{ name: 'Projetos', rows: rows1, widths: [34, 18, 28, 13, 12, 14, 12, ...ACTS.flatMap(() => [11, 11, 11]), 12, 12, 10], freeze: [1, 4] }, { name: 'Pessoas por mês', rows: rows2, widths: [24, 9, ...months.map(() => 8), 8, 11, 13], freeze: [2, 4] }]), `planejamento-esforco-${norm(cen).replace(/[^a-z0-9]+/g, '-')}.xlsx`);
+}
+
+$('#epBack').addEventListener('click', () => closeEp());
+$('#epTheme').addEventListener('click', () => $('#btnTheme').click());
+$('#epCen').addEventListener('change', async e => {
+  const v = e.target.value;
+  if (epDirty() && !await ask({ title: 'Trocar de cenário?', text: 'As mudanças ainda não salvas desta página serão descartadas.', ok: 'Descartar e trocar', danger: true })) { e.target.value = EP.cen; return; }
+  EP.d.clear(); EP.w = {}; EP.sel.clear(); EP.cen = v; EP.from = null; renderEp();
+});
+$('#epUnit').addEventListener('click', e => { const b = e.target.closest('[data-u]'); if (!b) return; epPref().unit = b.dataset.u; persist(); renderEp(); });
+$('#epInp').addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (!b) return; epPref().inp = b.dataset.i; persist(); renderEp(); });
+$('#epFrom').addEventListener('change', e => { EP.from = +e.target.value; renderEp(); });
+$('#epQ').addEventListener('input', e => { EP.q = e.target.value; renderEp(); $('#epQ').focus(); });
+$('#epArea').addEventListener('change', e => { EP.area = e.target.value; renderEp(); });
+$('#epAct').addEventListener('change', e => { EP.act = e.target.value; renderEp(); });
+$('#epSt').addEventListener('change', e => { EP.st = e.target.value; renderEp(); });
+$('#epSort').addEventListener('change', e => { epPref().sort = e.target.value; persist(); renderEp(); });
+$('#epClr').addEventListener('click', () => { EP.q = EP.area = EP.act = EP.st = ''; renderEp(); });
+$('#epXlsx').addEventListener('click', epXlsx);
+$('#epPrint').addEventListener('click', () => print());
+$('#epOk').addEventListener('click', epApply);
+$('#epUndo').addEventListener('click', () => { EP.d.clear(); EP.w = {}; renderEp(); toast('Mudanças descartadas.'); });
+$('#epBO').addEventListener('change', epBatchUI);
+$('#epBGo').addEventListener('click', epBatchGo);
+$('#epBV').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); epBatchGo(); } });
+$('#epBX').addEventListener('click', () => { EP.sel.clear(); if (EP.st === 'sel') EP.st = ''; renderEp(); });
+$('#ep').addEventListener('click', e => {
+  const g = e.target.closest('[data-goto]'); if (g) { const id = g.dataset.goto; closeEp().then(ok => { if (ok) { state.currentId = id; save(); render('load'); } }); return; }
+  const go = e.target.closest('[data-epgo]'); if (go) { if (go.dataset.epgo === 'dm') openDm(); else openDmImp(); return; }
+  if (e.target.id === 'epWP') { openPes(EP.cen); return; }
+});
+$('#ep').addEventListener('change', e => {
+  const el = e.target;
+  if (el.id === 'epAll') { const ids = [...$('#epGrid tbody').querySelectorAll('[data-sel]')].map(x => x.dataset.sel); ids.forEach(id => el.checked ? EP.sel.add(id) : EP.sel.delete(id)); return renderEp(); }
+  if (el.dataset.sel) { el.checked ? EP.sel.add(el.dataset.sel) : EP.sel.delete(el.dataset.sel); return renderEp(); }
+  if (!el.dataset.k || el.closest('#epBatch')) return;
+  epCommit(el);
+  // espera o foco ir para o próximo campo (Tab ou clique) e redesenha mantendo o cursor nele
+  setTimeout(() => epKeep(document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.k : null));
+});
+$('#ep').addEventListener('keydown', e => {
+  const el = e.target; if (!el.dataset || !el.dataset.k || e.key !== 'Enter') return;
+  e.preventDefault(); const nk = el.closest('#epGrid') ? epNextKey(el, e.shiftKey ? -1 : 1) : el.dataset.k;
+  epCommit(el); epKeep(nk || el.dataset.k);
+});
+$('#ep').addEventListener('paste', e => { const el = e.target; if (!el.dataset || !(el.dataset.c || el.dataset.ms)) return; const t = (e.clipboardData || window.clipboardData).getData('text'); if (epPaste(el, t)) e.preventDefault(); });
+$('#epDem').addEventListener('pointerover', e => { const b = e.target.closest('[data-epm]'); if (b) epTip(b); });
+$('#epDem').addEventListener('focusin', e => { const b = e.target.closest('[data-epm]'); if (b) epTip(b); });
+$('#epDem').addEventListener('pointerleave', () => $('#epTip')?.remove());
+$('#epDem').addEventListener('focusout', () => $('#epTip')?.remove());
+addEventListener('popstate', () => { if (location.hash === '#esforco' && !EP.open) openEp(); else if (location.hash !== '#esforco' && EP.open) closeEp(true); });
+// escolher um projeto na barra lateral sai da página
+$('#plist').addEventListener('click', e => { if (EP.open && e.target.closest('[data-p]')) { const id = e.target.closest('[data-p]').dataset.p; e.stopImmediatePropagation(); closeEp().then(ok => { if (ok) { state.currentId = id; save(); render('load'); } }); } }, true);
+
 /* ---------- carga da equipe ---------- */
 let LG = null;
 function renderLoad() {
@@ -4277,7 +4945,7 @@ $('#cnList').addEventListener('change', e => {
 });
 $('#cnList').addEventListener('click', async e => {
   const b = e.target.closest('[data-cn]'); if (!b) return; const c = b.closest('.cn-i').dataset.cen, ps = state.projects.filter(p => p.cen === c);
-  if (b.dataset.cn === 'pes') { $('#dlgCen').close(); return openPes(c); }
+  if (b.dataset.cn === 'pes') { $('#dlgCen').close(); EP.cen = c; return openEp(true); }
   if (b.dataset.cn === 'copy') {
     let nm = c + ' (cópia)'; while (cenNames().includes(nm)) nm += '+';
     const v = await ask({ title: 'Copiar cenário', text: `Os ${ps.length} projetos de "${c}" serão copiados para um cenário novo, para você ajustar datas e projetos sem mexer no original.`, label: 'Nome do cenário novo', value: nm, ok: 'Copiar' });
@@ -5594,6 +6262,18 @@ async function selfTest() {
     const t2 = dp.tasks.find(t => t.id === ts[1].id);
     ok(dp.tasks.length === 7 && t2.progress === 50 && t2.note === 'nota' && !dp.tasks.some(t => t.id === ts[3].id) && dp.tasks.some(t => t.id === 'manual') && dp.tasks.find(t => t.milestone).start === '2027-03-05' && dp.tasks.find(t => t.milestone).name === 'Go-live', 'D−: replanejar mantém progresso e tira a linha removida');
     ok(dp.tasks.find(t => t.id === ts[4].id).deps[0] === ts[2].id, 'D−: dependências refeitas sem a linha removida');
+    { // Planejamento de esforço: meses, dias úteis, rascunho e demanda por área
+      ok(mWd(mIdx(d2n('2027-02-01'))) === 18 && mLab(mIdx(d2n('2027-02-01'))) === 'fev/27' && addWd(d2n('2027-02-05'), 1) === d2n('2027-02-10') && addWd(d2n('2027-02-10'), -1) === d2n('2027-02-05'), 'esforço: meses e dias úteis');
+      const ep = normP(applyDPlan({ id: 'ept', name: 'E', area: '', groups: [], tasks: [] }, d2n('2027-03-01'), [{ name: 'Espec', days: 0, owner: 'Pricing / Projetos', qty: 2, p1: 4, pn: 2, tid: '' }, { name: 'Valid', days: 5, owner: 'Projetos', tid: '' }], 'Marco'));
+      ep.dplan.rows[0].days = qtyDays(2, 4, 2); const sv = { d: EP.d, w: EP.w, cen: EP.cen }; EP.d = new Map(); EP.w = {}; EP.cen = '';
+      try {
+        ok(epSet(ep, 0, 'qty', 5) && epRows(ep)[0].days === 12 && epChanged(ep) && ep.dplan.rows[0].qty === 2, 'esforço: quantidade no rascunho refaz os dias pelos pesos, sem mexer no projeto');
+        ok(epSet(ep, 1, 'hours', 20) && epRows(ep)[1].days === 3 && epSet(ep, 1, 'days', 4) && epRows(ep)[1].days === 4 && !epSet(ep, 1, 'qty', 3), 'esforço: horas viram dias (para cima); sem pesos não aceita quantidade');
+        EP.w[wKey('Espec')] = { name: 'Espec', p1: 6, pn: 1 }; ok(epRows(ep)[0].days === 10, 'esforço: peso do grupo em rascunho vale para quem não tem peso próprio');
+        EP.w = {}; const x = epInfo(ep), D = epDemand([x], epAreas([ep]), '', ''), tot = k => [...D.dem.get(aKey(k)).values()].reduce((a, b) => a + b, 0);
+        ok(tot('Pricing') === 12 && tot('Projetos') === 16 && x.days === 16 && x.a === d2n('2027-03-01'), 'esforço: cada área responsável conta 1 pessoa enquanto a atividade dura');
+      } finally { EP.d = sv.d; EP.w = sv.w; EP.cen = sv.cen; }
+    }
     const mm = normDmModel({ id: '<x>', name: ' Meu ', msName: 'Go-live', rows: [{ name: 'A', days: '3.7', owner: 'Ana' }, { name: '', days: 0 }, { name: 'B', days: 999 }] });
     ok(mm.id === 'x' && mm.name === 'Meu' && mm.rows.length === 2 && mm.rows[0].days === 3 && mm.rows[1].days === 999 && normDmModel({ rows: [] }) === null && normDmModel(null) === null, 'D−: modelo validado');
     const st = normDmStore({ models: [mm, mm, { rows: 'x' }], def: 'x' });
@@ -5738,6 +6418,7 @@ if (RO) {
 }
 save();
 render('load');
+if (location.hash === '#esforco') openEp();
 teamInit();
 cloudInit();
 if (location.hash === '#teste') selfTest().then(r => console.log('autoteste', r), err => console.error('autoteste', err.message));
