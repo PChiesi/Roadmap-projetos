@@ -1,0 +1,671 @@
+{
+"geradoEm": "2026-12-10T14:11:15+00:00",
+"commits": [
+{
+"repo": "Gap-Analysis",
+"sha": "6307672892258bb0e7caecf29c95587dca739ea1",
+"data": "2026-12-10T13:58:30Z",
+"msg": "Manual completo e histórico de alterações dentro da ferramenta"
+},
+{
+"repo": "Gap-Analysis",
+"sha": "c8caafe29f34b64a7d74fbba0faa83effb36bd14",
+"data": "2026-12-10T13:13:00Z",
+"msg": "Prioridades e dependências de requisitos dentro do projeto"
+},
+{
+"repo": "Gap-Analysis",
+"sha": "3a9f25bd12ca6c07af6caf4dcb22c75cca4a0842",
+"data": "2026-12-10T12:55:21Z",
+"msg": "Botão Baixar para usar offline no topo: baixa o app em arquivo único"
+},
+{
+"repo": "Roadmap-projetos",
+"sha": "5a8c618619b2aab4ab164ba9f5e5c11ecc025d62",
+"data": "2026-12-07T11:25:47Z",
+"msg": "Remove capturas de teste enviadas por engano"
+},
+{
+"repo": "Roadmap-projetos",
+"sha": "c03a7e07c2fd1a2d41968bfaa069a833f5aabc7b",
+"data": "2026-12-07T06:10:51Z",
+"msg": "Planejamento de esforço: página para planejar produtos, dias úteis e horas e pedir recursos"
+},
+{
+"repo": "Gap-Analysis",
+"sha": "32980e44bf72a65dcd09e9c9faa8dbd06e8cfe8b",
+"data": "2026-12-04T13:45:27Z",
+"msg": "Dicas (tooltips) por cima de tudo: não ficam atrás de barras fixas nem são cortadas"
+},
+{
+"repo": "Gap-Analysis",
+"sha": "2a7c871127aa8fde6a97e93f3796c437261d96b2",
+"data": "2026-12-04T13:31:44Z",
+"msg": "Filtros com várias opções por filtro"
+},
+{
+"repo": "Gap-Analysis",
+"sha": "57aa3e299a1a6826759bdbbfd852fdd3e6abb760",
+"data": "2026-12-04T13:27:38Z",
+"msg": "Produtos por bloco: retirar um produto de um requisito específico, só no projeto"
+},
+{
+"repo": "Gap-Analysis",
+"sha": "186e1dfb077ffcc21a9518a36d750c42ed979fbf",
+"data": "2026-12-04T13:24:00Z",
+"msg": "Core na lista do projeto: A desenvolver (core), no mesmo formato do cotador"
+},
+{
+"repo": "Gap-Analysis",
+"sha": "309c00339d981a03d221a99b7266b0c6c3490fc8",
+"data": "2026-12-04T13:19:02Z",
+"msg": "Cotador na lista do projeto no estilo do core: No cotador / A desenvolver (cotador)"
+},
+{
+"repo": "Gap-Analysis",
+"sha": "d4662605047f0007ba6fc14e6fb820c61aeaf588",
+"data": "2026-12-04T13:12:40Z",
+"msg": "Status do requisito passa a ser por projeto"
+},
+{
+"repo": "Gap-Analysis",
+"sha": "b428ae4e57471a794e25c8e0701945689ab664a5",
+"data": "2026-12-04T13:02:38Z",
+"msg": "Projeto: coluna e filtro Cotador, botão Novo requisito que já aloca"
+},
+{
+"repo": "Gap-Analysis",
+"sha": "6e524f389f9497af047af25948bb4c82691702c3",
+"data": "2026-12-04T12:54:53Z",
+"msg": "Modo reunião: separação por bloco e filtros"
+},
+{
+"repo": "Gap-Analysis",
+"sha": "8fc26aff91ae5dfea67e63002328c99a2a9362f2",
+"data": "2026-12-04T12:42:26Z",
+"msg": "Tutoriais regravados e novo tutorial do modo reunião"
+},
+{
+"repo": "Gap-Analysis",
+"sha": "ce24bdff10393659de27af4fbb5d1ed66dbeb54c",
+"data": "2026-12-04T12:33:36Z",
+"msg": "Jornadas configuráveis, cotador, status do requisito, comentários, modo reunião e backlog"
+},
+{
+"repo": "Gap-Analysis",
+"sha": "4acf2336af828d7913e261451d98749355ac7e27",
+"data": "2026-12-04T11:30:18Z",
+"msg": "Status executivo: nomes dos blocos entre aspas no título do slide 2"
+},
+{
+"repo": "Gap-Analysis",
+"sha": "6f11fd2bab10a3495c35f991cd08781ec91c587b",
+"data": "2026-12-04T11:25:12Z",
+"msg": "Status executivo em 3 slides (tela, PowerPoint e PDF) e bloco em lista suspensa"
+},
+{
+"repo": "Roadmap-projetos",
+"sha": "f7e94be46ac6cb714930f5bb05185456dad5696f",
+"data": "2026-12-03T19:00:45Z",
+"msg": "Horas (8 h por dia útil) em tudo que está em dias úteis; mudar a quantidade de produtos dos projetos"
+},
+{
+"repo": "Gap-Analysis",
+"sha": "ca2ae9927adbcf46860589ddcc6d00fb348eb31e",
+"data": "2026-12-03T15:07:40Z",
+"msg": "Aprender: mais 6 tutoriais em vídeo (trilha completa)"
+},
+{
+"repo": "Gap-Analysis",
+"sha": "d1c7ee4770ccbfcbde6873d4e7b655542333ef92",
+"data": "2026-12-03T13:53:16Z",
+"msg": "Página Aprender com tutoriais em vídeo; primeiro tutorial: criar um requisito"
+},
+{
+"repo": "Gap-Analysis",
+"sha": "945bf1336844ab85d8a5259d26119ed97498cfec",
+"data": "2026-12-03T13:34:37Z",
+"msg": "Listas: separador de bloco com mais ênfase (faixa de título, ícone, espaço antes)"
+},
+{
+"repo": "Gap-Analysis",
+"sha": "5e3f36402b4dfd7cad5ba10acecf42e8b87e63c9",
+"data": "2026-12-03T13:31:15Z",
+"msg": "Filtros recolhíveis em todas as telas e exportação da árvore como organograma HTML"
+},
+{
+"repo": "Gap-Analysis",
+"sha": "ac0c4cc34e4a149ac5411e0f4bf44e61e0bd5152",
+"data": "2026-12-03T12:59:32Z",
+"msg": "Exemplo de Transporte: itens comuns já desenvolvidos no sistema core"
+},
+{
+"repo": "Gap-Analysis",
+"sha": "8f0477235b276bd5d3d33eef299e637f1a5dd18e",
+"data": "2026-12-03T12:54:58Z",
+"msg": "Projeto: painel Desenvolvimento (a desenvolver × existe no core × não avaliado), filtro e marcação na lista"
+},
+{
+"repo": "Gap-Analysis",
+"sha": "e1ab8a85a783df8d7c64f366fc65e5498fb53525",
+"data": "2026-12-03T12:50:47Z",
+"msg": "Requisito: marcação \"Existe no sistema core\" (Sim/Não)"
+},
+{
+"repo": "Gap-Analysis",
+"sha": "8ca05d46e9c9b25f6f83545a6e4079ea1733e866",
+"data": "2026-12-03T11:45:54Z",
+"msg": "Exportação para Excel (.xlsx) com abas, cores, filtros e cabeçalho congelado"
+},
+{
+"repo": "Gap-Analysis",
+"sha": "ca93169ec64a7229cbc8cad64b442db12996ee4e",
+"data": "2026-12-03T03:15:32Z",
+"msg": "Revisão visual: paleta Moon haze e uso mínimo de cor"
+},
+{
+"repo": "Gap-Analysis",
+"sha": "0ef99ead20fb15705166cec29db914f38a120f08",
+"data": "2026-12-03T02:53:59Z",
+"msg": "Voltar entre telas, produtos afetados por bloco e exemplo de Transporte"
+},
+{
+"repo": "Gap-Analysis",
+"sha": "7696e59ce43b66d20994fc8bbfed0a468c60e8c7",
+"data": "2026-12-03T02:17:22Z",
+"msg": "Especificação funcional do projeto para enviar à TI (PDF, Word e HTML)"
+},
+{
+"repo": "Gap-Analysis",
+"sha": "aca774c483963e2001ae510b3c1bee77ffdeed56",
+"data": "2026-12-03T02:05:03Z",
+"msg": "Revisão geral: contraste da paleta, árvore, celular e dados malformados"
+},
+{
+"repo": "Gap-Analysis",
+"sha": "d57b23d184008ef659544589ae59829ecb824601",
+"data": "2026-12-03T01:51:27Z",
+"msg": "Paleta Stratosphere (azul → índigo, acento rosa-nuvem)"
+},
+{
+"repo": "Gap-Analysis",
+"sha": "17756d06de683221181f205364cc79d95c9e9f7e",
+"data": "2026-12-03T01:45:29Z",
+"msg": "Ajustes visuais e correções da revisão geral"
+},
+{
+"repo": "Gap-Analysis",
+"sha": "beb8095135296daaee1bb7b5083f0999157150f2",
+"data": "2026-12-02T20:32:05Z",
+"msg": "Blocos: requisitos amarrados a blocos e visão por bloco no projeto"
+},
+{
+"repo": "Gap-Analysis",
+"sha": "bebe7d42b4658f6a88c89f3caf9e49d2fb132fe2",
+"data": "2026-12-02T19:14:42Z",
+"msg": "Filtros mais claros e filtro de ramo exato"
+},
+{
+"repo": "Gap-Analysis",
+"sha": "5db45b7e74915ef7b81c8265e0dc090ae3775326",
+"data": "2026-12-02T17:56:15Z",
+"msg": "Ramos: configuração da ferramenta, requisitos, projetos e filtros"
+},
+{
+"repo": "Gap-Analysis",
+"sha": "b4202b614026a606b14330b525e29d5b6e5e173a",
+"data": "2026-12-02T17:40:58Z",
+"msg": "Editor com formatação na descrição do requisito"
+},
+{
+"repo": "Gap-Analysis",
+"sha": "897514953cf0508a86aad44a922e0f26f6d8c547",
+"data": "2026-12-02T17:25:07Z",
+"msg": "Arquivo da equipe: trabalho em conjunto via JSON no SharePoint"
+},
+{
+"repo": "Gap-Analysis",
+"sha": "a7fdb304cf701bbc88b0f8447adbb9d484a00aea",
+"data": "2026-12-02T17:11:37Z",
+"msg": "Gera versão em arquivo único (dist/gap-analysis.html)"
+},
+{
+"repo": "Gap-Analysis",
+"sha": "b898283a24f1a87420740ca0c53214d1df38b0ea",
+"data": "2026-12-02T17:10:12Z",
+"msg": "Ramos de cima para baixo, edição em lote e duplicação com nome único por tipo"
+},
+{
+"repo": "Gap-Analysis",
+"sha": "20b431f956bf78794e5285f077283078be047639",
+"data": "2026-12-02T16:09:32Z",
+"msg": "Adiciona visão em ramos no projeto"
+},
+{
+"repo": "Gap-Analysis",
+"sha": "adc2906182b60c46c06bd6c8cf41282f8d21503c",
+"data": "2026-12-02T15:43:57Z",
+"msg": "Aplica a identidade visual do Roadmap de projetos"
+},
+{
+"repo": "Gap-Analysis",
+"sha": "632088f08ab653bbc1229cd934b881ae7b66673b",
+"data": "2026-12-02T15:38:00Z",
+"msg": "Gerenciador de requisitos e gap analysis (HTML/CSS/JS)"
+},
+{
+"repo": "Gap-Analysis",
+"sha": "400e5fd1398ac41b8ac42bb064d60bfff3e134b9",
+"data": "2026-12-02T15:27:03Z",
+"msg": "Initial commit"
+},
+{
+"repo": "Roadmap-projetos",
+"sha": "55564d18592f45245ac411a0bce1b6b3d3d8afad",
+"data": "2026-12-01T12:15:16Z",
+"msg": "Backup completo: salva e restaura o programa inteiro, igual em outro navegador"
+},
+{
+"repo": "Excel-Ajuster",
+"sha": "360d20b193304c56625095b7c48e86859b6cc439",
+"data": "2026-11-26T19:28:25Z",
+"msg": "Merge pull request #2 from PChiesi/ccr-69426763-4g73zt"
+},
+{
+"repo": "Excel-Ajuster",
+"sha": "6881827322ab00b4d310d5f8c4e98ce19fef1431",
+"data": "2026-11-26T19:26:50Z",
+"msg": "Adiciona versão web: envia a planilha no navegador e baixa o arquivo ajustado"
+},
+{
+"repo": "Excel-Ajuster",
+"sha": "d40b37a132d35641b1319111a5b17cf148288ae9",
+"data": "2026-11-26T19:19:46Z",
+"msg": "Merge pull request #1 from PChiesi/ccr-69426763-4g73zt"
+},
+{
+"repo": "Excel-Ajuster",
+"sha": "042ad845aac75d8a3b2d32bddd95b6aebf5c55ae",
+"data": "2026-11-26T19:16:00Z",
+"msg": "Ajustador de planilhas: desmescla células repetindo os dados sem perdas"
+},
+{
+"repo": "Excel-Ajuster",
+"sha": "cc71b304eb79410de9f527c19e8ede94990a0704",
+"data": "2026-11-26T19:12:52Z",
+"msg": "Initial commit"
+},
+{
+"repo": "Roadmap-projetos",
+"sha": "5b2dc418be49ae09c5e4d0b828329054e3dee0a7",
+"data": "2026-11-26T17:09:12Z",
+"msg": "Comparar cenários: leitura executiva em Word para levar à reunião"
+},
+{
+"repo": "Roadmap-projetos",
+"sha": "193bab1647bd1cf13ca39db836b792096e38ca34",
+"data": "2026-11-26T11:46:29Z",
+"msg": "Comparar cenários: opções de alerta antes de hoje e período de mais conflitos"
+},
+{
+"repo": "Roadmap-projetos",
+"sha": "ea1f7fb974a119f5f348d28d654e1c98be4fb853",
+"data": "2026-11-26T11:19:08Z",
+"msg": "Pesos por projeto: o peso próprio vence o do grupo, vazio usa o do grupo"
+},
+{
+"repo": "Roadmap-projetos",
+"sha": "651e4ad8395187448e10b5a81553857de2824cf4",
+"data": "2026-11-26T02:17:03Z",
+"msg": "Importar por quantidade: escolher as atividades e os pesos na própria janela"
+},
+{
+"repo": "Roadmap-projetos",
+"sha": "52800ea2cd64ad2834355d73ab3d6022a02599fa",
+"data": "2026-11-26T01:55:54Z",
+"msg": "Revisão de menus e botões; importação por quantidade com uma coluna só"
+},
+{
+"repo": "Roadmap-projetos",
+"sha": "c456e93b9f881e1cbad0841504a2d536b9b70cf6",
+"data": "2026-11-26T01:50:43Z",
+"msg": "D−: quantidade de produtos com pesos por cenário e replanejamento em lote"
+},
+{
+"repo": "Roadmap-projetos",
+"sha": "c279b0652b7421b0e297a396c6ad43912ac1449a",
+"data": "2026-11-25T23:54:41Z",
+"msg": "Contraste nos temas claro e escuro"
+},
+{
+"repo": "Roadmap-projetos",
+"sha": "ae40b8918464b13f4f56ece351c0e6f4d33f5bc2",
+"data": "2026-11-25T23:42:03Z",
+"msg": "Menus e botões mais amigáveis: alvos, teclado, desfazer e rótulos"
+},
+{
+"repo": "Roadmap-projetos",
+"sha": "902bca28cf71bcc087c5903bafb0c0b43ee6c97c",
+"data": "2026-11-25T21:47:48Z",
+"msg": "PowerPoint sem formas arredondadas e sem sobreposições"
+},
+{
+"repo": "Roadmap-projetos",
+"sha": "8feccce41bc5e4acc08980eecd08aa7d1aa1601c",
+"data": "2026-11-25T21:42:51Z",
+"msg": "Comparação dos cenários mais visual e com contratação por equipe"
+},
+{
+"repo": "Roadmap-projetos",
+"sha": "aa27a7920648b3a795f0c293976aa49e5d0964ff",
+"data": "2026-11-25T21:39:46Z",
+"msg": "Orçamento: uma área não cobre a outra"
+},
+{
+"repo": "Roadmap-projetos",
+"sha": "e6066a739e27d3ada8a497701796bb7b98593474",
+"data": "2026-11-25T21:37:12Z",
+"msg": "Orçamento por área da equipe: Projetos, Análise de Produtos, Pricing, Sustentação"
+},
+{
+"repo": "Roadmap-projetos",
+"sha": "be6aafdf6ee9c84330a12805d851aa9c14124ea0",
+"data": "2026-11-25T21:34:02Z",
+"msg": "Cenários de projetos e apresentação comparando orçamentos"
+},
+{
+"repo": "Roadmap-projetos",
+"sha": "c207a0af74970b1aeaed77037bb8c3dd7ab81be4",
+"data": "2026-11-25T21:20:51Z",
+"msg": "Visão geral: ordenar por situação e filtrar por situação"
+},
+{
+"repo": "Roadmap-projetos",
+"sha": "200130de55fb2b56177d17a8bbcbbf4c3c4e50d5",
+"data": "2026-11-25T18:12:20Z",
+"msg": "Situação pelo ritmo: dias úteis atrás do previsto"
+},
+{
+"repo": "Roadmap-projetos",
+"sha": "e261bdd7da565f58612786d49834cacea1318f86",
+"data": "2026-11-25T18:06:41Z",
+"msg": "Férias nos recursos, Macro na Linha única, PowerPoint em 1 slide e Atenção por atraso no %"
+},
+{
+"repo": "Roadmap-projetos",
+"sha": "42fb83db7d34cb779427d7afe84484f2837fc828",
+"data": "2026-11-25T17:49:05Z",
+"msg": "Importar vários projetos no D−: coluna opcional de Responsável"
+},
+{
+"repo": "Roadmap-projetos",
+"sha": "09f7d3c8a88183ab309fe1823722032313edf6e7",
+"data": "2026-11-25T17:37:51Z",
+"msg": "Logo do projeto em caixa de tamanho fixo"
+},
+{
+"repo": "Roadmap-projetos",
+"sha": "8a598080778f277e6e700548b4628bd22c5dc72c",
+"data": "2026-11-25T17:31:31Z",
+"msg": "Manual revisado: tudo o que mudou nas últimas versões"
+},
+{
+"repo": "Roadmap-projetos",
+"sha": "bd1d1f774105d0e58766c113264ea55922764bee",
+"data": "2026-11-25T17:27:53Z",
+"msg": "Recursos e conflitos, excluir vários projetos e Visão geral para imprimir e Excel"
+},
+{
+"repo": "Roadmap-projetos",
+"sha": "03fe9bae3bb908819ef1bfce859779123de57dc8",
+"data": "2026-11-25T17:21:43Z",
+"msg": "Linha única: zoom e níveis de resumo para projetos com datas distantes"
+},
+{
+"repo": "Roadmap-projetos",
+"sha": "c67d6ded23f1fdf710c1fe45cd21e0af083484c2",
+"data": "2026-11-25T17:09:05Z",
+"msg": "Planejar D−: importar vários projetos de uma planilha"
+},
+{
+"repo": "Roadmap-projetos",
+"sha": "80d2488cfe9b76e97c390709bb014f6a45544141",
+"data": "2026-11-25T15:33:31Z",
+"msg": "Menus reorganizados: barra lateral por seções e barra do cronograma em dois grupos"
+},
+{
+"repo": "Roadmap-projetos",
+"sha": "05a046a0bcd6f649bbaa3b91c5cc442653024e15",
+"data": "2026-11-24T15:24:01Z",
+"msg": "Planejar D−: modelos de atividades e escolha do padrão"
+},
+{
+"repo": "Roadmap-projetos",
+"sha": "b7e005a2b91bc6c6c370f1bd453857425cad733a",
+"data": "2026-11-19T18:14:51Z",
+"msg": "Desempenho: página parada não consome mais processador nem placa de vídeo"
+},
+{
+"repo": "Roadmap-projetos",
+"sha": "4bdd26571568141494943f6c1bac32feedddfef5",
+"data": "2026-11-19T17:54:17Z",
+"msg": "Vários responsáveis por tarefa, checklist de até 15 itens e botão Editar grupos"
+},
+{
+"repo": "Roadmap-projetos",
+"sha": "5de7d1d5ed036f9d857e3e29422e3a101c978c93",
+"data": "2026-11-19T12:16:36Z",
+"msg": "Aviso claro ao pedir o link de entrada: \"Enviando o link…\" na hora e confirmação com o e-mail por 7 s"
+},
+{
+"repo": "Roadmap-projetos",
+"sha": "0bbfb42345df99be260109101e704375cedfa753",
+"data": "2026-11-19T12:12:58Z",
+"msg": "Salvar na nuvem: login por link no e-mail, equipes e sincronização com o Supabase"
+},
+{
+"repo": "PDF-to-Image",
+"sha": "b15d7035881b0a99105b4c821b73ba0391be41ff",
+"data": "2026-11-19T11:43:58Z",
+"msg": "Página que converte PDF em imagem para colar no e-mail"
+},
+{
+"repo": "PDF-to-Image",
+"sha": "74eefc91045cf1cf2bb4e64eedf1205b135c357e",
+"data": "2026-11-19T11:38:58Z",
+"msg": "Initial commit"
+},
+{
+"repo": "Roadmap-projetos",
+"sha": "aacd10a150fd0c96e65e4fdcf574789b13c2552b",
+"data": "2026-11-19T02:53:32Z",
+"msg": "Botão Feriados na legenda: destaca os feriados no cronograma com o nome"
+},
+{
+"repo": "Roadmap-projetos",
+"sha": "3e500e347c51ff6cd9e03fb93809a1673992f759",
+"data": "2026-11-19T02:47:58Z",
+"msg": "Planejar D− a partir de um marco com nome livre, não mais preso ao início da TI"
+},
+{
+"repo": "Roadmap-projetos",
+"sha": "dcd45ac3ebcf9a02c7e245b0c7b1c95994ed746e",
+"data": "2026-11-19T02:44:37Z",
+"msg": "Planejar D−: cronograma de trás para frente a partir do início da TI, em dias úteis"
+},
+{
+"repo": "Roadmap-projetos",
+"sha": "36a043b606c38dffe16ef893a3cce5e5bde01472",
+"data": "2026-11-19T02:29:10Z",
+"msg": "Contraste do texto secundário e do vermelho, barra lateral no celular, alvos de toque maiores"
+},
+{
+"repo": "Roadmap-projetos",
+"sha": "c7b6a958471f695cf792b40fd5e5ec28478685b0",
+"data": "2026-11-19T02:24:08Z",
+"msg": "Revisão geral: arquivo da equipe vazio não apaga projetos, virada do dia, datas da planilha"
+},
+{
+"repo": "Roadmap-projetos",
+"sha": "8090f9c2de4510ed9aa98a98a58a13e2700e7862",
+"data": "2026-11-19T02:17:53Z",
+"msg": "Carga da equipe, caminho crítico, datas da empresa e feriados, novidades no Manual"
+},
+{
+"repo": "Roadmap-projetos",
+"sha": "b622196a482353dc0fc45bfa10294315d9755978",
+"data": "2026-11-19T02:06:18Z",
+"msg": "Tendência fora do projeto no modo equipe, critério recalculado e ajustes visuais do relatório e do PowerPoint"
+},
+{
+"repo": "Roadmap-projetos",
+"sha": "f951de8b496d491d277f440799151785b9b7be69",
+"data": "2026-11-19T01:15:08Z",
+"msg": "Relatório executivo, PowerPoint editável, tendência e critério das cores"
+},
+{
+"repo": "Roadmap-projetos",
+"sha": "52aac3d91bc005f441c8eda199ee2044fbaf04cb",
+"data": "2026-11-19T00:52:03Z",
+"msg": "Importar vários projetos de uma planilha, um por aba; lote deixa claro que a seção pode repetir"
+},
+{
+"repo": "Roadmap-projetos",
+"sha": "4460c4a1019c9549a1b2571254432b4d3d3052ed",
+"data": "2026-11-19T00:46:52Z",
+"msg": "Lote: seções novas digitadas aparecem como sugestão nas outras linhas"
+},
+{
+"repo": "Roadmap-projetos",
+"sha": "c9ba3932e05b48b783944c0eaa193b23c967b5e6",
+"data": "2026-11-19T00:45:59Z",
+"msg": "README: captura e descrição do lote atualizadas"
+},
+{
+"repo": "Roadmap-projetos",
+"sha": "1697d29c2027d6a46b79ed38211e24311b214e1b",
+"data": "2026-11-19T00:45:16Z",
+"msg": "Lote: responsável, marco, seção nova sem atividade e colagem com cabeçalho"
+},
+{
+"repo": "Roadmap-projetos",
+"sha": "b721be60139d7d742a0969e60f30ebdeb3ee9c03",
+"data": "2026-11-19T00:36:35Z",
+"msg": "README com descrição, capturas e como usar"
+},
+{
+"repo": "Roadmap-projetos",
+"sha": "d6e62f381f5ca0ff7660eefa3b5346f090b58336",
+"data": "2026-11-19T00:33:59Z",
+"msg": "Inserir tarefas em lote: tabela com seção, atividade, início e fim"
+},
+{
+"repo": "Status-Report",
+"sha": "addaeabd1d215eb3cf649576460f9ff10369061f",
+"data": "2026-11-17T10:49:51Z",
+"msg": "Gráfico de execução diária planejado x realizado"
+},
+{
+"repo": "Status-Report",
+"sha": "baed657189385c2a8bae4c2f372476f0afbee308",
+"data": "2026-11-17T10:46:04Z",
+"msg": "Importação de caderno próprio com configuração de campos e gráficos configuráveis"
+},
+{
+"repo": "Status-Report",
+"sha": "fb86d776f264406473a83e0c69881c603aaea02c",
+"data": "2026-11-17T10:37:05Z",
+"msg": "Gerador de status report de homologação com publicação no GitHub Pages"
+},
+{
+"repo": "Status-Report",
+"sha": "30a79a318018e13d6dcb153d84ab7ad8ef194a4b",
+"data": "2026-11-17T10:29:20Z",
+"msg": "Initial commit"
+},
+{
+"repo": "Roadmap-projetos",
+"sha": "079b710ce06f1a338ce91e2ca8edcabba962f614",
+"data": "2026-11-12T23:29:47Z",
+"msg": "Restaura a Linha única e adiciona régua de meses comum aos projetos"
+},
+{
+"repo": "Roadmap-projetos",
+"sha": "9506b790579abac865c0193d3bac6691abffedf2",
+"data": "2026-11-12T23:09:53Z",
+"msg": "Visão geral com régua de datas única para ver conflitos entre projetos"
+},
+{
+"repo": "Validador-de-impressos",
+"sha": "066406b4312736aa5cbf9676dbe1587124a84436",
+"data": "2026-11-12T15:19:59Z",
+"msg": "IOF: reconhece I.O.F., I O F, IOF-Seguros, nome por extenso e erros de OCR"
+},
+{
+"repo": "Validador-de-impressos",
+"sha": "165da9cc2c2bc0a8ef4d7883ec50d8ee94ac49ce",
+"data": "2026-11-12T11:15:22Z",
+"msg": "Adiciona workflow de publicação no GitHub Pages"
+},
+{
+"repo": "Validador-de-impressos",
+"sha": "66d84f7cc26b1429f7443b620fa529115c8378bb",
+"data": "2026-11-12T11:02:35Z",
+"msg": "Publicação no GitHub Pages sem processamento Jekyll"
+},
+{
+"repo": "Validador-de-impressos",
+"sha": "10b9dfc4b4dd4653486bbeabeb9b1a9900fadd2f",
+"data": "2026-11-12T11:02:26Z",
+"msg": "Validador de Impressos 2.0: visual corporativo, relatório executivo ao vivo e mapeamento de pastas"
+},
+{
+"repo": "Validador-de-impressos",
+"sha": "d48390078fb93faea44a2f8a405ec66dd7f4c00e",
+"data": "2026-11-12T10:41:21Z",
+"msg": "Initial commit"
+},
+{
+"repo": "Roadmap-projetos",
+"sha": "edb0f41ee77c8a643b4bbd51d742226c7ddd7000",
+"data": "2026-11-11T18:37:05Z",
+"msg": "Linha única com vários projetos, um abaixo do outro"
+},
+{
+"repo": "Roadmap-projetos",
+"sha": "0ac81fb2b2910f5eeaf96ab4079707f40a6303ad",
+"data": "2026-11-11T14:53:22Z",
+"msg": "Seleção de várias tarefas para arrastar juntas"
+},
+{
+"repo": "Roadmap-projetos",
+"sha": "0c4578bc32cd319ce8a35f0fa1563708e59da1fe",
+"data": "2026-11-11T14:46:32Z",
+"msg": "Linha única vira faixa contínua para o resumo executivo"
+},
+{
+"repo": "Roadmap-projetos",
+"sha": "d5f2707118cd59fb23e5f327bc39965f7b8ef297",
+"data": "2026-11-11T14:40:08Z",
+"msg": "Linha única: tarefas no mesmo período dividem a altura da linha"
+},
+{
+"repo": "Roadmap-projetos",
+"sha": "ba53c581746a4b7fec7dbc4cce54f6f2016831f4",
+"data": "2026-11-11T14:33:53Z",
+"msg": "Adiciona a visão Linha única ao cronograma"
+},
+{
+"repo": "Roadmap-projetos",
+"sha": "d4cbcc5be76e4ce57d1d4d65deeacfad95b1e067",
+"data": "2026-11-10T17:58:39Z",
+"msg": "Adiciona o roadmap de projetos como página"
+},
+{
+"repo": "Roadmap-projetos",
+"sha": "50ca505eb73e5b9b5345ab8a7ae5a8f6cb8e452a",
+"data": "2026-11-10T17:57:50Z",
+"msg": "Initial commit"
+}
+]
+}

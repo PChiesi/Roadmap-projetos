@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Histórico de alterações · Pedro</title>
+<meta name="description" content="Tudo o que mudou nas ferramentas do Pedro, do mais recente para o mais antigo.">
+<style>
+:root{
+  --bg:#f6f7f4; --card:#ffffff; --ink:#17201b; --muted:#5d6a62; --line:#e3e7e1;
+  --soft:#eef1ec; --accent:#006729; --accent-2:#65A518;
+  --h0:#e8ece6; --h1:#c6e2b0; --h2:#8cc56a; --h3:#4f9a3a; --h4:#1f6b2b;
+  --shadow:0 1px 2px rgba(20,30,25,.05),0 8px 24px rgba(20,30,25,.06);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0d1310; --card:#141c18; --ink:#e7ece8; --muted:#97a59c; --line:#25302a;
+    --soft:#1a241f; --accent:#5cc27a; --accent-2:#9bd35a;
+    --h0:#1b2520; --h1:#1f4a2c; --h2:#2c7a3f; --h3:#47a95a; --h4:#8fe08f;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+
+/* Cabeçalho */
+header.hero{position:relative;overflow:hidden;padding:56px 0 40px;
+  background:radial-gradient(1200px 400px at 85% -20%,rgba(101,165,24,.22),transparent 60%),
+             radial-gradient(900px 380px at -10% 0%,rgba(0,103,41,.18),transparent 60%)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--accent);
+  background:var(--card);border:1px solid var(--line);padding:5px 12px;border-radius:999px;box-shadow:var(--shadow)}
+.eyebrow .pulse{width:8px;height:8px;border-radius:50%;background:var(--accent-2);box-shadow:0 0 0 0 rgba(101,165,24,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(101,165,24,0)}100%{box-shadow:0 0 0 0 rgba(101,165,24,0)}}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.08;letter-spacing:-.02em;margin:18px 0 10px}
+.lead{font-size:17px;color:var(--muted);max-width:620px;margin:0}
+
+/* Números */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:32px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow)}
+.stat b{display:block;font-size:28px;letter-spacing:-.02em;line-height:1.1}
+.stat span{font-size:13px;color:var(--muted)}
+
+section{margin:28px 0}
+h2{font-size:18px;margin:0 0 12px;letter-spacing:-.01em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow)}
+
+/* Mapa de calor */
+.heat-wrap{overflow-x:auto;padding-bottom:4px}
+.heat{--cell:14px;display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,var(--cell));gap:4px;width:max-content}
+.heat i{width:var(--cell);height:var(--cell);border-radius:4px;background:var(--h0);display:block}
+.heat i.l1{background:var(--h1)}.heat i.l2{background:var(--h2)}.heat i.l3{background:var(--h3)}.heat i.l4{background:var(--h4)}
+.heat i.out{visibility:hidden}
+.heat i.today{outline:2px solid var(--accent);outline-offset:1px}
+.months{display:grid;grid-auto-flow:column;gap:4px;width:max-content;font-size:12px;color:var(--muted);margin-bottom:6px}
+.months span{width:var(--cell,14px);white-space:nowrap;overflow:visible}
+.legend{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--muted);margin-top:10px;justify-content:flex-end}
+.legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+
+/* Ferramentas */
+.tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.tool{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px;box-shadow:var(--shadow);overflow:hidden}
+.tool::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--c)}
+.tool h3{margin:4px 0 2px;font-size:15px}
+.tool p{margin:0 0 10px;color:var(--muted);font-size:13px;min-height:2.6em}
+.tool .meta{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:var(--muted)}
+.tool .meta b{font-size:20px;color:var(--ink)}
+.tool .links{display:flex;gap:8px;margin-top:12px}
+.btn{font-size:13px;font-weight:600;text-decoration:none;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--soft)}
+.btn:hover{border-color:var(--c,var(--accent))}
+.btn.primary{background:var(--c);border-color:var(--c);color:#fff}
+.bar{height:6px;border-radius:999px;background:var(--soft);margin-top:8px;overflow:hidden}
+.bar span{display:block;height:100%;background:var(--c);border-radius:999px}
+
+/* Filtros */
+.filters{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);
+  padding:12px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;border-bottom:1px solid var(--line)}
+.chip{cursor:pointer;font:inherit;font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:6px;
+  padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.chip .dot{width:9px;height:9px;border-radius:50%;background:var(--c)}
+.chip[aria-pressed="false"]{opacity:.45}
+.chip:focus-visible,.search:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.search{flex:1;min-width:200px;font:inherit;font-size:14px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+select{font:inherit;font-size:14px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+
+/* Linha do tempo */
+.month-title{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:28px 0 8px}
+.day{display:grid;grid-template-columns:96px 1fr;gap:16px;padding:14px 0;border-top:1px solid var(--line)}
+.day:first-of-type{border-top:0}
+.day-label{font-size:13px;color:var(--muted);padding-top:2px}
+.day-label b{display:block;font-size:22px;color:var(--ink);letter-spacing:-.02em;line-height:1}
+.items{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+.item{position:relative;padding:4px 0 10px 18px}
+.item::before{content:"";position:absolute;left:-6px;top:10px;width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px var(--bg)}
+.item .msg{font-weight:500}
+.item .sub{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--muted);margin-top:2px}
+.tag{font-weight:600;color:var(--c)}
+.item a.sha{font-family:ui-monospace,Consolas,monospace;text-decoration:none;border-bottom:1px dotted var(--muted)}
+.item a.sha:hover{color:var(--accent)}
+mark{background:rgba(101,165,24,.3);color:inherit;border-radius:3px;padding:0 1px}
+.empty{color:var(--muted);text-align:center;padding:40px 0}
+.more{display:block;margin:20px auto 0;font:inherit;font-weight:600;cursor:pointer;padding:10px 18px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+
+footer{color:var(--muted);font-size:13px;padding:40px 0 56px;border-top:1px solid var(--line);margin-top:40px}
+.skeleton{height:14px;border-radius:6px;background:linear-gradient(90deg,var(--soft),var(--line),var(--soft));background-size:200% 100%;animation:sh 1.2s infinite;margin:10px 0}
+@keyframes sh{to{background-position:-200% 0}}
+
+@media (max-width:720px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .day{grid-template-columns:1fr;gap:6px}
+  .day-label b{display:inline;font-size:16px;margin-right:6px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow"><span class="pulse"></span><span id="fonte">Carregando…</span></span>
+    <h1>Histórico de alterações</h1>
+    <p class="lead">Tudo o que mudou nas minhas ferramentas, do mais recente para o mais antigo. A página lê o GitHub a cada visita, então está sempre em dia.</p>
+    <div class="stats">
+      <div class="stat"><b id="s-total">–</b><span>alterações</span></div>
+      <div class="stat"><b id="s-tools">–</b><span>ferramentas</span></div>
+      <div class="stat"><b id="s-dias">–</b><span>dias com entregas</span></div>
+      <div class="stat"><b id="s-ultima">–</b><span>última alteração</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section>
+    <h2>Ritmo de entregas</h2>
+    <div class="card">
+      <div class="heat-wrap"><div class="months" id="months"></div><div class="heat" id="heat"></div></div>
+      <div class="legend">menos <i style="background:var(--h0)"></i><i style="background:var(--h1)"></i><i style="background:var(--h2)"></i><i style="background:var(--h3)"></i><i style="background:var(--h4)"></i> mais</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Ferramentas</h2>
+    <div class="tools" id="tools"></div>
+  </section>
+
+  <section>
+    <h2>Linha do tempo</h2>
+    <div class="filters">
+      <div id="chips" style="display:contents"></div>
+      <input class="search" id="busca" type="search" placeholder="Buscar uma alteração…" aria-label="Buscar uma alteração">
+      <select id="periodo" aria-label="Período">
+        <option value="0">Todo o período</option>
+        <option value="7">Últimos 7 dias</option>
+        <option value="30">Últimos 30 dias</option>
+        <option value="90">Últimos 90 dias</option>
+      </select>
+    </div>
+    <div id="timeline"><div class="skeleton"></div><div class="skeleton" style="width:70%"></div><div class="skeleton" style="width:85%"></div></div>
+    <button class="more" id="mais" hidden>Mostrar mais</button>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap" id="rodape">Dados lidos do GitHub.</div>
+</footer>
+
+<script>
+// ===== Configuração: para incluir uma ferramenta, acrescente uma linha aqui =====
+const DONO = 'PChiesi';
+const FERRAMENTAS = [
+  { repo: 'Roadmap-projetos',       nome: 'Roadmap de projetos',      desc: 'Cronogramas e roadmaps de projetos no navegador.', cor: '#2E6EA6' },
+  { repo: 'Gap-Analysis',           nome: 'Gap Analysis',             desc: 'Requisitos e gap analysis entre projetos.',  cor: '#D9822B' },
+  { repo: 'Excel-Ajuster',          nome: 'Excel Ajuster',            desc: 'Desmescla planilhas de cenários de teste.',        cor: '#00A3A8' },
+  { repo: 'PDF-to-Image',           nome: 'PDF para imagem',          desc: 'Transforma PDFs em imagens.',                       cor: '#65A518' },
+  { repo: 'Status-Report',          nome: 'Status Report',            desc: 'Status report simples para homologações.',          cor: '#7A4FB5' },
+  { repo: 'Validador-de-impressos', nome: 'Validador de impressos',   desc: 'Confere impressos frente à Reforma Tributária.',                cor: '#E60018' },
+];
+const CACHE_MIN = 15;          // evita ler o GitHub de novo a cada recarga
+const POR_PAGINA = 40;         // dias mostrados antes do "Mostrar mais"
+
+const $ = s => document.querySelector(s);
+const porRepo = Object.fromEntries(FERRAMENTAS.map(f => [f.repo, f]));
+const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dia = d => d.toLocaleDateString('sv-SE'); // AAAA-MM-DD no fuso local
+const MESES = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const SEMANA = ['dom','seg','ter','qua','qui','sex','sáb'];
+
+function relativo(d){
+  const min = Math.round((Date.now() - d) / 60000);
+  if (min < 1) return 'agora';
+  if (min < 60) return `há ${min} min`;
+  const h = Math.round(min / 60); if (h < 24) return `há ${h} h`;
+  const dd = Math.round(h / 24); if (dd === 1) return 'ontem';
+  if (dd < 30) return `há ${dd} dias`;
+  return d.toLocaleDateString('pt-BR');
+}
+
+// ===== Dados =====
+async function lerRepo(repo){
+  const todos = [];
+  for (let pag = 1; pag <= 10; pag++){
+    const r = await fetch(`https://api.github.com/repos/${DONO}/${repo}/commits?per_page=100&page=${pag}`, { headers: { Accept: 'application/vnd.github+json' } });
+    if (!r.ok) throw new Error(`GitHub respondeu ${r.status}`);
+    const lote = await r.json();
+    for (const c of lote) todos.push({ repo, sha: c.sha, data: c.commit.author.date, msg: c.commit.message.split('\n')[0] });
+    if (lote.length < 100) break;
+  }
+  return todos;
+}
+
+async function carregar(){
+  const chave = 'historico-alteracoes-v1';
+  try {
+    const c = JSON.parse(localStorage.getItem(chave) || 'null');
+    if (c && Date.now() - c.quando < CACHE_MIN * 60000) return { commits: c.commits, fonte: 'ao vivo', quando: c.quando };
+  } catch (e) {}
+  try {
+    const listas = await Promise.all(FERRAMENTAS.map(f => lerRepo(f.repo)));
+    const commits = listas.flat();
+    try { localStorage.setItem(chave, JSON.stringify({ quando: Date.now(), commits })); } catch (e) {}
+    return { commits, fonte: 'ao vivo', quando: Date.now() };
+  } catch (e) {
+    // Sem internet ou limite de leituras do GitHub: usa a cópia guardada junto com a página
+    const r = await fetch('dados.json');
+    const d = await r.json();
+    return { commits: d.commits, fonte: 'cópia', quando: new Date(d.geradoEm).getTime(), erro: e.message };
+  }
+}
+
+// ===== Tela =====
+let TODOS = [], ativos = new Set(FERRAMENTAS.map(f => f.repo)), limite = POR_PAGINA;
+
+function numeros(){
+  const dias = new Set(TODOS.map(c => dia(c.data)));
+  $('#s-total').textContent = TODOS.length.toLocaleString('pt-BR');
+  $('#s-tools').textContent = new Set(TODOS.map(c => c.repo)).size;
+  $('#s-dias').textContent = dias.size;
+  $('#s-ultima').textContent = TODOS.length ? relativo(TODOS[0].data) : '–';
+}
+
+function mapaDeCalor(){
+  const cont = {};
+  TODOS.forEach(c => { const k = dia(c.data); cont[k] = (cont[k] || 0) + 1; });
+  const hoje = new Date(); hoje.setHours(0,0,0,0);
+  const primeiro = TODOS.length ? new Date(TODOS[TODOS.length - 1].data) : hoje;
+  primeiro.setHours(0,0,0,0);
+  const larg = $('.heat-wrap').clientWidth;
+  const cabem = Math.floor((larg + 4) / 26);                 // ~22 px por quadrado
+  const semanas = Math.max(cabem, Math.min(53, Math.ceil((hoje - primeiro) / 864e5 / 7) + 2));
+  const ini = new Date(hoje); ini.setDate(ini.getDate() - ini.getDay() - (semanas - 1) * 7);
+  const max = Math.max(1, ...Object.values(cont));
+  const heat = $('#heat'), months = $('#months');
+  heat.innerHTML = ''; months.innerHTML = '';
+  const cel = Math.max(12, Math.min(30, Math.floor((larg - (semanas - 1) * 4) / semanas)));
+  heat.style.setProperty('--cell', cel + 'px'); months.style.setProperty('--cell', cel + 'px');
+  let mesAnt = -1, ultRot = -9;
+  for (let s = 0; s < semanas; s++){
+    const d0 = new Date(ini); d0.setDate(d0.getDate() + s * 7);
+    const m = document.createElement('span');
+    if (d0.getMonth() !== mesAnt){ if (s - ultRot >= 3 || cel >= 24){ m.textContent = MESES[d0.getMonth()].slice(0,3); ultRot = s; } mesAnt = d0.getMonth(); }
+    months.appendChild(m);
+    for (let w = 0; w < 7; w++){
+      const d = new Date(d0); d.setDate(d.getDate() + w);
+      const i = document.createElement('i');
+      if (d > hoje){ i.className = 'out'; heat.appendChild(i); continue; }
+      const n = cont[dia(d)] || 0;
+      const nivel = n === 0 ? 0 : Math.min(4, Math.ceil(n / max * 4));
+      if (nivel) i.classList.add('l' + nivel);
+      if (+d === +hoje) i.classList.add('today');
+      i.title = `${n} ${n === 1 ? 'alteração' : 'alterações'} em ${d.toLocaleDateString('pt-BR')}`;
+      heat.appendChild(i);
+    }
+  }
+  $('.heat-wrap').scrollLeft = 1e6;
+}
+
+function ferramentas(){
+  const max = Math.max(1, ...FERRAMENTAS.map(f => TODOS.filter(c => c.repo === f.repo).length));
+  $('#tools').innerHTML = FERRAMENTAS.map(f => {
+    const meus = TODOS.filter(c => c.repo === f.repo);
+    const ult = meus[0] ? relativo(meus[0].data) : 'sem alterações';
+    return `<article class="tool" style="--c:${f.cor}">
+      <h3>${esc(f.nome)}</h3><p>${esc(f.desc)}</p>
+      <div class="meta"><span><b>${meus.length}</b> alterações</span><span>${esc(ult)}</span></div>
+      <div class="bar"><span style="width:${meus.length / max * 100}%"></span></div>
+      <div class="links">
+        <a class="btn primary" href="https://${DONO.toLowerCase()}.github.io/${f.repo}/" target="_blank" rel="noopener">Abrir</a>
+        <a class="btn" href="https://github.com/${DONO}/${f.repo}" target="_blank" rel="noopener">Código</a>
+        <a class="btn" href="#linha" data-so="${f.repo}">Só esta</a>
+      </div></article>`;
+  }).join('');
+  $('#tools').querySelectorAll('[data-so]').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault(); ativos = new Set([a.dataset.so]); limite = POR_PAGINA; chips(); linha();
+    $('.filters').scrollIntoView({ behavior: 'smooth' });
+  }));
+}
+
+function chips(){
+  $('#chips').innerHTML = FERRAMENTAS.map(f =>
+    `<button class="chip" style="--c:${f.cor}" aria-pressed="${ativos.has(f.repo)}" data-repo="${f.repo}"><span class="dot"></span>${esc(f.nome)}</button>`).join('');
+  $('#chips').querySelectorAll('.chip').forEach(b => b.addEventListener('click', () => {
+    const r = b.dataset.repo;
+    if (ativos.size === FERRAMENTAS.length) ativos = new Set([r]);   // 1º clique: só esta
+    else if (ativos.has(r)) { ativos.delete(r); if (!ativos.size) ativos = new Set(FERRAMENTAS.map(f => f.repo)); }
+    else ativos.add(r);
+    limite = POR_PAGINA; chips(); linha();
+  }));
+}
+
+function linha(){
+  const termo = $('#busca').value.trim().toLowerCase();
+  const dias = +$('#periodo').value;
+  const desde = dias ? Date.now() - dias * 864e5 : 0;
+  const lista = TODOS.filter(c => ativos.has(c.repo) && +c.data >= desde && (!termo || c.msg.toLowerCase().includes(termo) || porRepo[c.repo].nome.toLowerCase().includes(termo)));
+  const grupos = [];
+  for (const c of lista){
+    const k = dia(c.data);
+    if (!grupos.length || grupos[grupos.length - 1].k !== k) grupos.push({ k, d: c.data, itens: [] });
+    grupos[grupos.length - 1].itens.push(c);
+  }
+  const marca = s => { const e = esc(s); if (!termo) return e; const t = esc(termo).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); return e.replace(new RegExp(t, 'gi'), m => `<mark>${m}</mark>`); };
+  let html = '', mesAnt = '';
+  for (const g of grupos.slice(0, limite)){
+    const mes = `${MESES[g.d.getMonth()]} de ${g.d.getFullYear()}`;
+    if (mes !== mesAnt){ html += `<div class="month-title">${mes}</div>`; mesAnt = mes; }
+    html += `<div class="day"><div class="day-label"><b>${g.d.getDate()}</b>${SEMANA[g.d.getDay()]} · ${g.itens.length} ${g.itens.length === 1 ? 'alteração' : 'alterações'}</div><ul class="items">` +
+      g.itens.map(c => { const f = porRepo[c.repo]; return `<li class="item" style="--c:${f.cor}">
+        <div class="msg">${marca(c.msg)}</div>
+        <div class="sub"><span class="tag">${esc(f.nome)}</span><span>${c.data.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}</span>
+        <a class="sha" href="https://github.com/${DONO}/${c.repo}/commit/${c.sha}" target="_blank" rel="noopener" title="Ver o que mudou">${c.sha.slice(0,7)}</a></div></li>`; }).join('') +
+      `</ul></div>`;
+  }
+  $('#timeline').innerHTML = html || '<p class="empty">Nenhuma alteração encontrada com esses filtros.</p>';
+  $('#mais').hidden = grupos.length <= limite;
+}
+
+$('#busca').addEventListener('input', () => { limite = POR_PAGINA; linha(); });
+$('#periodo').addEventListener('change', () => { limite = POR_PAGINA; linha(); });
+$('#mais').addEventListener('click', () => { limite += POR_PAGINA; linha(); });
+$('.filters').id = 'linha';
+
+carregar().then(r => {
+  TODOS = r.commits.filter(c => porRepo[c.repo] && !/^Merge (pull request|branch)/.test(c.msg))
+    .map(c => ({ ...c, data: new Date(c.data) })).sort((a, b) => b.data - a.data);
+  const quando = new Date(r.quando).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
+  $('#fonte').textContent = r.fonte === 'ao vivo' ? 'Atualizado agora com o GitHub' : `Cópia de ${quando}`;
+  $('#rodape').textContent = r.fonte === 'ao vivo'
+    ? `Dados lidos do GitHub em ${quando}. ${TODOS.length} alterações em ${FERRAMENTAS.length} ferramentas.`
+    : `O GitHub não respondeu agora (${r.erro}). Mostrando a cópia guardada em ${quando}.`;
+  numeros(); mapaDeCalor(); ferramentas(); chips(); linha();
+  let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(mapaDeCalor, 150); });
+}).catch(e => {
+  $('#fonte').textContent = 'Não foi possível carregar';
+  $('#timeline').innerHTML = `<p class="empty">Não consegui ler o histórico agora (${esc(e.message)}). Tente recarregar a página.</p>`;
+});
+</script>
+</body>
+</html>
